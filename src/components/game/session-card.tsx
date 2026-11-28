@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useTransition } from "react";
@@ -18,7 +19,7 @@ interface SessionCardProps {
 }
 
 const inputClass =
-  "bg-[#F3EFE6] border border-[#343A35]/10 rounded-lg px-3 py-2 text-sm text-[#343A35] placeholder:text-[#343A35]/50 outline-none focus:border-[#66836A]/60 w-full";
+  "bg-gameda-surface border border-gameda-border rounded-lg px-3 py-2 text-sm text-gameda-text placeholder:text-gameda-muted outline-none focus:border-gameda-primary/60 w-full";
 
 function isoToBr(iso: string) {
   const [y, m, d] = iso.split("-");
@@ -108,11 +109,11 @@ export default function SessionCard({
     return (
       <form
         onSubmit={handleSave}
-        className="bg-[#E9E3D5] border border-[#343A35]/10 rounded-xl p-4 space-y-3 animate-fadeIn"
+        className="bg-gameda-bg border border-gameda-border rounded-xl p-4 space-y-3 animate-fadeIn"
       >
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <label className="space-y-1">
-            <span className="text-xs font-medium text-[#343A35]/80">Plataforma</span>
+            <span className="text-xs font-medium text-gameda-text">Plataforma</span>
             <select
               value={ePlatform}
               onChange={(e) => setEPlatform(e.target.value)}
@@ -127,7 +128,7 @@ export default function SessionCard({
           </label>
 
           <label className="space-y-1">
-            <span className="text-xs font-medium text-[#343A35]/80">Data</span>
+            <span className="text-xs font-medium text-gameda-text">Data</span>
             <input
               type="text"
               inputMode="numeric"
@@ -141,7 +142,7 @@ export default function SessionCard({
           </label>
 
           <div className="space-y-1">
-            <span className="text-xs font-medium text-[#343A35]/80">Duração</span>
+            <span className="text-xs font-medium text-gameda-text">Duração</span>
             <div className="flex items-center gap-2">
               <input
                 type="number"
@@ -152,7 +153,7 @@ export default function SessionCard({
                 aria-label="Horas"
                 className={inputClass}
               />
-              <span className="text-sm text-[#343A35]/70">h</span>
+              <span className="text-sm text-gameda-muted">h</span>
               <input
                 type="number"
                 min={0}
@@ -162,13 +163,13 @@ export default function SessionCard({
                 aria-label="Minutos"
                 className={inputClass}
               />
-              <span className="text-sm text-[#343A35]/70">min</span>
+              <span className="text-sm text-gameda-muted">min</span>
             </div>
           </div>
         </div>
 
         <label className="block space-y-1">
-          <span className="text-xs font-medium text-[#343A35]/80">Comentário (opcional)</span>
+          <span className="text-xs font-medium text-gameda-text">Comentário (opcional)</span>
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
@@ -179,7 +180,7 @@ export default function SessionCard({
         </label>
 
         {error && (
-          <p role="alert" className="text-sm text-[#A9574D] font-medium">
+          <p role="alert" className="text-sm text-gameda-danger font-medium">
             {error}
           </p>
         )}
@@ -188,14 +189,14 @@ export default function SessionCard({
           <button
             type="button"
             onClick={() => setEditing(false)}
-            className="px-4 py-2 rounded-xl text-sm font-medium text-[#343A35] hover:bg-[#343A35]/10 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl text-sm font-medium text-gameda-text hover:bg-gameda-sage/50 transition-colors cursor-pointer"
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={pending}
-            className="bg-[#66836A] hover:bg-[#263A30] disabled:opacity-60 text-white px-5 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer"
+            className="bg-gameda-primary hover:bg-gameda-primary-dark disabled:opacity-60 text-white px-5 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer"
           >
             {pending ? "Salvando..." : "Salvar"}
           </button>
@@ -205,9 +206,9 @@ export default function SessionCard({
   }
 
   return (
-    <div className="bg-[#F3EFE6] border border-[#343A35]/10 rounded-xl p-4 space-y-2 shadow-sm">
-      <div className="flex items-center justify-between gap-3 text-xs text-[#343A35]/70">
-        <span className="font-semibold text-[#66836A] bg-[#66836A]/10 px-2 py-0.5 rounded">
+    <div className="bg-gameda-surface border border-gameda-border rounded-xl p-4 space-y-2 shadow-sm">
+      <div className="flex items-center justify-between gap-3 text-xs text-gameda-muted">
+        <span className="font-semibold text-gameda-primary bg-gameda-primary/10 px-2 py-0.5 rounded">
           {platform}
         </span>
         <div className="flex items-center gap-3">
@@ -220,7 +221,7 @@ export default function SessionCard({
             onClick={startEdit}
             disabled={pending}
             aria-label="Editar sessão"
-            className="text-[#343A35]/50 hover:text-[#66836A] transition-colors cursor-pointer disabled:opacity-50"
+            className="text-gameda-muted hover:text-gameda-primary transition-colors cursor-pointer disabled:opacity-50"
           >
             <Pencil className="w-4 h-4" />
           </button>
@@ -229,17 +230,17 @@ export default function SessionCard({
             onClick={handleDelete}
             disabled={pending}
             aria-label="Apagar sessão"
-            className="text-[#343A35]/50 hover:text-[#A9574D] transition-colors cursor-pointer disabled:opacity-50"
+            className="text-gameda-muted hover:text-gameda-danger transition-colors cursor-pointer disabled:opacity-50"
           >
             <Trash2 className="w-4 h-4" />
           </button>
         </div>
       </div>
       {comment && (
-        <p className="text-sm text-[#343A35]/90 italic break-words">&quot;{comment}&quot;</p>
+        <p className="text-sm text-gameda-text italic break-words">&quot;{comment}&quot;</p>
       )}
       {error && (
-        <p role="alert" className="text-xs text-[#A9574D] font-medium">
+        <p role="alert" className="text-xs text-gameda-danger font-medium">
           {error}
         </p>
       )}

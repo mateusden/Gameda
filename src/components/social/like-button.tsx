@@ -29,7 +29,7 @@ export default function LikeButton({
     return (
       <Link
         href="/login"
-        className="flex items-center gap-1.5 text-sm font-medium text-[#343A35]/70 hover:text-[#A9574D] transition-colors"
+        className="flex items-center gap-1.5 text-sm font-medium text-gameda-muted hover:text-gameda-danger transition-colors"
       >
         <Heart className="w-4 h-4" />
         {count}
@@ -71,14 +71,14 @@ export default function LikeButton({
         aria-pressed={liked}
         aria-label={liked ? "Remover curtida" : "Curtir"}
         className={`flex items-center gap-1.5 text-sm font-medium transition-all cursor-pointer active:scale-95 disabled:opacity-60 ${
-          liked ? "text-[#A9574D]" : "text-[#343A35]/70 hover:text-[#A9574D]"
+          liked ? "text-gameda-danger" : "text-gameda-muted hover:text-gameda-danger"
         }`}
       >
-        <Heart className={`w-4 h-4 ${liked ? "fill-[#A9574D]" : ""}`} />
+        <Heart className={`w-4 h-4 ${liked ? "fill-gameda-danger" : ""}`} />
         {count}
       </button>
       {error && (
-        <span role="alert" className="text-xs text-[#A9574D]">
+        <span role="alert" className="text-xs text-gameda-danger">
           {error}
         </span>
       )}

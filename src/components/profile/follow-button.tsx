@@ -22,7 +22,7 @@ export default function FollowButton({ profileId, viewerId, initialFollowing }: 
     return (
       <Link
         href="/login"
-        className="flex items-center gap-2 bg-[#66836A] hover:bg-[#263A30] text-white px-4 py-2.5 rounded-xl font-medium transition-colors shadow-sm text-sm"
+        className="flex items-center gap-2 bg-gameda-primary hover:bg-gameda-primary-dark text-white px-4 py-2.5 rounded-xl font-medium transition-colors shadow-sm text-sm"
       >
         <UserPlus className="w-4 h-4" />
         Seguir
@@ -63,15 +63,15 @@ export default function FollowButton({ profileId, viewerId, initialFollowing }: 
         disabled={pending}
         className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium transition-all text-sm cursor-pointer disabled:opacity-60 active:scale-95 ${
           following
-            ? "bg-[#E9E3D5] hover:bg-[#343A35]/10 text-[#343A35] border border-[#343A35]/10"
-            : "bg-[#66836A] hover:bg-[#263A30] text-white shadow-sm"
+            ? "bg-gameda-bg hover:bg-gameda-sage/50 text-gameda-text border border-gameda-border"
+            : "bg-gameda-primary hover:bg-gameda-primary-dark text-white shadow-sm"
         }`}
       >
-        {following ? <UserCheck className="w-4 h-4 text-[#66836A]" /> : <UserPlus className="w-4 h-4" />}
+        {following ? <UserCheck className="w-4 h-4 text-gameda-primary" /> : <UserPlus className="w-4 h-4" />}
         {following ? "Seguindo" : "Seguir"}
       </button>
       {error && (
-        <span role="alert" className="text-xs text-[#A9574D] font-medium">
+        <span role="alert" className="text-xs text-gameda-danger font-medium">
           {error}
         </span>
       )}

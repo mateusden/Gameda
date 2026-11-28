@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRef, useState } from "react";
@@ -47,7 +48,11 @@ interface AvatarUploaderProps {
   avatarUrl: string | null;
 }
 
-export default function AvatarUploader({ userId, username, avatarUrl }: AvatarUploaderProps) {
+export default function AvatarUploader({
+  userId,
+  username,
+  avatarUrl,
+}: AvatarUploaderProps) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [current, setCurrent] = useState(avatarUrl);
@@ -135,7 +140,7 @@ export default function AvatarUploader({ userId, username, avatarUrl }: AvatarUp
       <Avatar
         src={current}
         name={username}
-        className="w-20 h-20 text-3xl border-2 border-[#66836A]/30"
+        className="w-20 h-20 text-3xl border-2 border-gameda-primary/30"
       />
 
       <div className="space-y-2">
@@ -144,7 +149,7 @@ export default function AvatarUploader({ userId, username, avatarUrl }: AvatarUp
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className="flex items-center gap-2 bg-[#66836A] hover:bg-[#263A30] disabled:opacity-60 text-white px-4 py-2 rounded-xl font-medium text-sm transition-colors cursor-pointer"
+            className="flex items-center gap-2 bg-gameda-primary hover:bg-gameda-primary-dark disabled:opacity-60 text-white px-4 py-2 rounded-xl font-medium text-sm transition-colors cursor-pointer"
           >
             <Camera className="w-4 h-4" />
             {busy ? "Enviando..." : "Trocar foto"}
@@ -155,17 +160,19 @@ export default function AvatarUploader({ userId, username, avatarUrl }: AvatarUp
               type="button"
               onClick={handleRemove}
               disabled={busy}
-              className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium text-[#343A35] hover:bg-[#343A35]/10 disabled:opacity-60 transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium text-gameda-text hover:bg-gameda-sage/50 disabled:opacity-60 transition-colors cursor-pointer"
             >
-              <Trash2 className="w-4 h-4 text-[#A9574D]" />
+              <Trash2 className="w-4 h-4 text-gameda-danger" />
               Remover
             </button>
           )}
         </div>
 
-        <p className="text-xs text-[#343A35]/60">JPG, PNG ou WebP. Ela é recortada em quadrado.</p>
+        <p className="text-xs text-gameda-muted">
+          JPG, PNG ou WebP. Ela é recortada em quadrado.
+        </p>
         {error && (
-          <p role="alert" className="text-sm text-[#A9574D] font-medium">
+          <p role="alert" className="text-sm text-gameda-danger font-medium">
             {error}
           </p>
         )}

@@ -34,31 +34,31 @@ export default function ExplorePage() {
 
   return (
     <div className="space-y-8 pb-12">
-      <div className="border-b border-[#343A35]/10 pb-6 space-y-4">
+      <div className="border-b border-gameda-border pb-6 space-y-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-[#343A35]">Explorar</h1>
-          <p className="text-[#343A35]/80 text-sm sm:text-base mt-1">
+          <h1 className="text-3xl font-bold tracking-tight text-gameda-text">Explorar</h1>
+          <p className="text-gameda-text text-sm sm:text-base mt-1">
             Descubra jogos no catálogo do Gameda.
           </p>
         </div>
 
         <label className="relative block max-w-xl">
           <span className="sr-only">Buscar jogos</span>
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#343A35]/50" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gameda-muted" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar por nome do jogo..."
-            className="w-full bg-[#F3EFE6] border border-[#343A35]/10 rounded-xl pl-12 pr-4 py-3 text-sm text-[#343A35] placeholder:text-[#343A35]/50 focus:border-[#66836A]/60 outline-none transition-colors"
+            className="w-full bg-gameda-surface border border-gameda-border rounded-xl pl-12 pr-4 py-3 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-primary/60 outline-none transition-colors"
           />
         </label>
       </div>
 
-      {!isSearching && <h2 className="text-lg font-bold text-[#343A35]">Em destaque</h2>}
+      {!isSearching && <h2 className="text-lg font-bold text-gameda-text">Em destaque</h2>}
 
       {((isSearching && loading) || (!isSearching && featuredLoading)) && games.length === 0 && (
-        <p className="text-sm text-[#343A35]/70">
+        <p className="text-sm text-gameda-muted">
           {isSearching ? "Buscando..." : "Carregando destaques..."}
         </p>
       )}
@@ -69,7 +69,7 @@ export default function ExplorePage() {
             <Link
               key={game.slug}
               href={`/game/${game.slug}`}
-              className="bg-[#F3EFE6] border border-[#343A35]/10 rounded-xl p-5 shadow-sm hover:border-[#66836A]/50 hover:shadow-md transition-all duration-200 flex gap-4 items-start group"
+              className="bg-gameda-surface border border-gameda-border rounded-xl p-5 shadow-sm hover:border-gameda-primary/50 hover:shadow-md transition-all duration-200 flex gap-4 items-start group"
             >
               <SlugCover
                 slug={game.slug}
@@ -78,15 +78,15 @@ export default function ExplorePage() {
                 className="w-20 h-28 text-xl"
               />
               <div className="space-y-2 flex-1 min-w-0">
-                <h3 className="font-bold text-[#343A35] text-lg leading-tight group-hover:text-[#66836A] transition-colors">
+                <h3 className="font-bold text-gameda-text text-lg leading-tight group-hover:text-gameda-primary transition-colors">
                   {game.title}
                 </h3>
-                {game.genre && <p className="text-xs text-[#343A35]/70">{game.genre}</p>}
+                {game.genre && <p className="text-xs text-gameda-muted">{game.genre}</p>}
                 <div className="flex flex-wrap gap-1.5">
                   {game.platforms.slice(0, 3).map((platform) => (
                     <span
                       key={platform}
-                      className="text-xs font-semibold text-[#66836A] bg-[#66836A]/10 px-2 py-0.5 rounded-md"
+                      className="text-xs font-semibold text-gameda-primary bg-gameda-primary/10 px-2 py-0.5 rounded-md"
                     >
                       {platform}
                     </span>
@@ -99,12 +99,12 @@ export default function ExplorePage() {
       )}
 
       {isSearching && !loading && games.length === 0 && (
-        <div className="py-12 text-center bg-[#F3EFE6] rounded-xl border border-dashed border-[#343A35]/20 space-y-4">
+        <div className="py-12 text-center bg-gameda-surface rounded-xl border border-dashed border-gameda-border space-y-4">
           <div className="space-y-1">
-            <p className="font-semibold text-[#343A35]">
+            <p className="font-semibold text-gameda-text">
               Nenhum jogo encontrado para &quot;{query.trim()}&quot;
             </p>
-            <p className="text-sm text-[#343A35]/70">
+            <p className="text-sm text-gameda-muted">
               Não achou o que procurava? Você pode pedir a inclusão no catálogo.
             </p>
           </div>

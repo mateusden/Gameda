@@ -10,6 +10,7 @@
   --color-gameda-accent: #D5A45C;
   --color-gameda-muted: #77776E;
   --color-gameda-border: #DCDAD0;
+    --color-gameda-danger: #B5483F;
 
   --font-sans: var(--font-space-grotesk);
   --font-heading: var(--font-ubuntu);

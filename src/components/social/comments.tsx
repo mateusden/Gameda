@@ -69,10 +69,10 @@ function CommentForm({
         rows={2}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="w-full bg-[#E9E3D5] border border-[#343A35]/10 rounded-lg px-3 py-2 text-sm text-[#343A35] placeholder:text-[#343A35]/50 focus:border-[#66836A]/60 outline-none resize-none"
+        className="w-full bg-gameda-bg border border-gameda-border rounded-lg px-3 py-2 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-primary/60 outline-none resize-none"
       />
       {error && (
-        <p role="alert" className="text-xs text-[#A9574D] font-medium">
+        <p role="alert" className="text-xs text-gameda-danger font-medium">
           {error}
         </p>
       )}
@@ -81,7 +81,7 @@ function CommentForm({
           <button
             type="button"
             onClick={onDone}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium text-[#343A35] hover:bg-[#343A35]/10 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium text-gameda-text hover:bg-gameda-sage/50 transition-colors cursor-pointer"
           >
             Cancelar
           </button>
@@ -89,7 +89,7 @@ function CommentForm({
         <button
           type="submit"
           disabled={pending || !body.trim()}
-          className="bg-[#66836A] hover:bg-[#263A30] disabled:opacity-60 text-white px-4 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer"
+          className="bg-gameda-primary hover:bg-gameda-primary-dark disabled:opacity-60 text-white px-4 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer"
         >
           {pending ? "Enviando..." : "Comentar"}
         </button>
@@ -134,22 +134,22 @@ function CommentRow({
           className="w-7 h-7 text-xs"
         />
         <div className="min-w-0 flex-1 space-y-1">
-          <div className="flex items-center gap-2 text-xs text-[#343A35]/70">
+          <div className="flex items-center gap-2 text-xs text-gameda-muted">
             {username ? (
               <Link
                 href={`/profile/${username}`}
-                className="font-semibold text-[#343A35] hover:text-[#66836A] transition-colors"
+                className="font-semibold text-gameda-text hover:text-gameda-primary transition-colors"
               >
                 @{username}
               </Link>
             ) : (
-              <span className="font-semibold text-[#343A35]">Usuário</span>
+              <span className="font-semibold text-gameda-text">Usuário</span>
             )}
             <span>
               {new Date(comment.created_at).toLocaleDateString("pt-BR")}
             </span>
           </div>
-          <p className="text-sm text-[#343A35]/90 whitespace-pre-line break-words">
+          <p className="text-sm text-gameda-text whitespace-pre-line break-words">
             {comment.body}
           </p>
           <div className="flex items-center gap-3 text-xs">
@@ -157,7 +157,7 @@ function CommentRow({
               <button
                 type="button"
                 onClick={() => setReplying(!replying)}
-                className="font-medium text-[#343A35]/70 hover:text-[#66836A] transition-colors cursor-pointer"
+                className="font-medium text-gameda-muted hover:text-gameda-primary transition-colors cursor-pointer"
               >
                 Responder
               </button>
@@ -168,7 +168,7 @@ function CommentRow({
                 onClick={handleDelete}
                 disabled={pending}
                 aria-label="Apagar comentário"
-                className="text-[#343A35]/50 hover:text-[#A9574D] transition-colors cursor-pointer disabled:opacity-50"
+                className="text-gameda-muted hover:text-gameda-danger transition-colors cursor-pointer disabled:opacity-50"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
@@ -223,7 +223,7 @@ export default function Comments({
         type="button"
         onClick={() => setOpen(!open)}
         aria-expanded={open}
-        className="flex items-center gap-1.5 text-sm font-medium text-[#343A35]/70 hover:text-[#66836A] transition-colors cursor-pointer"
+        className="flex items-center gap-1.5 text-sm font-medium text-gameda-muted hover:text-gameda-primary transition-colors cursor-pointer"
       >
         <MessageSquare className="w-4 h-4" />
         {comments.length}
@@ -232,7 +232,7 @@ export default function Comments({
       {open && (
         <div className="space-y-4 animate-fadeIn">
           {roots.length === 0 && (
-            <p className="text-xs text-[#343A35]/70">
+            <p className="text-xs text-gameda-muted">
               Nenhum comentário ainda.
             </p>
           )}
@@ -247,7 +247,7 @@ export default function Comments({
                 canReply
               />
               {repliesOf(root.id).length > 0 && (
-                <div className="ml-9 space-y-3 border-l-2 border-[#343A35]/10 pl-3">
+                <div className="ml-9 space-y-3 border-l-2 border-gameda-border pl-3">
                   {repliesOf(root.id).map((reply) => (
                     <CommentRow
                       key={reply.id}
@@ -270,10 +270,10 @@ export default function Comments({
               placeholder="Escreva um comentário..."
             />
           ) : (
-            <p className="text-xs text-[#343A35]/70">
+            <p className="text-xs text-gameda-muted">
               <Link
                 href="/login"
-                className="font-semibold text-[#66836A] hover:text-[#263A30]"
+                className="font-semibold text-gameda-primary hover:text-gameda-primary-dark"
               >
                 Entre
               </Link>{" "}

@@ -1,3 +1,4 @@
+
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,8 +20,8 @@ interface RequestRow {
 
 const statusStyle: Record<RequestRow["status"], string> = {
   pendente: "bg-amber-600/10 text-amber-700",
-  aprovado: "bg-[#66836A]/10 text-[#66836A]",
-  rejeitado: "bg-[#A9574D]/10 text-[#A9574D]",
+  aprovado: "bg-gameda-primary/10 text-gameda-primary",
+  rejeitado: "bg-gameda-danger/10 text-gameda-danger",
 };
 
 async function AdminContent() {
@@ -59,7 +60,7 @@ async function AdminContent() {
   const who = (id: string) => {
     const username = usernameOf.get(id);
     return username ? (
-      <Link href={`/profile/${username}`} className="font-semibold hover:text-[#66836A]">
+      <Link href={`/profile/${username}`} className="font-semibold hover:text-gameda-primary">
         @{username}
       </Link>
     ) : (
@@ -70,35 +71,35 @@ async function AdminContent() {
   return (
     <div className="mx-auto max-w-3xl space-y-8 pb-12">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-[#343A35]">Pedidos de inclusão</h1>
-        <p className="mt-1 text-sm text-[#343A35]/70">
+        <h1 className="text-3xl font-bold tracking-tight text-gameda-text">Pedidos de inclusão</h1>
+        <p className="mt-1 text-sm text-gameda-muted">
           Procure o jogo na IGDB, copie o slug (o trecho final da URL em igdb.com/games/…) e aprove.
           Se não achar ou for duplicado, recuse com uma observação.
         </p>
       </div>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-[#343A35]">Pendentes ({pending.length})</h2>
+        <h2 className="text-xl font-bold text-gameda-text">Pendentes ({pending.length})</h2>
 
         {pending.length === 0 ? (
-          <div className="py-8 text-center bg-[#F3EFE6] rounded-xl border border-dashed border-[#343A35]/20 text-sm text-[#343A35]/70">
+          <div className="py-8 text-center bg-gameda-surface rounded-xl border border-dashed border-gameda-border text-sm text-gameda-muted">
             Nenhum pedido pendente.
           </div>
         ) : (
           pending.map((request) => (
             <div
               key={request.id}
-              className="bg-[#F3EFE6] border border-[#343A35]/10 rounded-xl p-5 space-y-4 shadow-sm"
+              className="bg-gameda-surface border border-gameda-border rounded-xl p-5 space-y-4 shadow-sm"
             >
               <div className="space-y-1">
-                <h3 className="text-lg font-bold text-[#343A35] break-words">{request.title}</h3>
-                <p className="text-xs text-[#343A35]/70">
+                <h3 className="text-lg font-bold text-gameda-text break-words">{request.title}</h3>
+                <p className="text-xs text-gameda-muted">
                   {who(request.requested_by)} •{" "}
                   {new Date(request.created_at).toLocaleDateString("pt-BR")}
                   {request.platform && ` • ${request.platform}`}
                 </p>
                 {request.notes && (
-                  <p className="text-sm text-[#343A35]/90 whitespace-pre-line break-words pt-1">
+                  <p className="text-sm text-gameda-text whitespace-pre-line break-words pt-1">
                     {request.notes}
                   </p>
                 )}
@@ -110,20 +111,20 @@ async function AdminContent() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-[#343A35]">Últimos analisados</h2>
+        <h2 className="text-xl font-bold text-gameda-text">Últimos analisados</h2>
 
         {done.length === 0 ? (
-          <p className="text-sm text-[#343A35]/70">Nada analisado ainda.</p>
+          <p className="text-sm text-gameda-muted">Nada analisado ainda.</p>
         ) : (
           <div className="space-y-2">
             {done.map((request) => (
               <div
                 key={request.id}
-                className="bg-[#F3EFE6] border border-[#343A35]/10 rounded-xl px-4 py-3 flex items-start justify-between gap-3"
+                className="bg-gameda-surface border border-gameda-border rounded-xl px-4 py-3 flex items-start justify-between gap-3"
               >
                 <div className="min-w-0 space-y-0.5">
-                  <p className="font-semibold text-[#343A35] break-words">{request.title}</p>
-                  <p className="text-xs text-[#343A35]/70">
+                  <p className="font-semibold text-gameda-text break-words">{request.title}</p>
+                  <p className="text-xs text-gameda-muted">
                     {who(request.requested_by)}
                     {request.igdb_slug && (
                       <>
@@ -131,7 +132,7 @@ async function AdminContent() {
                         •{" "}
                         <Link
                           href={`/game/${request.igdb_slug}`}
-                          className="text-[#66836A] hover:text-[#263A30]"
+                          className="text-gameda-primary hover:text-gameda-primary-dark"
                         >
                           /game/{request.igdb_slug}
                         </Link>

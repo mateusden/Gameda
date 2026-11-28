@@ -64,7 +64,7 @@ interface ReviewRow {
 
 function LockedBox({ children }: { children: React.ReactNode }) {
   return (
-    <div className="py-8 text-center bg-[#F3EFE6] rounded-xl border border-dashed border-[#343A35]/20 flex items-center justify-center gap-2 text-sm text-[#343A35]/70">
+    <div className="py-8 text-center bg-gameda-surface rounded-xl border border-dashed border-gameda-border flex items-center justify-center gap-2 text-sm text-gameda-muted">
       <Lock className="w-4 h-4" />
       {children}
     </div>
@@ -73,8 +73,8 @@ function LockedBox({ children }: { children: React.ReactNode }) {
 
 function EmptyBox({ children }: { children: React.ReactNode }) {
   return (
-    <div className="py-8 text-center bg-[#F3EFE6] rounded-xl border border-dashed border-[#343A35]/20">
-      <p className="text-sm text-[#343A35]/70">{children}</p>
+    <div className="py-8 text-center bg-gameda-surface rounded-xl border border-dashed border-gameda-border">
+      <p className="text-sm text-gameda-muted">{children}</p>
     </div>
   );
 }
@@ -85,7 +85,7 @@ function MoreLink({ href }: { href: string }) {
       <Link
         href={href}
         scroll={false}
-        className="inline-block bg-[#F3EFE6] hover:bg-[#343A35]/10 border border-[#343A35]/10 text-[#343A35] px-5 py-2 rounded-xl font-medium text-sm transition-colors"
+        className="inline-block bg-gameda-surface hover:bg-gameda-sage/50 border border-gameda-border text-gameda-text px-5 py-2 rounded-xl font-medium text-sm transition-colors"
       >
         Ver mais
       </Link>
@@ -115,9 +115,9 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
   if (!profile) {
     return (
       <div className="max-w-5xl mx-auto py-12">
-        <div className="py-12 text-center bg-[#F3EFE6] rounded-xl border border-dashed border-[#343A35]/20 space-y-2">
-          <p className="font-semibold text-[#343A35]">Perfil não encontrado</p>
-          <p className="text-sm text-[#343A35]/70">
+        <div className="py-12 text-center bg-gameda-surface rounded-xl border border-dashed border-gameda-border space-y-2">
+          <p className="font-semibold text-gameda-text">Perfil não encontrado</p>
+          <p className="text-sm text-gameda-muted">
             Não existe ninguém com o @{username}.
           </p>
         </div>
@@ -279,22 +279,22 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
   return (
     <div className="space-y-8 pb-12 max-w-5xl mx-auto">
       {/* Cabeçalho do perfil */}
-      <div className="bg-[#F3EFE6] border border-[#343A35]/10 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-gameda-surface border border-gameda-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
             <Avatar
               src={profile.avatar_url}
               name={profile.username}
-              className="w-24 h-24 sm:w-30 sm:h-30 text-3xl border-3 border-[#66836A]/70"
+              className="w-24 h-24 sm:w-30 sm:h-30 text-3xl border-3 border-gameda-primary/70"
             />
             <div className="space-y-1 min-w-0">
-              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#343A35] truncate">
+              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-gameda-text truncate">
                 @{profile.username}
               </h1>
-              <p className="text-sm font-medium text-[#66836A]">
+              <p className="text-sm font-medium text-gameda-primary">
                 {profile.display_name}
               </p>
-              <p className="text-xs text-[#343A35]/70 pt-1">
+              <p className="text-xs text-gameda-muted pt-1">
                 Membro desde {memberSince}
               </p>
             </div>
@@ -303,9 +303,9 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
           {isOwn ? (
             <Link
               href="/settings/profile"
-              className="flex items-center gap-2 bg-[#E9E3D5] hover:bg-[#343A35]/10 text-[#343A35] px-4 py-2.5 rounded-xl font-medium transition-colors border border-[#343A35]/10 text-sm"
+              className="flex items-center gap-2 bg-gameda-bg hover:bg-gameda-sage/50 text-gameda-text px-4 py-2.5 rounded-xl font-medium transition-colors border border-gameda-border text-sm"
             >
-              <Settings className="w-4 h-4 text-[#66836A]" />
+              <Settings className="w-4 h-4 text-gameda-primary" />
               Editar Perfil
             </Link>
           ) : (
@@ -336,21 +336,32 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
         </div>
 
         {profile.bio && (
-          <p className="text-sm sm:text-base text-[#343A35]/90 max-w-2xl">
+          <p className="text-sm sm:text-base text-gameda-text max-w-2xl">
             {profile.bio}
           </p>
         )}
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[#343A35]/10">
+        {profile.is_private && (
+          <div className="flex items-start gap-3 rounded-xl border border-gameda-border bg-gameda-bg px-4 py-3 text-sm text-gameda-text">
+            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-gameda-primary" />
+            <p>
+              {isOwn
+                ? "Seu perfil está privado: só você vê suas informações e ninguém pode te seguir. Para mudar isso, vá em Editar Perfil."
+                : `Este perfil é privado. ${profile.display_name} não compartilha a biblioteca, as resenhas nem as sessões e não aceita novos seguidores.`}
+            </p>
+          </div>
+        )}
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-gameda-border">
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="bg-[#E9E3D5] p-3.5 rounded-xl text-center border border-[#343A35]/5"
+              className="bg-gameda-bg p-3.5 rounded-xl text-center border border-gameda-border"
             >
-              <span className="text-xl font-bold text-[#343A35] block">
+              <span className="text-xl font-bold text-gameda-text block">
                 {stat.value}
               </span>
-              <span className="text-xs text-[#343A35]/70 font-medium">
+              <span className="text-xs text-gameda-muted font-medium">
                 {stat.label}
               </span>
             </div>
@@ -362,8 +373,8 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
         <div className="lg:col-span-2 space-y-10">
           {/* Biblioteca */}
           <section className="space-y-4">
-            <h2 className="text-xl font-bold text-[#343A35] flex items-center gap-2">
-              <Gamepad2 className="w-5 h-5 text-[#66836A]" />
+            <h2 className="text-xl font-bold text-gameda-text flex items-center gap-2">
+              <Gamepad2 className="w-5 h-5 text-gameda-primary" />
               Biblioteca
             </h2>
             {canSeeLibrary ? (
@@ -377,8 +388,8 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
 
           {/* Resenhas */}
           <section className="space-y-4">
-            <h2 className="text-xl font-bold text-[#343A35] flex items-center gap-2">
-              <MessageSquare className="w-5 h-5 text-[#66836A]" />
+            <h2 className="text-xl font-bold text-gameda-text flex items-center gap-2">
+              <MessageSquare className="w-5 h-5 text-gameda-primary" />
               Resenhas
             </h2>
 
@@ -396,18 +407,18 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
                     return (
                       <div
                         key={review.id}
-                        className="bg-[#F3EFE6] border border-[#343A35]/10 rounded-xl p-5 space-y-3 shadow-sm"
+                        className="bg-gameda-surface border border-gameda-border rounded-xl p-5 space-y-3 shadow-sm"
                       >
                         <div className="flex items-center justify-between gap-3">
                           <Link
                             href={`/game/${review.games!.slug}`}
-                            className="font-bold text-[#343A35] hover:text-[#66836A] transition-colors truncate"
+                            className="font-bold text-gameda-text hover:text-gameda-primary transition-colors truncate"
                           >
                             {review.games!.title}
                           </Link>
                           <div className="flex items-center gap-3 shrink-0">
                             <div className="flex items-center gap-1 text-xs text-amber-700 font-medium">
-                              <Star className="w-3.5 h-3.5 fill-amber-600 text-amber-600" />
+                              <Star className="w-3.5 h-3.5 fill-gameda-accent text-gameda-accent" />
                               {review.rating}.0
                             </div>
                             {!isOwn && (
@@ -418,16 +429,16 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
                             )}
                           </div>
                         </div>
-                        <div className="text-xs text-[#343A35]/70">
+                        <div className="text-xs text-gameda-muted">
                           {new Date(review.created_at).toLocaleDateString(
                             "pt-BR",
                           )}{" "}
                           • {formatHours(review.minutes_at_review)} jogadas
                         </div>
-                        <p className="text-sm text-[#343A35]/90 leading-relaxed whitespace-pre-line break-words">
+                        <p className="text-sm text-gameda-text leading-relaxed whitespace-pre-line break-words">
                           {review.body}
                         </p>
-                        <div className="pt-3 border-t border-[#343A35]/10 space-y-3">
+                        <div className="pt-3 border-t border-gameda-border space-y-3">
                           <LikeButton
                             target={{ kind: "review", id: review.id }}
                             path={profilePath}
@@ -455,8 +466,8 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
 
           {/* Atividades recentes */}
           <section className="space-y-4">
-            <h2 className="text-xl font-bold text-[#343A35] flex items-center gap-2">
-              <Clock className="w-5 h-5 text-[#66836A]" />
+            <h2 className="text-xl font-bold text-gameda-text flex items-center gap-2">
+              <Clock className="w-5 h-5 text-gameda-primary" />
               Atividades Recentes
             </h2>
 
@@ -476,10 +487,10 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
                     return (
                       <div
                         key={session.id}
-                        className="bg-[#F3EFE6] border border-[#343A35]/10 rounded-xl p-5 space-y-3 shadow-sm"
+                        className="bg-gameda-surface border border-gameda-border rounded-xl p-5 space-y-3 shadow-sm"
                       >
-                        <div className="flex items-center justify-between text-xs text-[#343A35]/70">
-                          <span className="font-semibold text-[#66836A] bg-[#66836A]/10 px-2 py-0.5 rounded">
+                        <div className="flex items-center justify-between text-xs text-gameda-muted">
+                          <span className="font-semibold text-gameda-primary bg-gameda-primary/10 px-2 py-0.5 rounded">
                             {session.library_platforms?.platform ?? "—"}
                           </span>
                           <span className="flex items-center gap-3">
@@ -494,27 +505,27 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
                             )}
                           </span>
                         </div>
-                        <h3 className="font-bold text-[#343A35] text-base">
+                        <h3 className="font-bold text-gameda-text text-base">
                           {game ? (
                             <Link
                               href={`/game/${game.slug}`}
-                              className="hover:text-[#66836A] transition-colors"
+                              className="hover:text-gameda-primary transition-colors"
                             >
                               {game.title}
                             </Link>
                           ) : (
                             "Jogo"
                           )}{" "}
-                          <span className="font-normal text-sm text-[#343A35]/80">
+                          <span className="font-normal text-sm text-gameda-text">
                             — sessão de {formatHours(session.duration_minutes)}
                           </span>
                         </h3>
                         {session.comment && (
-                          <p className="text-sm text-[#343A35]/90 italic break-words">
+                          <p className="text-sm text-gameda-text italic break-words">
                             &quot;{session.comment}&quot;
                           </p>
                         )}
-                        <div className="pt-3 border-t border-[#343A35]/10 space-y-3">
+                        <div className="pt-3 border-t border-gameda-border space-y-3">
                           <LikeButton
                             target={{ kind: "session", id: session.id }}
                             path={profilePath}
@@ -543,16 +554,16 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
 
         {/* Privacidade */}
         <aside className="space-y-6">
-          <div className="bg-[#F3EFE6] border border-[#343A35]/10 rounded-xl p-5 space-y-4 shadow-sm">
-            <h2 className="text-lg font-bold text-[#343A35] flex items-center gap-2">
-              <Shield className="w-5 h-5 text-[#66836A]" />
+          <div className="bg-gameda-surface border border-gameda-border rounded-xl p-5 space-y-4 shadow-sm">
+            <h2 className="text-lg font-bold text-gameda-text flex items-center gap-2">
+              <Shield className="w-5 h-5 text-gameda-primary" />
               Privacidade e status
             </h2>
-            <p className="text-xs text-[#343A35]/80 leading-relaxed">
+            <p className="text-xs text-gameda-text leading-relaxed">
               O perfil de{" "}
-              <strong className="text-[#66836A]">{profile.display_name}</strong>{" "}
+              <strong className="text-gameda-primary">{profile.display_name}</strong>{" "}
               é{" "}
-              <strong className="text-[#66836A]">
+              <strong className="text-gameda-primary">
                 {profile.is_private ? "Privado" : "Público"}
               </strong>
               {profile.is_private
@@ -562,7 +573,7 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
             {isOwn && (
               <Link
                 href="/library"
-                className="block w-full text-center bg-[#66836A] hover:bg-[#263A30] text-white py-2.5 rounded-xl font-medium text-sm transition-colors shadow-sm"
+                className="block w-full text-center bg-gameda-primary hover:bg-gameda-primary-dark text-white py-2.5 rounded-xl font-medium text-sm transition-colors shadow-sm"
               >
                 Gerenciar minha biblioteca
               </Link>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useTransition } from "react";
@@ -41,7 +42,7 @@ export default function ReviewForm({ slug, playedLabel }: ReviewFormProps) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="w-full flex items-center justify-center gap-2 bg-[#66836A] hover:bg-[#263A30] active:scale-95 text-white px-4 py-2.5 rounded-xl font-medium text-sm transition-all shadow-sm cursor-pointer"
+        className="w-full flex items-center justify-center gap-2 bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 text-white px-4 py-2.5 rounded-xl font-medium text-sm transition-all shadow-sm cursor-pointer"
       >
         <PenLine className="w-4 h-4" />
         Escrever resenha
@@ -54,10 +55,10 @@ export default function ReviewForm({ slug, playedLabel }: ReviewFormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-[#F3EFE6] border border-[#343A35]/10 rounded-xl p-5 space-y-4 shadow-sm animate-fadeIn"
+      className="bg-gameda-surface border border-gameda-border rounded-xl p-5 space-y-4 shadow-sm animate-fadeIn"
     >
       <div className="space-y-1.5">
-        <span className="text-sm font-medium text-[#343A35]">Sua nota</span>
+        <span className="text-sm font-medium text-gameda-text">Sua nota</span>
         <div className="flex items-center gap-1" onMouseLeave={() => setHover(0)}>
           {[1, 2, 3, 4, 5].map((value) => (
             <button
@@ -72,8 +73,8 @@ export default function ReviewForm({ slug, playedLabel }: ReviewFormProps) {
               <Star
                 className={`w-7 h-7 transition-colors ${
                   value <= shown
-                    ? "fill-amber-600 text-amber-600"
-                    : "text-[#343A35]/30"
+                    ? "fill-gameda-accent text-gameda-accent"
+                    : "text-gameda-text/30"
                 }`}
               />
             </button>
@@ -82,24 +83,26 @@ export default function ReviewForm({ slug, playedLabel }: ReviewFormProps) {
       </div>
 
       <label className="block space-y-1.5">
-        <span className="text-sm font-medium text-[#343A35]">Resenha</span>
+        <span className="text-sm font-medium text-gameda-text">Resenha</span>
         <textarea
           value={body}
           onChange={(e) => setBody(e.target.value)}
           maxLength={2000}
           rows={5}
           placeholder="O que você achou do jogo?"
-          className="w-full bg-[#E9E3D5] border border-[#343A35]/10 rounded-lg px-3 py-2.5 text-sm text-[#343A35] placeholder:text-[#343A35]/50 focus:border-[#66836A]/60 outline-none resize-none"
+          className="w-full bg-gameda-bg border border-gameda-border rounded-lg px-3 py-2.5 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-primary/60 outline-none resize-none"
         />
-        <span className="block text-xs text-[#343A35]/60 text-right">{body.length}/2000</span>
+        <span className="block text-xs text-gameda-muted text-right">
+          {body.length}/2000
+        </span>
       </label>
 
-      <p className="text-xs text-[#343A35]/70">
+      <p className="text-xs text-gameda-muted">
         O tempo jogado até agora ({playedLabel}) será registrado junto com a resenha.
       </p>
 
       {error && (
-        <p role="alert" className="text-sm text-[#A9574D] font-medium">
+        <p role="alert" className="text-sm text-gameda-danger font-medium">
           {error}
         </p>
       )}
@@ -108,14 +111,14 @@ export default function ReviewForm({ slug, playedLabel }: ReviewFormProps) {
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="px-4 py-2 rounded-xl text-sm font-medium text-[#343A35] hover:bg-[#343A35]/10 transition-colors cursor-pointer"
+          className="px-4 py-2 rounded-xl text-sm font-medium text-gameda-text hover:bg-gameda-sage/50 transition-colors cursor-pointer"
         >
           Cancelar
         </button>
         <button
           type="submit"
           disabled={pending}
-          className="bg-[#66836A] hover:bg-[#263A30] disabled:opacity-60 text-white px-5 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer"
+          className="bg-gameda-primary hover:bg-gameda-primary-dark disabled:opacity-60 text-white px-5 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer"
         >
           {pending ? "Publicando..." : "Publicar"}
         </button>
@@ -124,7 +127,13 @@ export default function ReviewForm({ slug, playedLabel }: ReviewFormProps) {
   );
 }
 
-export function DeleteReviewButton({ reviewId, slug }: { reviewId: number; slug: string }) {
+export function DeleteReviewButton({
+  reviewId,
+  slug,
+}: {
+  reviewId: number;
+  slug: string;
+}) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 
@@ -142,7 +151,7 @@ export function DeleteReviewButton({ reviewId, slug }: { reviewId: number; slug:
       onClick={handleDelete}
       disabled={pending}
       aria-label="Apagar resenha"
-      className="text-[#343A35]/50 hover:text-[#A9574D] transition-colors cursor-pointer disabled:opacity-50"
+      className="text-gameda-muted hover:text-gameda-danger transition-colors cursor-pointer disabled:opacity-50"
     >
       <Trash2 className="w-4 h-4" />
     </button>

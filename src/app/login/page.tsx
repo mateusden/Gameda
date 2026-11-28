@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -119,16 +120,16 @@ export default function LoginPage() {
   };
 
   const inputClass =
-    "w-full bg-[#E9E3D5] border border-[#343A35]/10 rounded-lg px-3 py-2.5 text-sm text-[#343A35] placeholder:text-[#343A35]/50 focus:border-[#66836A]/60 outline-none transition-colors";
+    "w-full bg-gameda-bg border border-gameda-border rounded-lg px-3 py-2.5 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-primary/60 outline-none transition-colors";
 
   return (
     <div className="mx-auto max-w-md py-8 sm:py-12">
-      <div className="bg-[#F3EFE6] border border-[#343A35]/10 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-gameda-surface border border-gameda-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-[#343A35]">
+          <h1 className="text-2xl font-bold tracking-tight text-gameda-text">
             {mode === "entrar" ? "Entrar no Gameda" : "Criar sua conta"}
           </h1>
-          <p className="text-sm text-[#343A35]/70">
+          <p className="text-sm text-gameda-muted">
             {mode === "entrar"
               ? "Acesse sua biblioteca e suas sessões."
               : "Comece a registrar suas jogatinas."}
@@ -139,9 +140,9 @@ export default function LoginPage() {
           {mode === "criar" && (
             <>
               <label className="block space-y-1.5">
-                <span className="text-sm font-medium text-[#343A35]">Nome de usuário</span>
+                <span className="text-sm font-medium text-gameda-text">Nome de usuário</span>
                 <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[#343A35]/50">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gameda-muted">
                     @
                   </span>
                   <input
@@ -156,13 +157,13 @@ export default function LoginPage() {
                     className={`${inputClass} pl-7`}
                   />
                 </div>
-                <span className="block text-xs text-[#343A35]/60">
+                <span className="block text-xs text-gameda-muted">
                   3 a 20 caracteres: letras minúsculas, números ou _.
                 </span>
               </label>
 
               <label className="block space-y-1.5">
-                <span className="text-sm font-medium text-[#343A35]">Data de nascimento</span>
+                <span className="text-sm font-medium text-gameda-text">Data de nascimento</span>
                 <input
                   type="text"
                   inputMode="numeric"
@@ -174,7 +175,7 @@ export default function LoginPage() {
                   maxLength={10}
                   className={inputClass}
                 />
-                <span className="block text-xs text-[#343A35]/60">
+                <span className="block text-xs text-gameda-muted">
                   O Gameda é para maiores de {MIN_AGE} anos. A data não aparece no seu perfil.
                 </span>
               </label>
@@ -182,7 +183,7 @@ export default function LoginPage() {
           )}
 
           <label className="block space-y-1.5">
-            <span className="text-sm font-medium text-[#343A35]">E-mail</span>
+            <span className="text-sm font-medium text-gameda-text">E-mail</span>
             <input
               type="email"
               required
@@ -195,7 +196,7 @@ export default function LoginPage() {
           </label>
 
           <label className="block space-y-1.5">
-            <span className="text-sm font-medium text-[#343A35]">Senha</span>
+            <span className="text-sm font-medium text-gameda-text">Senha</span>
             <input
               type="password"
               required
@@ -212,7 +213,7 @@ export default function LoginPage() {
             <div className="-mt-2 text-right">
               <Link
                 href="/recuperar-senha"
-                className="text-xs font-medium text-[#66836A] hover:text-[#263A30]"
+                className="text-xs font-medium text-gameda-primary hover:text-gameda-primary-dark"
               >
                 Esqueci minha senha
               </Link>
@@ -225,15 +226,15 @@ export default function LoginPage() {
                 type="checkbox"
                 checked={accepted}
                 onChange={(e) => setAccepted(e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-[#66836A] cursor-pointer"
+                className="mt-0.5 h-4 w-4 accent-gameda-primary cursor-pointer"
               />
-              <span className="text-xs text-[#343A35]/80">
+              <span className="text-xs text-gameda-text">
                 Tenho {MIN_AGE} anos ou mais e aceito os{" "}
-                <a href="/termos" target="_blank" className="font-semibold text-[#66836A] hover:text-[#263A30]">
+                <a href="/termos" target="_blank" className="font-semibold text-gameda-primary hover:text-gameda-primary-dark">
                   Termos de Uso
                 </a>{" "}
                 e a{" "}
-                <a href="/privacidade" target="_blank" className="font-semibold text-[#66836A] hover:text-[#263A30]">
+                <a href="/privacidade" target="_blank" className="font-semibold text-gameda-primary hover:text-gameda-primary-dark">
                   Política de Privacidade
                 </a>
                 .
@@ -242,31 +243,31 @@ export default function LoginPage() {
           )}
 
           {error && (
-            <p role="alert" className="text-sm text-[#A9574D] font-medium">
+            <p role="alert" className="text-sm text-gameda-danger font-medium">
               {error}
             </p>
           )}
-          {info && <p className="text-sm text-[#66836A] font-medium">{info}</p>}
+          {info && <p className="text-sm text-gameda-primary font-medium">{info}</p>}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#66836A] hover:bg-[#263A30] active:scale-95 disabled:opacity-60 disabled:active:scale-100 text-white py-2.5 rounded-xl font-medium transition-all shadow-sm cursor-pointer"
+            className="w-full bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 disabled:opacity-60 disabled:active:scale-100 text-white py-2.5 rounded-xl font-medium transition-all shadow-sm cursor-pointer"
           >
             {loading ? "Aguarde..." : mode === "entrar" ? "Entrar" : "Criar conta"}
           </button>
         </form>
 
-        <div className="flex items-center gap-3 text-xs text-[#343A35]/50">
-          <span className="h-px flex-1 bg-[#343A35]/10" />
+        <div className="flex items-center gap-3 text-xs text-gameda-muted">
+          <span className="h-px flex-1 bg-gameda-sage" />
           ou
-          <span className="h-px flex-1 bg-[#343A35]/10" />
+          <span className="h-px flex-1 bg-gameda-sage" />
         </div>
 
         <button
           type="button"
           onClick={handleGoogle}
-          className="w-full flex items-center justify-center gap-3 bg-[#E9E3D5] hover:bg-[#343A35]/10 border border-[#343A35]/10 text-[#343A35] py-2.5 rounded-xl font-medium text-sm transition-colors cursor-pointer"
+          className="w-full flex items-center justify-center gap-3 bg-gameda-bg hover:bg-gameda-sage/50 border border-gameda-border text-gameda-text py-2.5 rounded-xl font-medium text-sm transition-colors cursor-pointer"
         >
           <svg viewBox="0 0 48 48" className="w-5 h-5" aria-hidden>
             <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
@@ -276,11 +277,11 @@ export default function LoginPage() {
           </svg>
           Continuar com o Google
         </button>
-        <p className="text-xs text-[#343A35]/60 text-center -mt-3">
+        <p className="text-xs text-gameda-muted text-center -mt-3">
           Ao continuar com o Google, você precisará informar sua data de nascimento (maiores de {MIN_AGE} anos).
         </p>
 
-        <p className="text-sm text-[#343A35]/70 text-center">
+        <p className="text-sm text-gameda-muted text-center">
           {mode === "entrar" ? "Ainda não tem conta?" : "Já tem uma conta?"}{" "}
           <button
             type="button"
@@ -289,7 +290,7 @@ export default function LoginPage() {
               setError(null);
               setInfo(null);
             }}
-            className="font-semibold text-[#66836A] hover:text-[#263A30] cursor-pointer"
+            className="font-semibold text-gameda-primary hover:text-gameda-primary-dark cursor-pointer"
           >
             {mode === "entrar" ? "Criar conta" : "Entrar"}
           </button>

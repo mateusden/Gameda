@@ -18,16 +18,16 @@ async function LibraryContent() {
 
   return (
     <div className="space-y-8 pb-12">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#343A35]/10 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-gameda-border pb-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-[#343A35]">Minha Biblioteca</h1>
-          <p className="text-[#343A35]/80 text-sm sm:text-base mt-1">
+          <h1 className="text-3xl font-bold tracking-tight text-gameda-text">Minha Biblioteca</h1>
+          <p className="text-gameda-text text-sm sm:text-base mt-1">
             {games.length} {games.length === 1 ? "jogo" : "jogos"} • {formatHours(totalMinutes)} registradas
           </p>
         </div>
         <Link
           href="/explore"
-          className="flex items-center gap-2 bg-[#66836A] hover:bg-[#263A30] active:scale-95 text-white px-5 py-2.5 rounded-xl font-medium transition-all shadow-sm self-start sm:self-auto"
+          className="flex items-center gap-2 bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 text-white px-5 py-2.5 rounded-xl font-medium transition-all shadow-sm self-start sm:self-auto"
         >
           <PlusCircle className="w-5 h-5" />
           Adicionar jogo

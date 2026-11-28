@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useTransition } from "react";
@@ -60,9 +61,9 @@ interface GameActionsProps {
 }
 
 const selectClass =
-  "bg-[#E9E3D5] border border-[#343A35]/10 rounded-lg px-3 py-2 text-sm text-[#343A35] outline-none focus:border-[#66836A]/60 cursor-pointer";
+  "bg-gameda-bg border border-gameda-border rounded-lg px-3 py-2 text-sm text-gameda-text outline-none focus:border-gameda-primary/60 cursor-pointer";
 const inputClass =
-  "bg-[#E9E3D5] border border-[#343A35]/10 rounded-lg px-3 py-2 text-sm text-[#343A35] placeholder:text-[#343A35]/50 outline-none focus:border-[#66836A]/60";
+  "bg-gameda-bg border border-gameda-border rounded-lg px-3 py-2 text-sm text-gameda-text placeholder:text-gameda-muted outline-none focus:border-gameda-primary/60";
 
 export default function GameActions({
   slug,
@@ -108,7 +109,7 @@ export default function GameActions({
     return (
       <Link
         href="/login"
-        className="inline-flex items-center gap-2 bg-[#66836A] hover:bg-[#263A30] text-white px-5 py-2.5 rounded-xl font-medium transition-colors shadow-sm"
+        className="inline-flex items-center gap-2 bg-gameda-primary hover:bg-gameda-primary-dark text-white px-5 py-2.5 rounded-xl font-medium transition-colors shadow-sm"
       >
         <PlusCircle className="w-5 h-5" />
         Entrar para adicionar à biblioteca
@@ -161,14 +162,14 @@ export default function GameActions({
             type="button"
             disabled={pending}
             onClick={() => run(() => addToLibrary(slug, status, platform))}
-            className="flex items-center gap-2 bg-[#66836A] hover:bg-[#263A30] active:scale-95 disabled:opacity-60 text-white px-5 py-2.5 rounded-xl font-medium transition-all shadow-sm cursor-pointer"
+            className="flex items-center gap-2 bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 disabled:opacity-60 text-white px-5 py-2.5 rounded-xl font-medium transition-all shadow-sm cursor-pointer"
           >
             <PlusCircle className="w-5 h-5" />
             {pending ? "Adicionando..." : "Adicionar à biblioteca"}
           </button>
         </div>
         {error && (
-          <p role="alert" className="text-sm text-[#A9574D] font-medium">
+          <p role="alert" className="text-sm text-gameda-danger font-medium">
             {error}
           </p>
         )}
@@ -208,6 +209,7 @@ export default function GameActions({
       },
     );
   };
+
   const handleRemove = () => {
     if (
       !window.confirm(
@@ -222,8 +224,8 @@ export default function GameActions({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
-        <label className="flex items-center gap-2 bg-[#E9E3D5] px-3 py-1.5 rounded-xl border border-[#343A35]/10">
-          <span className="text-xs text-[#343A35]/70">Status:</span>
+        <label className="flex items-center gap-2 bg-gameda-bg px-3 py-1.5 rounded-xl border border-gameda-border">
+          <span className="text-xs text-gameda-muted">Status:</span>
           <select
             value={status}
             disabled={pending}
@@ -232,7 +234,7 @@ export default function GameActions({
               setStatus(next);
               run(() => updateStatus(slug, next));
             }}
-            className="bg-transparent text-sm font-bold text-[#66836A] outline-none cursor-pointer"
+            className="bg-transparent text-sm font-bold text-gameda-primary outline-none cursor-pointer"
           >
             {statusOptions.map((o) => (
               <option key={o.value} value={o.value}>
@@ -248,7 +250,7 @@ export default function GameActions({
             if (!showSession) setDate(todayBr);
             setShowSession(!showSession);
           }}
-          className="flex items-center gap-2 bg-[#66836A] hover:bg-[#263A30] active:scale-95 text-white px-5 py-2.5 rounded-xl font-medium transition-all shadow-sm cursor-pointer"
+          className="flex items-center gap-2 bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 text-white px-5 py-2.5 rounded-xl font-medium transition-all shadow-sm cursor-pointer"
         >
           <PlusCircle className="w-5 h-5" />
           Registrar Sessão
@@ -258,9 +260,9 @@ export default function GameActions({
           type="button"
           onClick={handleRemove}
           disabled={pending}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-[#343A35] hover:bg-[#343A35]/10 disabled:opacity-60 transition-colors cursor-pointer"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-gameda-text hover:bg-gameda-sage/50 disabled:opacity-60 transition-colors cursor-pointer"
         >
-          <Trash2 className="w-4 h-4 text-[#A9574D]" />
+          <Trash2 className="w-4 h-4 text-gameda-danger" />
           Remover da biblioteca
         </button>
       </div>
@@ -268,18 +270,18 @@ export default function GameActions({
       {showSession && (
         <form
           onSubmit={handleSession}
-          className="bg-[#E9E3D5] border border-[#343A35]/10 rounded-xl p-4 space-y-3 animate-fadeIn"
+          className="bg-gameda-bg border border-gameda-border rounded-xl p-4 space-y-3 animate-fadeIn"
         >
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <label className="space-y-1">
-              <span className="text-xs font-medium text-[#343A35]/80">
+              <span className="text-xs font-medium text-gameda-text">
                 Plataforma
               </span>
               {sessionPlatforms.length > 0 ? (
                 <select
                   value={sPlatform}
                   onChange={(e) => setSPlatform(e.target.value)}
-                  className={`${selectClass} w-full bg-[#F3EFE6]`}
+                  className={`${selectClass} w-full bg-gameda-surface`}
                 >
                   {sessionPlatforms.map((p) => (
                     <option key={p} value={p}>
@@ -291,13 +293,13 @@ export default function GameActions({
                 <input
                   value={sPlatform}
                   onChange={(e) => setSPlatform(e.target.value)}
-                  className={`${inputClass} w-full bg-[#F3EFE6]`}
+                  className={`${inputClass} w-full bg-gameda-surface`}
                 />
               )}
             </label>
 
             <label className="space-y-1">
-              <span className="text-xs font-medium text-[#343A35]/80">
+              <span className="text-xs font-medium text-gameda-text">
                 Data
               </span>
               <input
@@ -308,12 +310,12 @@ export default function GameActions({
                 onChange={(e) => setDate(maskDate(e.target.value))}
                 placeholder="dd/mm/aaaa"
                 maxLength={10}
-                className={`${inputClass} w-full bg-[#F3EFE6]`}
+                className={`${inputClass} w-full bg-gameda-surface`}
               />
             </label>
 
             <div className="space-y-1">
-              <span className="text-xs font-medium text-[#343A35]/80">
+              <span className="text-xs font-medium text-gameda-text">
                 Duração
               </span>
               <div className="flex items-center gap-2">
@@ -324,9 +326,9 @@ export default function GameActions({
                   value={hours}
                   onChange={(e) => setHours(e.target.value)}
                   aria-label="Horas"
-                  className={`${inputClass} w-full bg-[#F3EFE6]`}
+                  className={`${inputClass} w-full bg-gameda-surface`}
                 />
-                <span className="text-sm text-[#343A35]/70">h</span>
+                <span className="text-sm text-gameda-muted">h</span>
                 <input
                   type="number"
                   min={0}
@@ -334,15 +336,15 @@ export default function GameActions({
                   value={mins}
                   onChange={(e) => setMins(e.target.value)}
                   aria-label="Minutos"
-                  className={`${inputClass} w-full bg-[#F3EFE6]`}
+                  className={`${inputClass} w-full bg-gameda-surface`}
                 />
-                <span className="text-sm text-[#343A35]/70">min</span>
+                <span className="text-sm text-gameda-muted">min</span>
               </div>
             </div>
           </div>
 
           <label className="block space-y-1">
-            <span className="text-xs font-medium text-[#343A35]/80">
+            <span className="text-xs font-medium text-gameda-text">
               Comentário (opcional)
             </span>
             <textarea
@@ -351,7 +353,7 @@ export default function GameActions({
               maxLength={500}
               rows={2}
               placeholder="Como foi essa sessão?"
-              className={`${inputClass} w-full bg-[#F3EFE6] resize-none`}
+              className={`${inputClass} w-full bg-gameda-surface resize-none`}
             />
           </label>
 
@@ -359,14 +361,14 @@ export default function GameActions({
             <button
               type="button"
               onClick={() => setShowSession(false)}
-              className="px-4 py-2 rounded-xl text-sm font-medium text-[#343A35] hover:bg-[#343A35]/10 transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl text-sm font-medium text-gameda-text hover:bg-gameda-sage/50 transition-colors cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={pending}
-              className="bg-[#66836A] hover:bg-[#263A30] disabled:opacity-60 text-white px-5 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer"
+              className="bg-gameda-primary hover:bg-gameda-primary-dark disabled:opacity-60 text-white px-5 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer"
             >
               {pending ? "Salvando..." : "Salvar sessão"}
             </button>
@@ -375,7 +377,7 @@ export default function GameActions({
       )}
 
       {error && (
-        <p role="alert" className="text-sm text-[#A9574D] font-medium">
+        <p role="alert" className="text-sm text-gameda-danger font-medium">
           {error}
         </p>
       )}

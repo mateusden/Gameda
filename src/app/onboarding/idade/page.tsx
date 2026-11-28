@@ -50,12 +50,12 @@ function AgeForm() {
 
   return (
     <div className="mx-auto max-w-md py-8 sm:py-12">
-      <div className="bg-[#F3EFE6] border border-[#343A35]/10 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-gameda-surface border border-gameda-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-[#343A35]">
+          <h1 className="text-2xl font-bold tracking-tight text-gameda-text">
             Só mais uma coisa
           </h1>
-          <p className="text-sm text-[#343A35]/70">
+          <p className="text-sm text-gameda-muted">
             O Gameda é para maiores de {MIN_AGE} anos. Informe sua data de nascimento para
             continuar. Ela não aparece no seu perfil nem é usada para anúncios.
           </p>
@@ -63,7 +63,7 @@ function AgeForm() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <label className="block space-y-1.5">
-            <span className="text-sm font-medium text-[#343A35]">Data de nascimento</span>
+            <span className="text-sm font-medium text-gameda-text">Data de nascimento</span>
             <input
               type="text"
               inputMode="numeric"
@@ -72,12 +72,12 @@ function AgeForm() {
               onChange={(e) => setDate(maskDate(e.target.value))}
               placeholder="dd/mm/aaaa"
               maxLength={10}
-              className="w-full bg-[#E9E3D5] border border-[#343A35]/10 rounded-lg px-3 py-2.5 text-sm text-[#343A35] placeholder:text-[#343A35]/50 focus:border-[#66836A]/60 outline-none transition-colors"
+              className="w-full bg-gameda-bg border border-gameda-border rounded-lg px-3 py-2.5 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-primary/60 outline-none transition-colors"
             />
           </label>
 
           {error && (
-            <p role="alert" className="text-sm text-[#A9574D] font-medium">
+            <p role="alert" className="text-sm text-gameda-danger font-medium">
               {error}
             </p>
           )}
@@ -85,7 +85,7 @@ function AgeForm() {
           <button
             type="submit"
             disabled={pending}
-            className="w-full bg-[#66836A] hover:bg-[#263A30] active:scale-95 disabled:opacity-60 text-white py-2.5 rounded-xl font-medium transition-all shadow-sm cursor-pointer"
+            className="w-full bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 disabled:opacity-60 text-white py-2.5 rounded-xl font-medium transition-all shadow-sm cursor-pointer"
           >
             {pending ? "Salvando..." : "Continuar"}
           </button>
@@ -94,7 +94,7 @@ function AgeForm() {
         <button
           type="button"
           onClick={handleSignOut}
-          className="w-full text-sm text-[#343A35]/70 hover:text-[#A9574D] transition-colors cursor-pointer"
+          className="w-full text-sm text-gameda-muted hover:text-gameda-danger transition-colors cursor-pointer"
         >
           Sair da conta
         </button>

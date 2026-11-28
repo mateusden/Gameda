@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useTransition } from "react";
@@ -13,7 +14,13 @@ interface EditableReviewProps {
   canEdit: boolean;
 }
 
-export default function EditableReview({ reviewId, slug, rating, body, canEdit }: EditableReviewProps) {
+export default function EditableReview({
+  reviewId,
+  slug,
+  rating,
+  body,
+  canEdit,
+}: EditableReviewProps) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [editing, setEditing] = useState(false);
@@ -32,6 +39,7 @@ export default function EditableReview({ reviewId, slug, rating, body, canEdit }
   const handleSave = (event: React.FormEvent) => {
     event.preventDefault();
     setError(null);
+
     startTransition(async () => {
       const result = await updateReview(reviewId, slug, newRating, text);
       if (!result.ok) {
@@ -46,14 +54,14 @@ export default function EditableReview({ reviewId, slug, rating, body, canEdit }
   if (!editing) {
     return (
       <div className="space-y-2">
-        <p className="text-sm text-[#343A35]/90 leading-relaxed whitespace-pre-line break-words">
+        <p className="text-sm text-gameda-text leading-relaxed whitespace-pre-line break-words">
           {body}
         </p>
         {canEdit && (
           <button
             type="button"
             onClick={startEdit}
-            className="text-xs font-medium text-[#343A35]/70 hover:text-[#66836A] transition-colors cursor-pointer"
+            className="text-xs font-medium text-gameda-muted hover:text-gameda-primary transition-colors cursor-pointer"
           >
             Editar resenha
           </button>
@@ -79,7 +87,9 @@ export default function EditableReview({ reviewId, slug, rating, body, canEdit }
           >
             <Star
               className={`w-6 h-6 transition-colors ${
-                value <= shown ? "fill-amber-600 text-amber-600" : "text-[#343A35]/30"
+                value <= shown
+                  ? "fill-gameda-accent text-gameda-accent"
+                  : "text-gameda-text/30"
               }`}
             />
           </button>
@@ -93,13 +103,15 @@ export default function EditableReview({ reviewId, slug, rating, body, canEdit }
           maxLength={2000}
           rows={5}
           aria-label="Resenha"
-          className="w-full bg-[#E9E3D5] border border-[#343A35]/10 rounded-lg px-3 py-2.5 text-sm text-[#343A35] focus:border-[#66836A]/60 outline-none resize-none"
+          className="w-full bg-gameda-bg border border-gameda-border rounded-lg px-3 py-2.5 text-sm text-gameda-text focus:border-gameda-primary/60 outline-none resize-none"
         />
-        <span className="block text-xs text-[#343A35]/60 text-right">{text.length}/2000</span>
+        <span className="block text-xs text-gameda-muted text-right">
+          {text.length}/2000
+        </span>
       </label>
 
       {error && (
-        <p role="alert" className="text-sm text-[#A9574D] font-medium">
+        <p role="alert" className="text-sm text-gameda-danger font-medium">
           {error}
         </p>
       )}
@@ -108,14 +120,14 @@ export default function EditableReview({ reviewId, slug, rating, body, canEdit }
         <button
           type="button"
           onClick={() => setEditing(false)}
-          className="px-4 py-2 rounded-xl text-sm font-medium text-[#343A35] hover:bg-[#343A35]/10 transition-colors cursor-pointer"
+          className="px-4 py-2 rounded-xl text-sm font-medium text-gameda-text hover:bg-gameda-sage/50 transition-colors cursor-pointer"
         >
           Cancelar
         </button>
         <button
           type="submit"
           disabled={pending}
-          className="bg-[#66836A] hover:bg-[#263A30] disabled:opacity-60 text-white px-5 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer"
+          className="bg-gameda-primary hover:bg-gameda-primary-dark disabled:opacity-60 text-white px-5 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer"
         >
           {pending ? "Salvando..." : "Salvar"}
         </button>

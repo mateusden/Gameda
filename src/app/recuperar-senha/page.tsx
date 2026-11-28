@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Suspense, useState } from "react";
@@ -40,20 +41,22 @@ function RecoverForm() {
   };
 
   const inputClass =
-    "w-full bg-[#E9E3D5] border border-[#343A35]/10 rounded-lg px-3 py-2.5 text-sm text-[#343A35] placeholder:text-[#343A35]/50 focus:border-[#66836A]/60 outline-none transition-colors";
+    "w-full bg-gameda-bg border border-gameda-border rounded-lg px-3 py-2.5 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-primary/60 outline-none transition-colors";
 
   return (
     <div className="mx-auto max-w-md py-8 sm:py-12">
-      <div className="bg-[#F3EFE6] border border-[#343A35]/10 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-gameda-surface border border-gameda-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-[#343A35]">Recuperar senha</h1>
-          <p className="text-sm text-[#343A35]/70">
+          <h1 className="text-2xl font-bold tracking-tight text-gameda-text">
+            Recuperar senha
+          </h1>
+          <p className="text-sm text-gameda-muted">
             Informe o e-mail da sua conta e enviaremos um link para criar uma nova senha.
           </p>
         </div>
 
         {linkInvalid && !sent && (
-          <p role="alert" className="text-sm text-[#A9574D] font-medium">
+          <p role="alert" className="text-sm text-gameda-danger font-medium">
             Esse link é inválido ou expirou. Peça um novo abaixo. Abra o link no mesmo navegador
             em que fez o pedido.
           </p>
@@ -61,13 +64,13 @@ function RecoverForm() {
 
         {sent ? (
           <div className="space-y-4">
-            <p className="text-sm text-[#66836A] font-medium">
+            <p className="text-sm text-gameda-primary font-medium">
               Se existir uma conta com esse e-mail, enviamos um link para redefinir a senha.
               Confira também a caixa de spam. Abra o link no mesmo navegador em que fez o pedido.
             </p>
             <Link
               href="/login"
-              className="block text-center text-sm font-semibold text-[#66836A] hover:text-[#263A30]"
+              className="block text-center text-sm font-semibold text-gameda-primary hover:text-gameda-primary-dark"
             >
               Voltar para o login
             </Link>
@@ -75,7 +78,7 @@ function RecoverForm() {
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-[#343A35]">E-mail</span>
+              <span className="text-sm font-medium text-gameda-text">E-mail</span>
               <input
                 type="email"
                 required
@@ -88,7 +91,7 @@ function RecoverForm() {
             </label>
 
             {error && (
-              <p role="alert" className="text-sm text-[#A9574D] font-medium">
+              <p role="alert" className="text-sm text-gameda-danger font-medium">
                 {error}
               </p>
             )}
@@ -96,14 +99,14 @@ function RecoverForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#66836A] hover:bg-[#263A30] active:scale-95 disabled:opacity-60 disabled:active:scale-100 text-white py-2.5 rounded-xl font-medium transition-all shadow-sm cursor-pointer"
+              className="w-full bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 disabled:opacity-60 disabled:active:scale-100 text-white py-2.5 rounded-xl font-medium transition-all shadow-sm cursor-pointer"
             >
               {loading ? "Enviando..." : "Enviar link"}
             </button>
 
             <Link
               href="/login"
-              className="block text-center text-sm text-[#343A35]/70 hover:text-[#66836A] transition-colors"
+              className="block text-center text-sm text-gameda-muted hover:text-gameda-primary transition-colors"
             >
               Voltar para o login
             </Link>

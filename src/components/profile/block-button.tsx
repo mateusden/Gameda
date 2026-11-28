@@ -55,15 +55,15 @@ export default function BlockButton({
         title={blocked ? "Desbloquear" : "Bloquear"}
         className={`inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 ${
           blocked
-            ? "text-[#A9574D] font-semibold"
-            : "text-[#343A35]/50 hover:text-[#A9574D]"
+            ? "text-gameda-danger font-semibold"
+            : "text-gameda-muted hover:text-gameda-danger"
         }`}
       >
         <Ban className="w-4 h-4" />
         <span className="text-sm font-medium">{blocked ? "Desbloquear" : "Bloquear"}</span>
       </button>
       {error && (
-        <span role="alert" className="text-xs text-[#A9574D]">
+        <span role="alert" className="text-xs text-gameda-danger">
           {error}
         </span>
       )}

@@ -105,7 +105,7 @@ export default function UserMenu({ className = "flex" }: { className?: string })
         type="button"
         onClick={handleSignOut}
         aria-label="Sair"
-        className="flex cursor-pointer items-center transition-colors hover:text-[#A9574D]"
+        className="flex cursor-pointer items-center transition-colors hover:text-gameda-danger"
       >
         <LogOut size={20} />
       </button>

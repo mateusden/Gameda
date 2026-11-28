@@ -1,3 +1,4 @@
+
 import { Suspense } from "react";
 import Link from "next/link";
 import {
@@ -65,9 +66,9 @@ async function GameContent({ params }: GameDetailPageProps) {
   if (!igdbGame) {
     return (
       <div className="max-w-5xl mx-auto py-12">
-        <div className="py-12 text-center bg-[#F3EFE6] rounded-xl border border-dashed border-[#343A35]/20 space-y-2">
-          <p className="font-semibold text-[#343A35]">Jogo não encontrado</p>
-          <p className="text-sm text-[#343A35]/70">
+        <div className="py-12 text-center bg-gameda-surface rounded-xl border border-dashed border-gameda-border space-y-2">
+          <p className="font-semibold text-gameda-text">Jogo não encontrado</p>
+          <p className="text-sm text-gameda-muted">
             Não achamos nenhum jogo com o endereço &quot;{id}&quot;.
           </p>
         </div>
@@ -181,7 +182,7 @@ async function GameContent({ params }: GameDetailPageProps) {
   return (
     <div className="space-y-8 pb-12 max-w-5xl mx-auto">
       {/* Informações gerais do jogo */}
-      <div className="bg-[#F3EFE6] border border-[#343A35]/10 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row gap-8 items-start">
+      <div className="bg-gameda-surface border border-gameda-border rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row gap-8 items-start">
         <GameCover
           title={info.title}
           coverUrl={info.coverUrl}
@@ -194,48 +195,48 @@ async function GameContent({ params }: GameDetailPageProps) {
               {info.platforms.map((platform) => (
                 <span
                   key={platform}
-                  className="text-xs font-semibold bg-[#66836A]/10 text-[#66836A] px-2.5 py-0.5 rounded-md"
+                  className="text-xs font-semibold bg-gameda-primary/10 text-gameda-primary px-2.5 py-0.5 rounded-md"
                 >
                   {platform}
                 </span>
               ))}
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#343A35] pt-1">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-gameda-text pt-1">
               {info.title}
             </h1>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#343A35]/80">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gameda-text">
             <div className="flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-[#66836A] shrink-0" />
+              <Building2 className="w-4 h-4 text-gameda-primary shrink-0" />
               <span>
                 <strong>Desenvolvedora:</strong> {info.developer}
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <Tag className="w-4 h-4 text-[#66836A] shrink-0" />
+              <Tag className="w-4 h-4 text-gameda-primary shrink-0" />
               <span>
                 <strong>Gênero:</strong> {info.genre}
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#66836A] shrink-0" />
+              <Calendar className="w-4 h-4 text-gameda-primary shrink-0" />
               <span>
                 <strong>Lançamento:</strong> {info.releaseYear}
               </span>
             </div>
           </div>
 
-          <p className="text-sm sm:text-base text-[#343A35]/90 leading-relaxed pt-2">
+          <p className="text-sm sm:text-base text-gameda-text leading-relaxed pt-2">
             {info.description}
           </p>
           {igdbGame.summary && (
-            <p className="text-xs text-[#343A35]/60">
+            <p className="text-xs text-gameda-muted">
               Descrição original em inglês (fonte: IGDB).
             </p>
           )}
 
-          <div className="pt-4 border-t border-[#343A35]/10">
+          <div className="pt-4 border-t border-gameda-border">
             <GameActions
               slug={igdbGame.slug}
               platforms={info.platforms}
@@ -258,32 +259,32 @@ async function GameContent({ params }: GameDetailPageProps) {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Minhas sessões */}
         <div className="lg:col-span-2 space-y-6">
-          <h2 className="text-xl font-bold text-[#343A35] flex items-center gap-2">
-            <Clock className="w-5 h-5 text-[#66836A]" />
+          <h2 className="text-xl font-bold text-gameda-text flex items-center gap-2">
+            <Clock className="w-5 h-5 text-gameda-primary" />
             Meu Histórico de Sessões
             {entry && (
-              <span className="text-base font-medium text-[#343A35]/70">
+              <span className="text-base font-medium text-gameda-muted">
                 ({formatHours(totalMinutes)} totais)
               </span>
             )}
           </h2>
 
           {!viewerId ? (
-            <div className="py-8 text-center bg-[#F3EFE6] rounded-xl border border-dashed border-[#343A35]/20 text-sm text-[#343A35]/70">
+            <div className="py-8 text-center bg-gameda-surface rounded-xl border border-dashed border-gameda-border text-sm text-gameda-muted">
               <Link
                 href="/login"
-                className="font-semibold text-[#66836A] hover:text-[#263A30]"
+                className="font-semibold text-gameda-primary hover:text-gameda-primary-dark"
               >
                 Entre
               </Link>{" "}
               para registrar suas sessões.
             </div>
           ) : !entry ? (
-            <div className="py-8 text-center bg-[#F3EFE6] rounded-xl border border-dashed border-[#343A35]/20 text-sm text-[#343A35]/70">
+            <div className="py-8 text-center bg-gameda-surface rounded-xl border border-dashed border-gameda-border text-sm text-gameda-muted">
               Adicione o jogo à biblioteca para registrar sessões.
             </div>
           ) : mySessions.length === 0 ? (
-            <div className="py-8 text-center bg-[#F3EFE6] rounded-xl border border-dashed border-[#343A35]/20 text-sm text-[#343A35]/70">
+            <div className="py-8 text-center bg-gameda-surface rounded-xl border border-dashed border-gameda-border text-sm text-gameda-muted">
               Nenhuma sessão registrada ainda.
             </div>
           ) : (
@@ -306,8 +307,8 @@ async function GameContent({ params }: GameDetailPageProps) {
 
         {/* Resenhas */}
         <div className="space-y-6">
-          <h2 className="text-lg font-bold text-[#343A35] flex items-center gap-2">
-            <MessageSquare className="w-5 h-5 text-[#66836A]" />
+          <h2 className="text-lg font-bold text-gameda-text flex items-center gap-2">
+            <MessageSquare className="w-5 h-5 text-gameda-primary" />
             Resenhas
           </h2>
 
@@ -318,13 +319,13 @@ async function GameContent({ params }: GameDetailPageProps) {
             />
           )}
           {needsSession && (
-            <p className="text-xs text-[#343A35]/70 bg-[#F3EFE6] border border-[#343A35]/10 rounded-xl px-4 py-3">
+            <p className="text-xs text-gameda-muted bg-gameda-surface border border-gameda-border rounded-xl px-4 py-3">
               Registre pelo menos uma sessão para poder escrever uma resenha.
             </p>
           )}
 
           {reviews.length === 0 ? (
-            <div className="py-8 text-center bg-[#F3EFE6] rounded-xl border border-dashed border-[#343A35]/20 text-sm text-[#343A35]/70">
+            <div className="py-8 text-center bg-gameda-surface rounded-xl border border-dashed border-gameda-border text-sm text-gameda-muted">
               Ainda não há resenhas deste jogo.
             </div>
           ) : (
@@ -332,13 +333,13 @@ async function GameContent({ params }: GameDetailPageProps) {
               {reviews.map((review) => (
                 <div
                   key={review.id}
-                  className="bg-[#F3EFE6] border border-[#343A35]/10 rounded-xl p-5 space-y-3 shadow-sm"
+                  className="bg-gameda-surface border border-gameda-border rounded-xl p-5 space-y-3 shadow-sm"
                 >
                   <div className="flex items-center justify-between">
                     {review.profiles ? (
                       <Link
                         href={`/profile/${review.profiles.username}`}
-                        className="flex items-center gap-2 font-semibold text-[#343A35] text-sm hover:text-[#66836A] transition-colors"
+                        className="flex items-center gap-2 font-semibold text-gameda-text text-sm hover:text-gameda-primary transition-colors"
                       >
                         <Avatar
                           src={review.profiles.avatar_url}
@@ -348,13 +349,13 @@ async function GameContent({ params }: GameDetailPageProps) {
                         @{review.profiles.username}
                       </Link>
                     ) : (
-                      <span className="font-semibold text-[#343A35] text-sm">
+                      <span className="font-semibold text-gameda-text text-sm">
                         Usuário
                       </span>
                     )}
                     <div className="flex items-center gap-3">
                       <div className="flex items-center gap-1 text-xs text-amber-700 font-medium">
-                        <Star className="w-3.5 h-3.5 fill-amber-600 text-amber-600" />
+                        <Star className="w-3.5 h-3.5 fill-gameda-accent text-gameda-accent" />
                         {review.rating}.0
                       </div>
                       {review.user_id === viewerId && (
@@ -362,7 +363,6 @@ async function GameContent({ params }: GameDetailPageProps) {
                           reviewId={review.id}
                           slug={igdbGame.slug}
                         />
-                        
                       )}
                       {review.user_id !== viewerId && (
                         <ReportButton
@@ -372,7 +372,7 @@ async function GameContent({ params }: GameDetailPageProps) {
                       )}
                     </div>
                   </div>
-                  <div className="text-xs text-[#343A35]/70">
+                  <div className="text-xs text-gameda-muted">
                     {new Date(review.created_at).toLocaleDateString("pt-BR")} •{" "}
                     {formatHours(review.minutes_at_review)} jogadas
                   </div>
@@ -383,7 +383,7 @@ async function GameContent({ params }: GameDetailPageProps) {
                     body={review.body}
                     canEdit={review.user_id === viewerId}
                   />
-                  <div className="pt-3 border-t border-[#343A35]/10 flex-row flex gap-5">
+                  <div className="pt-3 border-t border-gameda-border flex-row flex gap-5">
                     <div className="flex items-center gap-5">
                       <LikeButton
                         target={{ kind: "review", id: review.id }}

@@ -193,7 +193,7 @@ export default function TermosPage() {
                 href="https://www.igdb.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-[#66836A] hover:text-[#263A30]"
+                className="font-semibold text-gameda-primary hover:text-gameda-primary-dark"
               >
                 IGDB.com
               </a>{" "}

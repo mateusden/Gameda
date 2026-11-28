@@ -56,7 +56,7 @@ export default function ReportButton({ target, viewerId, label }: ReportButtonPr
 
   const modal = (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#263A30]/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-gameda-primary-dark/50 p-4"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) close();
       }}
@@ -65,15 +65,15 @@ export default function ReportButton({ target, viewerId, label }: ReportButtonPr
         role="dialog"
         aria-modal="true"
         aria-label="Denunciar"
-        className="w-full max-w-md bg-[#F3EFE6] border border-[#343A35]/10 rounded-2xl p-6 shadow-lg space-y-4"
+        className="w-full max-w-md bg-gameda-surface border border-gameda-border rounded-2xl p-6 shadow-lg space-y-4"
       >
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-[#343A35]">Denunciar</h2>
+          <h2 className="text-lg font-bold text-gameda-text">Denunciar</h2>
           <button
             type="button"
             onClick={close}
             aria-label="Fechar"
-            className="text-[#343A35]/60 hover:text-[#343A35] cursor-pointer"
+            className="text-gameda-muted hover:text-gameda-text cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -81,14 +81,14 @@ export default function ReportButton({ target, viewerId, label }: ReportButtonPr
 
         {done ? (
           <div className="space-y-4">
-            <p className="flex items-start gap-2 text-sm text-[#66836A] font-medium">
+            <p className="flex items-start gap-2 text-sm text-gameda-primary font-medium">
               <CheckCircle2 className="w-5 h-5 shrink-0" />
               Denúncia enviada. Obrigado por ajudar a manter o Gameda seguro.
             </p>
             <button
               type="button"
               onClick={close}
-              className="w-full bg-[#66836A] hover:bg-[#263A30] text-white py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer"
+              className="w-full bg-gameda-primary hover:bg-gameda-primary-dark text-white py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer"
             >
               Fechar
             </button>
@@ -96,12 +96,12 @@ export default function ReportButton({ target, viewerId, label }: ReportButtonPr
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3">
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-[#343A35]">Motivo</span>
+              <span className="text-sm font-medium text-gameda-text">Motivo</span>
               <select
                 required
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="w-full bg-[#E9E3D5] border border-[#343A35]/10 rounded-lg px-3 py-2.5 text-sm text-[#343A35] outline-none focus:border-[#66836A]/60 cursor-pointer"
+                className="w-full bg-gameda-bg border border-gameda-border rounded-lg px-3 py-2.5 text-sm text-gameda-text outline-none focus:border-gameda-primary/60 cursor-pointer"
               >
                 <option value="" disabled>
                   Escolha um motivo
@@ -115,18 +115,18 @@ export default function ReportButton({ target, viewerId, label }: ReportButtonPr
             </label>
 
             <label className="block space-y-1.5">
-              <span className="text-sm font-medium text-[#343A35]">Detalhes (opcional)</span>
+              <span className="text-sm font-medium text-gameda-text">Detalhes (opcional)</span>
               <textarea
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
                 maxLength={500}
                 rows={3}
-                className="w-full bg-[#E9E3D5] border border-[#343A35]/10 rounded-lg px-3 py-2.5 text-sm text-[#343A35] outline-none focus:border-[#66836A]/60 resize-none"
+                className="w-full bg-gameda-bg border border-gameda-border rounded-lg px-3 py-2.5 text-sm text-gameda-text outline-none focus:border-gameda-primary/60 resize-none"
               />
             </label>
 
             {error && (
-              <p role="alert" className="text-sm text-[#A9574D] font-medium">
+              <p role="alert" className="text-sm text-gameda-danger font-medium">
                 {error}
               </p>
             )}
@@ -135,14 +135,14 @@ export default function ReportButton({ target, viewerId, label }: ReportButtonPr
               <button
                 type="button"
                 onClick={close}
-                className="px-4 py-2 rounded-xl text-sm font-medium text-[#343A35] hover:bg-[#343A35]/10 transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl text-sm font-medium text-gameda-text hover:bg-gameda-sage/50 transition-colors cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={pending || !reason}
-                className="bg-[#A9574D] hover:bg-[#8a463e] disabled:opacity-50 text-white px-5 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer"
+                className="bg-gameda-danger hover:bg-gameda-danger/90 disabled:opacity-50 text-white px-5 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer"
               >
                 {pending ? "Enviando..." : "Enviar denúncia"}
               </button>
@@ -160,7 +160,7 @@ export default function ReportButton({ target, viewerId, label }: ReportButtonPr
         onClick={() => setOpen(true)}
         aria-label="Denunciar"
         title="Denunciar"
-        className="inline-flex items-center gap-1.5 text-[#343A35]/50 hover:text-[#A9574D] transition-colors cursor-pointer"
+        className="inline-flex items-center gap-1.5 text-gameda-muted hover:text-gameda-danger transition-colors cursor-pointer"
       >
         <Flag className={label ? "w-4 h-4" : "w-3.5 h-3.5"} />
         {label && <span className="text-sm font-medium">{label}</span>}

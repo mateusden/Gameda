@@ -12,6 +12,7 @@ import NotificationsBell from "@/components/layout/notifications-bell";
 const navItems = [
   { href: "/", label: "Início" },
   { href: "/explore", label: "Explorar" },
+  { href: "/jogadores", label: "Jogadores"},
   { href: "/library", label: "Biblioteca" },
 ];
 

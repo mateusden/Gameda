@@ -5,7 +5,7 @@ export const LEGAL = {
   site: "https://gameda.vercel.app",
   cidade: "Presidente Prudente/SP",
   data: "24 de novembro de 2026",
-  regiaoServidor: "[REGIÃO DO SERVIDOR SUPABASE]",
+  regiaoServidor: "Oeste dos Estados Unidos (Oregon, região AWS us-west-2)",
   hospedagem: "Vercel",
   prazoResposta: "15 dias",
   prazoBackup: "30 dias",

@@ -15,6 +15,7 @@ import {
   type FeedKind,
 } from "@/lib/feed";
 import { loadRecommendations } from "@/lib/recommendations";
+import FirstSteps from "@/components/onboarding/first-steps";
 
 const MAX_FEED_PAGES = 10;
 
@@ -293,6 +294,10 @@ export default function Home({
           Adicionar à Biblioteca
         </Link>
       </section>
+
+      <Suspense fallback={null}>
+        <FirstSteps />
+      </Suspense>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Feed */}

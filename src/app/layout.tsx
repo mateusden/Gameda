@@ -27,8 +27,23 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Gameda",
-  description: "Plataforma social voltada para videogames",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://gameda.vercel.app",
+  ),
+  title: {
+    default: "Gameda",
+    template: "%s | Gameda",
+  },
+  description:
+    "Sua biblioteca de jogos, suas sessões e resenhas, e o que seus amigos estão jogando.",
+  openGraph: {
+    siteName: "Gameda",
+    locale: "pt_BR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({

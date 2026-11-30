@@ -1,29 +1,16 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { PlusCircle, Gamepad2, Users, Star, Clock, Trophy } from "lucide-react";
+import { PlusCircle, Compass, Users } from "lucide-react";
 import SlugCover from "@/components/ui/slug-cover";
-import Avatar from "@/components/ui/avatar";
 import LoadingSpinner from "@/components/ui/loading-spinner";
-import LikeButton from "@/components/social/like-button";
-import Comments from "@/components/social/comments";
+import FeedCard from "@/components/feed/feed-card";
 import { createClient } from "@/lib/supabase/server";
-import { formatHours } from "@/lib/library";
-import {
-  loadFeed,
-  FEED_PAGE_SIZE,
-  type FeedItem,
-  type FeedKind,
-} from "@/lib/feed";
+import { loadFeed, FEED_PAGE_SIZE } from "@/lib/feed";
 import { loadRecommendations } from "@/lib/recommendations";
 import FirstSteps from "@/components/onboarding/first-steps";
+import Landing from "@/components/landing/landing";
 
 const MAX_FEED_PAGES = 10;
-
-const kindLabel: Record<FeedKind, string> = {
-  session: "registrou uma sessão",
-  review: "publicou uma resenha",
-  completed: "zerou um jogo",
-};
 
 type HomeSearchParams = Promise<{ feed?: string }>;
 
@@ -73,22 +60,6 @@ async function Recommendations() {
   );
 }
 
-function formatWhen(item: FeedItem) {
-  if (item.dateOnly) {
-    return `em ${new Date(item.at).toLocaleDateString("pt-BR")}`;
-  }
-  const minutes = Math.floor(
-    (Date.now() - new Date(item.at).getTime()) / 60000,
-  );
-  if (minutes < 1) return "agora";
-  if (minutes < 60) return `há ${minutes} min`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `há ${hours} ${hours === 1 ? "hora" : "horas"}`;
-  const days = Math.floor(hours / 24);
-  if (days < 7) return `há ${days} ${days === 1 ? "dia" : "dias"}`;
-  return `em ${new Date(item.at).toLocaleDateString("pt-BR")}`;
-}
-
 function EmptyBox({
   title,
   children,
@@ -101,6 +72,41 @@ function EmptyBox({
       <p className="font-semibold text-gameda-text">{title}</p>
       {children && <p className="text-sm text-gameda-muted">{children}</p>}
     </div>
+  );
+}
+
+const DISCOVER_SIZE = 10;
+
+async function Discover() {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  const viewerId = (data?.claims?.sub as string | undefined) ?? null;
+  if (!viewerId) return null;
+
+  const { items } = await loadFeed(supabase, viewerId, DISCOVER_SIZE, "discover");
+
+  return (
+    <section className="space-y-4">
+      <h2 className="text-xl font-bold text-gameda-text flex items-center gap-2">
+        <Compass className="w-5 h-5 text-gameda-primary" />
+        Descobrir
+      </h2>
+      <p className="text-sm text-gameda-muted -mt-2">
+        Atividades recentes de jogadores que você ainda não segue.
+      </p>
+
+      {items.length === 0 ? (
+        <EmptyBox title="Nada para descobrir por enquanto">
+          Quando mais gente compartilhar sessões e resenhas, elas aparecem aqui.
+        </EmptyBox>
+      ) : (
+        <div className="space-y-4">
+          {items.map((item) => (
+            <FeedCard key={item.key} item={item} viewerId={viewerId} />
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -139,7 +145,7 @@ async function Feed({ searchParams }: { searchParams: HomeSearchParams }) {
       <EmptyBox title="Seu feed está vazio por enquanto">
         Siga outros jogadores para ver o que eles estão jogando. Comece por{" "}
         <Link
-          href="/explore"
+          href="/jogadores"
           className="font-semibold text-gameda-primary hover:text-gameda-primary-dark"
         >
           Explorar
@@ -161,96 +167,7 @@ async function Feed({ searchParams }: { searchParams: HomeSearchParams }) {
   return (
     <div className="space-y-4">
       {items.map((item) => (
-        <article
-          key={item.key}
-          className="bg-gameda-surface border border-gameda-border rounded-xl p-5 space-y-4 shadow-sm animate-fadeIn"
-        >
-          <header className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <Avatar
-                src={item.user.avatarUrl}
-                name={item.user.username}
-                className="w-10 h-10 text-base"
-              />
-              <div className="min-w-0">
-                <Link
-                  href={`/profile/${item.user.username}`}
-                  className="font-semibold text-gameda-text block truncate hover:text-gameda-primary transition-colors"
-                >
-                  @{item.user.username}
-                </Link>
-                <span className="text-xs text-gameda-muted">
-                  {kindLabel[item.kind]} {formatWhen(item)}
-                </span>
-              </div>
-            </div>
-            {item.platform && (
-              <span className="text-xs bg-gameda-primary/10 text-gameda-primary font-semibold px-2.5 py-1 rounded-full shrink-0">
-                {item.platform}
-              </span>
-            )}
-          </header>
-
-          <div className="bg-gameda-bg rounded-lg p-4 flex gap-4 items-center border border-gameda-border">
-            <SlugCover
-              slug={item.game.slug}
-              title={item.game.title}
-              className="w-16 h-20 text-lg"
-            />
-            <div className="space-y-1 min-w-0">
-              <Link
-                href={`/game/${item.game.slug}`}
-                className="font-bold text-gameda-text text-lg hover:text-gameda-primary transition-colors block"
-              >
-                {item.game.title}
-              </Link>
-              <div className="flex flex-wrap items-center gap-3 text-sm text-gameda-text">
-                {item.minutes !== null && (
-                  <span className="flex items-center gap-1">
-                    <Clock className="w-4 h-4 text-gameda-primary" />
-                    {formatHours(item.minutes)}
-                    {item.kind === "review" && " jogadas"}
-                  </span>
-                )}
-                {item.kind === "completed" && (
-                  <span className="flex items-center gap-1 text-amber-700 font-medium">
-                    <Trophy className="w-4 h-4" /> Zerado
-                  </span>
-                )}
-                {item.rating !== null && (
-                  <span className="flex items-center gap-1 text-amber-700 font-medium">
-                    <Star className="w-4 h-4 fill-gameda-accent text-gameda-accent" />
-                    {item.rating}.0
-                  </span>
-                )}
-              </div>
-              {item.text && (
-                <p className="text-sm text-gameda-text italic pt-1 line-clamp-4 break-words">
-                  &quot;{item.text}&quot;
-                </p>
-              )}
-            </div>
-          </div>
-
-          {item.targetId !== null &&
-            (item.kind === "session" || item.kind === "review") && (
-              <footer className="pt-3 border-t flex flex-row gap-5 border-gameda-border space-y-3">
-                <LikeButton
-                  target={{ kind: item.kind, id: item.targetId }}
-                  path="/"
-                  initialCount={item.likeCount}
-                  initialLiked={item.liked}
-                  viewerId={viewerId}
-                />
-                <Comments
-                  target={{ kind: item.kind, id: item.targetId }}
-                  path="/"
-                  comments={item.comments}
-                  viewerId={viewerId}
-                />
-              </footer>
-            )}
-        </article>
+        <FeedCard key={item.key} item={item} viewerId={viewerId} />
       ))}
 
       {hasMore && page < MAX_FEED_PAGES && (
@@ -268,7 +185,7 @@ async function Feed({ searchParams }: { searchParams: HomeSearchParams }) {
   );
 }
 
-export default function Home({
+function HomeLoggedIn({
   searchParams,
 }: {
   searchParams: HomeSearchParams;
@@ -309,6 +226,10 @@ export default function Home({
           <Suspense fallback={<LoadingSpinner text="Carregando feed..." />}>
             <Feed searchParams={searchParams} />
           </Suspense>
+
+          <Suspense fallback={<LoadingSpinner text="Carregando descobertas..." />}>
+            <Discover />
+          </Suspense>
         </div>
 
         {/* Recomendações */}
@@ -317,5 +238,25 @@ export default function Home({
         </Suspense>
       </div>
     </div>
+  );
+}
+async function HomeGate({ searchParams }: { searchParams: HomeSearchParams }) {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  const viewerId = (data?.claims?.sub as string | undefined) ?? null;
+
+  if (!viewerId) return <Landing />;
+  return <HomeLoggedIn searchParams={searchParams} />;
+}
+
+export default function Home({
+  searchParams,
+}: {
+  searchParams: HomeSearchParams;
+}) {
+  return (
+    <Suspense fallback={<LoadingSpinner text="Carregando..." />}>
+      <HomeGate searchParams={searchParams} />
+    </Suspense>
   );
 }

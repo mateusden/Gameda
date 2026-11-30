@@ -255,8 +255,8 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
       status: statusLabel[entry.status] ?? "Quero jogar",
     };
   });
-
-  const stats = [
+  const canSeeFollowLists = isOwn || !profile.is_private
+  const stats: { value: string | number; label: string; href?: string }[] = [
     {
       value: canSeeLibrary
         ? games.filter((g) => g.status === "Zerado").length
@@ -267,8 +267,16 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
       value: canSeeLibrary ? formatHours(totalMinutes) : "—",
       label: "Horas Registradas",
     },
-    { value: followingRes.count ?? 0, label: "Seguindo" },
-    { value: followersRes.count ?? 0, label: "Seguidores" },
+    {
+      value: followingRes.count ?? 0,
+      label: "Seguindo",
+      href: canSeeFollowLists ? `${profilePath}/seguindo` : undefined,
+    },
+    {
+      value: followersRes.count ?? 0,
+      label: "Seguidores",
+      href: canSeeFollowLists ? `${profilePath}/seguidores` : undefined,
+    },
   ];
 
   const memberSince = new Date(profile.created_at).toLocaleDateString("pt-BR", {
@@ -353,19 +361,34 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
         )}
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-gameda-border">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="bg-gameda-bg p-3.5 rounded-xl text-center border border-gameda-border"
-            >
-              <span className="text-xl font-bold text-gameda-text block">
-                {stat.value}
-              </span>
-              <span className="text-xs text-gameda-muted font-medium">
-                {stat.label}
-              </span>
-            </div>
-          ))}
+          {stats.map((stat) => {
+            const card = (
+              <>
+                <span className="text-xl font-bold text-gameda-text block">
+                  {stat.value}
+                </span>
+                <span className="text-xs text-gameda-muted font-medium">
+                  {stat.label}
+                </span>
+              </>
+            );
+            const base =
+              "bg-gameda-bg p-3.5 rounded-xl text-center border border-gameda-border";
+
+            return stat.href ? (
+              <Link
+                key={stat.label}
+                href={stat.href}
+                className={`${base} block hover:bg-gameda-sage/50 hover:border-gameda-primary/50 transition-colors`}
+              >
+                {card}
+              </Link>
+            ) : (
+              <div key={stat.label} className={base}>
+                {card}
+              </div>
+            );
+          })}
         </div>
       </div>
 

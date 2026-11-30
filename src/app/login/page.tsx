@@ -1,8 +1,8 @@
 
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { brToIso, isOldEnough, maskDate, MIN_AGE } from "@/lib/age";
 import Link from "next/link";
@@ -18,9 +18,12 @@ function translateError(message: string) {
   return "Algo deu errado. Tente de novo.";
 }
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
-  const [mode, setMode] = useState<Mode>("entrar");
+  const searchParams = useSearchParams()
+  const [mode, setMode] = useState<Mode>(
+    searchParams.get("modo") === "criar" ? "criar" : "entrar",
+  );
   const [username, setUsername] = useState("");
   const [birthDate, setBirthDate] = useState("");
   const [accepted, setAccepted] = useState(false);
@@ -297,5 +300,14 @@ export default function LoginPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginForm />
+    </Suspense>
   );
 }

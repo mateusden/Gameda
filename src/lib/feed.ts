@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CommentItem } from "@/components/social/comments";
 
 export type FeedKind = "session" | "review" | "completed";
+export type FeedScope = "following" | "discover";
 
 export interface FeedItem {
   key: string;
@@ -64,7 +65,8 @@ type CommentRow = CommentItem & { review_id: number | null; session_id: number |
 export async function loadFeed(
   supabase: SupabaseClient,
   viewerId: string,
-  limit = FEED_PAGE_SIZE
+  limit = FEED_PAGE_SIZE,
+  scope: FeedScope = "following"
 ) {
   const { data: follows } = await supabase
     .from("follows")
@@ -72,40 +74,57 @@ export async function loadFeed(
     .eq("follower_id", viewerId);
 
   const followingIds = (follows ?? []).map((f) => f.following_id as string);
-  if (followingIds.length === 0) {
+  if (scope === "following" && followingIds.length === 0) {
     return { items: [] as FeedItem[], followingCount: 0, hasMore: false };
   }
+
+  // following: só quem eu sigo. discover: todo mundo, menos eu e quem eu já sigo.
+  // A privacidade (perfil privado, show_* e bloqueios) é aplicada pelas políticas do banco.
+  const userOp = scope === "following" ? "in" : "not.in";
+  const userList = `(${(scope === "following" ? followingIds : [viewerId, ...followingIds]).join(",")})`;
 
   // Pede um item a mais em cada consulta só para saber se existe próxima página
   const fetchLimit = limit + 1;
 
-  const [sessionsRes, reviewsRes, completedRes, profilesRes] = await Promise.all([
+  const [sessionsRes, reviewsRes, completedRes] = await Promise.all([
     supabase
       .from("sessions")
       .select(
         "id, user_id, played_on, created_at, duration_minutes, comment, library_platforms(platform, library_entries(games(slug, title)))"
       )
-      .in("user_id", followingIds)
+      .filter("user_id", userOp, userList)
       .order("created_at", { ascending: false })
       .limit(fetchLimit),
     supabase
       .from("reviews")
       .select("id, user_id, rating, body, minutes_at_review, created_at, games(slug, title)")
-      .in("user_id", followingIds)
+      .filter("user_id", userOp, userList)
       .order("created_at", { ascending: false })
       .limit(fetchLimit),
     supabase
       .from("library_entries")
       .select("id, user_id, completed_at, games(slug, title), library_platforms(platform)")
-      .in("user_id", followingIds)
+      .filter("user_id", userOp, userList)
       .not("completed_at", "is", null)
       .order("completed_at", { ascending: false })
       .limit(fetchLimit),
-    supabase.from("profiles").select("id, username, avatar_url").in("id", followingIds),
   ]);
 
+  const sessionRows = (sessionsRes.data ?? []) as unknown as SessionRow[];
+  const reviewRows = (reviewsRes.data ?? []) as unknown as ReviewRow[];
+  const completedRows = (completedRes.data ?? []) as unknown as CompletedRow[];
+
+  // Perfis só dos autores que apareceram
+  const authorIds = [
+    ...new Set([...sessionRows, ...reviewRows, ...completedRows].map((r) => r.user_id)),
+  ];
+  const { data: profilesData } =
+    authorIds.length > 0
+      ? await supabase.from("profiles").select("id, username, avatar_url").in("id", authorIds)
+      : { data: [] };
+
   const profiles = new Map(
-    (profilesRes.data ?? []).map((p) => [
+    (profilesData ?? []).map((p) => [
       p.id as string,
       { username: p.username as string, avatarUrl: (p.avatar_url as string | null) ?? null },
     ])
@@ -113,7 +132,7 @@ export async function loadFeed(
 
   const items: FeedItem[] = [];
 
-  for (const s of (sessionsRes.data ?? []) as unknown as SessionRow[]) {
+  for (const s of sessionRows) {
     const game = s.library_platforms?.library_entries?.games;
     const user = profiles.get(s.user_id);
     if (!game || !user) continue;
@@ -135,7 +154,7 @@ export async function loadFeed(
     });
   }
 
-  for (const r of (reviewsRes.data ?? []) as unknown as ReviewRow[]) {
+  for (const r of reviewRows) {
     const user = profiles.get(r.user_id);
     if (!r.games || !user) continue;
     items.push({
@@ -156,7 +175,7 @@ export async function loadFeed(
     });
   }
 
-  for (const c of (completedRes.data ?? []) as unknown as CompletedRow[]) {
+  for (const c of completedRows) {
     const user = profiles.get(c.user_id);
     if (!c.games || !user) continue;
     items.push({

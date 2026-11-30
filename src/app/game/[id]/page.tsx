@@ -1,4 +1,3 @@
-
 import { Suspense } from "react";
 import Link from "next/link";
 import {
@@ -22,6 +21,7 @@ import Comments, { type CommentItem } from "@/components/social/comments";
 import SessionCard from "@/components/game/session-card";
 import EditableReview from "@/components/game/editable-review";
 import ReportButton from "@/components/social/report-button";
+import type { Metadata } from "next";
 
 interface GameDetailPageProps {
   params: Promise<{ id: string }>;
@@ -57,6 +57,34 @@ interface ReviewRow {
     username: string;
     avatar_url: string | null;
   } | null;
+}
+
+export async function generateMetadata({
+  params,
+}: GameDetailPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const game = await getGameBySlug(id);
+
+  if (!game) return { title: "Jogo não encontrado" };
+
+  const description = `Veja resenhas de ${game.name}, registre suas sessões e acompanhe quem está jogando no Gameda.`;
+
+  return {
+    title: game.name,
+    description,
+    openGraph: {
+      title: game.name,
+      description,
+      type: "website",
+      siteName: "Gameda",
+      locale: "pt_BR",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: game.name,
+      description,
+    },
+  };
 }
 
 async function GameContent({ params }: GameDetailPageProps) {

@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getGameBySlug } from "@/lib/igdb";
+import { loadOgFonts } from "@/lib/og-fonts";
 
 export const alt = "Jogo no Gameda";
 export const size = { width: 1200, height: 630 };
@@ -11,7 +12,7 @@ export default async function GameOgImage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const game = await getGameBySlug(id);
+  const [game, fonts] = await Promise.all([getGameBySlug(id), loadOgFonts()]);
 
   // Versão maior da capa da IGDB, para não ficar borrada
   const cover = game?.coverUrl?.replace("t_cover_big", "t_cover_big_2x") ?? null;
@@ -28,6 +29,7 @@ export default async function GameOgImage({
           padding: "60px 80px",
           background: "#F0EEE5",
           color: "#252923",
+          fontFamily: "Space Grotesk",
         }}
       >
         {cover && (
@@ -49,12 +51,13 @@ export default async function GameOgImage({
             flex: 1,
           }}
         >
-          <div style={{ fontSize: 40, fontWeight: 700, color: "#52765B" }}>
+          <div style={{ fontSize: 44, fontFamily: "Audiowide", color: "#52765B" }}>
             gameda
           </div>
           <div
             style={{
               fontSize: title.length > 30 ? 56 : 72,
+              fontFamily: "Ubuntu",
               fontWeight: 700,
               marginTop: 24,
               lineHeight: 1.1,
@@ -68,6 +71,6 @@ export default async function GameOgImage({
         </div>
       </div>
     ),
-    size,
+    { ...size, fonts },
   );
 }

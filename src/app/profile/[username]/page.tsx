@@ -20,6 +20,11 @@ import { loadSocial } from "@/lib/social";
 import Avatar from "@/components/ui/avatar";
 import ReportButton from "@/components/social/report-button";
 import BlockButton from "@/components/profile/block-button";
+import type { Metadata } from "next";
+import { createClient as createPublicClient } from "@supabase/supabase-js";
+import StatsSummary from "@/components/profile/stats-summary";
+import GoalCard from "@/components/goals/goal-card";
+
 
 interface ProfilePageProps {
   params: Promise<{ username: string }>;
@@ -91,6 +96,55 @@ function MoreLink({ href }: { href: string }) {
       </Link>
     </div>
   );
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ username: string }>;
+}): Promise<Metadata> {
+  const { username } = await params;
+
+  // Cliente sem cookies: o generateMetadata não pode ler sessão com cacheComponents.
+  // A leitura de perfis é pública no banco (política "perfis: leitura").
+  const supabase = createPublicClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+  );
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("username, display_name, bio, is_private")
+    .eq("username", username)
+    .maybeSingle();
+
+  if (!profile) return { title: "Perfil não encontrado" };
+
+  const title = `@${profile.username}`;
+
+  // Perfil privado: nada além do @ e de um texto genérico (sem bio, sem nome)
+  const description = profile.is_private
+    ? "Este perfil é privado."
+    : profile.bio?.trim()
+      ? profile.bio.trim().slice(0, 150)
+      : `Veja a biblioteca, as sessões e as resenhas de ${profile.display_name} no Gameda.`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} no Gameda`,
+      description,
+      type: "profile",
+      siteName: "Gameda",
+      locale: "pt_BR",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} no Gameda`,
+      description,
+    },
+  };
 }
 
 async function ProfileContent({ params, searchParams }: ProfilePageProps) {
@@ -394,6 +448,20 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-10">
+          {/* Meta do ano */}
+          {canSeeLibrary && (
+            <Suspense fallback={null}>
+              <GoalCard userId={profile.id} isOwn={isOwn} />
+            </Suspense>
+          )}
+          
+          {/* Estatísticas */}
+          {canSeeSessions && (
+            <Suspense fallback={<LoadingSpinner text="Carregando estatísticas..." />}>
+              <StatsSummary userId={profile.id} username={profile.username} />
+            </Suspense>
+          )}
+          
           {/* Biblioteca */}
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-gameda-text flex items-center gap-2">

@@ -8,6 +8,7 @@ import GameCover from "@/components/ui/game-cover";
 import { useGameSearch } from "@/hooks/use-game-search";
 import UserMenu from "@/components/layout/user-menu";
 import NotificationsBell from "@/components/layout/notifications-bell";
+import QuickSession from "@/components/session/quick-session";
 
 const navItems = [
   { href: "/", label: "Início" },
@@ -220,6 +221,7 @@ export default function Header() {
 
         <div className="flex items-center justify-end gap-3 text-gameda-text sm:gap-4">
           <SearchBox open={searchOpen} onOpenChange={setSearchOpen} />
+          <QuickSession />
           <NotificationsBell />
           <UserMenu className="hidden md:flex" />
 

@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { PlusCircle, Compass, Users } from "lucide-react";
+import { PlusCircle, Compass, Users, Goal } from "lucide-react";
 import SlugCover from "@/components/ui/slug-cover";
 import LoadingSpinner from "@/components/ui/loading-spinner";
 import FeedCard from "@/components/feed/feed-card";
@@ -9,6 +9,7 @@ import { loadFeed, FEED_PAGE_SIZE } from "@/lib/feed";
 import { loadRecommendations } from "@/lib/recommendations";
 import FirstSteps from "@/components/onboarding/first-steps";
 import Landing from "@/components/landing/landing";
+import GoalCard from "@/components/goals/goal-card";
 
 const MAX_FEED_PAGES = 10;
 
@@ -187,8 +188,10 @@ async function Feed({ searchParams }: { searchParams: HomeSearchParams }) {
 
 function HomeLoggedIn({
   searchParams,
+  viewerId,
 }: {
   searchParams: HomeSearchParams;
+  viewerId: string
 }) {
   return (
     <div className="space-y-8 pb-12">
@@ -214,6 +217,10 @@ function HomeLoggedIn({
 
       <Suspense fallback={null}>
         <FirstSteps />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <GoalCard userId={viewerId} isOwn />
       </Suspense>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -246,7 +253,7 @@ async function HomeGate({ searchParams }: { searchParams: HomeSearchParams }) {
   const viewerId = (data?.claims?.sub as string | undefined) ?? null;
 
   if (!viewerId) return <Landing />;
-  return <HomeLoggedIn searchParams={searchParams} />;
+  return <HomeLoggedIn searchParams={searchParams} viewerId={viewerId} />;
 }
 
 export default function Home({

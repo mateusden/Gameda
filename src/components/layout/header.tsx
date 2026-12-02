@@ -221,8 +221,10 @@ export default function Header() {
 
         <div className="flex items-center justify-end gap-3 text-gameda-text sm:gap-4">
           <SearchBox open={searchOpen} onOpenChange={setSearchOpen} />
-          <QuickSession />
-          <NotificationsBell />
+          <div className={searchOpen ? "hidden sm:contents" : "contents"}>
+            <QuickSession />
+            <NotificationsBell />
+          </div>
           <UserMenu className="hidden md:flex" />
 
           <button

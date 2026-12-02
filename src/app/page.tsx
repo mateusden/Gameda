@@ -10,6 +10,7 @@ import { loadRecommendations } from "@/lib/recommendations";
 import FirstSteps from "@/components/onboarding/first-steps";
 import Landing from "@/components/landing/landing";
 import GoalCard from "@/components/goals/goal-card";
+import WeeklyReleases from "@/components/home/weekly-releases";
 
 const MAX_FEED_PAGES = 10;
 
@@ -239,10 +240,15 @@ function HomeLoggedIn({
           </Suspense>
         </div>
 
-        {/* Recomendações */}
-        <Suspense fallback={<LoadingSpinner text="Carregando..." />}>
-          <Recommendations />
-        </Suspense>
+        {/* Lançamentos e recomendações */}
+        <div className="space-y-8">
+          <Suspense fallback={null}>
+            <WeeklyReleases />
+          </Suspense>
+          <Suspense fallback={<LoadingSpinner text="Carregando..." />}>
+            <Recommendations />
+          </Suspense>
+        </div>
       </div>
     </div>
   );

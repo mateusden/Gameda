@@ -52,6 +52,7 @@ export interface GameInfo {
   name: string;
   summary: string | null; // vem em inglês da IGDB
   releaseYear: number | null;
+  releaseDate: number | null;
   coverUrl: string | null;
   platforms: string[];
   genres: string[];
@@ -74,6 +75,7 @@ function normalize(raw: IgdbGameRaw): GameInfo {
     releaseYear: raw.first_release_date
       ? new Date(raw.first_release_date * 1000).getUTCFullYear()
       : null,
+    releaseDate: raw.first_release_date ?? null,
     coverUrl: raw.cover ? buildCoverUrl(raw.cover.image_id) : null,
     platforms: raw.platforms?.map((p) => p.name) ?? [],
     genres: raw.genres?.map((g) => g.name) ?? [],
@@ -145,4 +147,17 @@ export async function getPopularGames(limit = 12): Promise<GameInfo[]> {
   return queryGames(
     `fields ${FIELDS}; where ${SEARCH_FILTER} & total_rating_count > 200 & first_release_date != null; sort total_rating_count desc; limit ${limit};`
   );
+}
+
+export async function getReleasesBetween(
+  fromUnix: number,
+  toUnix: number,
+  limit = 6
+) : Promise<GameInfo[]> {
+  const from = Math.floor(fromUnix);
+  const to = Math.floor(toUnix);
+  if (!Number.isFinite(from) || !Number.isFinite(to)) return [];
+  return queryGames(
+    `fields ${FIELDS}; where ${SEARCH_FILTER} & first_release_date >= ${from} & first_release_date <= ${to} & hypes > 0; sort hypes desc; limit ${limit};`
+  )
 }

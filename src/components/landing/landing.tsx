@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Clock, Gamepad2, MessageSquare, Users } from "lucide-react";
 import GameCover from "@/components/ui/game-cover";
 import { getPopularGames } from "@/lib/igdb";
+import { Suspense } from "react";
+import WeeklyReleases from "@/components/home/weekly-releases";
 
 const features = [
   {
@@ -70,6 +72,11 @@ export default async function Landing() {
           </div>
         ))}
       </section>
+
+      {/* Lançamentos da semana */}
+      <Suspense fallback={null}>
+        <WeeklyReleases />
+      </Suspense>
 
       {/* Jogos populares */}
       {popular.length > 0 && (

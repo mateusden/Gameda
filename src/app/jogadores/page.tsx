@@ -59,13 +59,13 @@ async function Players({ searchParams }: { searchParams: PlayersSearchParams }) 
   const players = (rows ?? []) as PlayerRow[];
 
   return (
-    <div className="space-y-8 pb-12">
-      <div className="border-b border-gameda-border pb-6 space-y-4">
+    <div className="space-y-9 pb-16">
+      <div className="border-b border-gameda-brown/25 pb-8 pt-3 space-y-5">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-gameda-text">
+          <h1 className="gameda-display mt-3 text-5xl text-gameda-text sm:text-6xl">
             Jogadores
           </h1>
-          <p className="text-gameda-text text-sm sm:text-base mt-1">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-gameda-muted sm:text-base">
             Encontre pessoas para seguir e ver o que elas estão jogando.
           </p>
         </div>
@@ -79,7 +79,7 @@ async function Players({ searchParams }: { searchParams: PlayersSearchParams }) 
               name="q"
               defaultValue={q ?? ""}
               placeholder="Buscar por @usuário ou nome..."
-              className="w-full bg-gameda-surface border border-gameda-border rounded-xl pl-12 pr-4 py-3 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-primary/60 outline-none transition-colors"
+              className="w-full border-b border-gameda-border bg-transparent py-3 pl-12 pr-4 text-sm text-gameda-text placeholder:text-gameda-muted outline-none transition-colors focus:border-gameda-accent"
             />
           </label>
         </Form>
@@ -107,17 +107,17 @@ async function Players({ searchParams }: { searchParams: PlayersSearchParams }) 
           )}
         </div>
       ) : (
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-fadeIn">
+        <ul className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2 animate-fadeIn">
           {players.map((player) => (
             <li key={player.id}>
               <Link
                 href={`/profile/${player.username}`}
-                className="bg-gameda-surface border border-gameda-border rounded-xl p-4 shadow-sm hover:border-gameda-primary/50 hover:shadow-md transition-all duration-200 flex items-center gap-3 group"
+                className="group flex items-center gap-4 border-t border-gameda-border py-5 transition-colors hover:border-gameda-accent"
               >
                 <Avatar
                   src={player.avatar_url}
                   name={player.username}
-                  className="w-12 h-12 text-lg"
+                  className="h-14 w-14 border border-gameda-border text-lg"
                 />
                 <div className="min-w-0 flex-1">
                   <span className="font-semibold text-gameda-text block truncate group-hover:text-gameda-primary transition-colors">

@@ -136,11 +136,11 @@ export default function AvatarUploader({
   };
 
   return (
-    <div className="flex items-center gap-5">
+    <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
       <Avatar
         src={current}
         name={username}
-        className="w-20 h-20 text-3xl border-2 border-gameda-primary/30"
+        className="w-20 h-20 text-3xl border border-gameda-border"
       />
 
       <div className="space-y-2">
@@ -149,7 +149,7 @@ export default function AvatarUploader({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className="flex items-center gap-2 bg-gameda-primary hover:bg-gameda-primary-dark disabled:opacity-60 text-white px-4 py-2 rounded-xl font-medium text-sm transition-colors cursor-pointer"
+            className="flex items-center gap-2 bg-gameda-primary hover:bg-gameda-primary-dark disabled:opacity-60 text-white px-4 py-2 rounded-md font-semibold text-sm transition-colors cursor-pointer"
           >
             <Camera className="w-4 h-4" />
             {busy ? "Enviando..." : "Trocar foto"}
@@ -160,7 +160,7 @@ export default function AvatarUploader({
               type="button"
               onClick={handleRemove}
               disabled={busy}
-              className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium text-gameda-text hover:bg-gameda-sage/50 disabled:opacity-60 transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-3 py-2 rounded-md text-sm font-semibold text-gameda-text hover:bg-gameda-sage/50 disabled:opacity-60 transition-colors cursor-pointer"
             >
               <Trash2 className="w-4 h-4 text-gameda-danger" />
               Remover

@@ -222,7 +222,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-gameda-brown/20 bg-gameda-surface/95 backdrop-blur">
-      <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] items-center px-4 sm:px-6 md:h-20 md:grid-cols-[1fr_auto_1fr] lg:px-8">
+      <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 md:h-20 lg:px-8">
         <Link
           href="/"
           aria-label="Gameda — início"
@@ -232,7 +232,7 @@ export default function Header() {
         </Link>
 
         <nav
-          className="hidden items-center gap-7 md:flex"
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 md:flex"
           aria-label="Navegação principal"
         >
           {navItems.map((item) => (

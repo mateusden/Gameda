@@ -30,7 +30,7 @@ export default function DeleteAccount({ username }: { username: string }) {
   };
 
   return (
-    <section className="bg-gameda-surface border border-gameda-danger/30 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+    <section className="border border-gameda-danger/30 bg-gameda-surface p-5 sm:p-7 space-y-4">
       <div className="space-y-1">
         <h2 className="text-lg font-bold text-gameda-text">Excluir conta</h2>
         <p className="text-sm text-gameda-text">
@@ -44,7 +44,7 @@ export default function DeleteAccount({ username }: { username: string }) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-gameda-danger border border-gameda-danger/40 hover:bg-gameda-danger/10 transition-colors cursor-pointer"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold text-gameda-danger border border-gameda-danger/40 hover:bg-gameda-danger/10 transition-colors cursor-pointer"
         >
           <Trash2 className="w-4 h-4" />
           Excluir minha conta
@@ -60,7 +60,7 @@ export default function DeleteAccount({ username }: { username: string }) {
               onChange={(e) => setConfirmation(e.target.value)}
               autoComplete="off"
               placeholder={username}
-              className="w-full bg-gameda-bg border border-gameda-border rounded-lg px-3 py-2.5 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-danger/60 outline-none"
+              className="w-full bg-gameda-bg border border-gameda-border rounded-md px-3 py-3 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-danger/60 outline-none"
             />
           </label>
 
@@ -74,7 +74,7 @@ export default function DeleteAccount({ username }: { username: string }) {
             <button
               type="submit"
               disabled={pending || confirmation.trim() !== username}
-              className="bg-gameda-danger hover:bg-gameda-danger/90 disabled:opacity-50 text-white px-5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer"
+              className="bg-gameda-danger hover:bg-gameda-danger/90 disabled:opacity-50 text-white px-5 py-2.5 rounded-md text-sm font-semibold transition-colors cursor-pointer"
             >
               {pending ? "Excluindo..." : "Excluir definitivamente"}
             </button>

@@ -26,6 +26,7 @@ function SearchBox({ open, onOpenChange }: SearchBoxProps) {
   const router = useRouter();
   const boxRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const mobileInputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
 
   const hasQuery = query.trim().length > 0;
@@ -37,7 +38,12 @@ function SearchBox({ open, onOpenChange }: SearchBoxProps) {
   };
 
   useEffect(() => {
-    if (open) inputRef.current?.focus();
+    if (!open) return;
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      mobileInputRef.current?.focus();
+    } else {
+      inputRef.current?.focus();
+    }
   }, [open]);
 
   useEffect(() => {
@@ -127,7 +133,7 @@ function SearchBox({ open, onOpenChange }: SearchBoxProps) {
           <form onSubmit={handleSubmit} className="flex items-center gap-2 border-b border-gameda-border p-3 md:hidden">
             <Search size={18} className="shrink-0 text-gameda-muted" />
             <input
-              ref={inputRef}
+              ref={mobileInputRef}
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}

@@ -70,7 +70,7 @@ interface ReviewRow {
 
 function LockedBox({ children }: { children: React.ReactNode }) {
   return (
-    <div className="py-8 text-center bg-gameda-surface rounded-xl border border-dashed border-gameda-border flex items-center justify-center gap-2 text-sm text-gameda-muted">
+    <div className="flex items-center justify-center gap-2 border border-dashed border-gameda-border bg-gameda-surface px-5 py-8 text-center text-sm text-gameda-muted">
       <Lock className="w-4 h-4" />
       {children}
     </div>

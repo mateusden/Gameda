@@ -77,7 +77,7 @@ async function FollowListContent({ params }: PageProps) {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 pb-12">
+    <div className="mx-auto max-w-2xl space-y-6 px-1 pb-12 sm:px-0">
       <div className="space-y-2">
         <Link
           href={`/profile/${profile.username}`}
@@ -85,7 +85,7 @@ async function FollowListContent({ params }: PageProps) {
         >
           <ArrowLeft className="w-4 h-4" />@{profile.username}
         </Link>
-        <h1 className="text-3xl font-bold tracking-tight text-gameda-text">
+        <h1 className="gameda-display text-3xl tracking-tight text-gameda-text sm:text-4xl">
           {title}
         </h1>
       </div>
@@ -106,7 +106,7 @@ async function FollowListContent({ params }: PageProps) {
           {people.map((person) => (
             <li
               key={person.id}
-              className="flex items-center gap-3 bg-gameda-surface border border-gameda-border rounded-xl p-3 shadow-sm"
+              className="flex min-w-0 items-center gap-3 border-b border-gameda-border bg-gameda-surface px-2 py-3 sm:px-3"
             >
               <Link
                 href={`/profile/${person.username}`}
@@ -115,13 +115,13 @@ async function FollowListContent({ params }: PageProps) {
                 <Avatar
                   src={person.avatar_url}
                   name={person.username}
-                  className="w-10 h-10 text-base"
+                  className="h-10 w-10 shrink-0 text-base"
                 />
                 <div className="min-w-0">
-                  <span className="block font-semibold text-gameda-text truncate group-hover:text-gameda-primary transition-colors">
+                  <span className="block truncate text-sm font-semibold text-gameda-text transition-colors group-hover:text-gameda-primary sm:text-base">
                     @{person.username}
                   </span>
-                  <span className="block text-xs text-gameda-muted truncate">
+                  <span className="block truncate text-xs text-gameda-muted">
                     {person.display_name}
                   </span>
                 </div>

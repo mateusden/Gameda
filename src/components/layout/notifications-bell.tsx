@@ -247,19 +247,20 @@ export default function NotificationsBell({
 
       {open && (
         <div className="fixed left-1/2 top-[4.75rem] z-50 w-[min(24rem,calc(100vw-1.5rem))] -translate-x-1/2 overflow-hidden border border-gameda-border bg-gameda-surface shadow-lg animate-fadeIn sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-3 sm:w-[min(22rem,calc(100vw-2rem))] sm:translate-x-0">
-          <p className="border-b border-gameda-border px-4 py-2.5 text-sm font-bold text-gameda-text">
-            Notificações
-          </p>
+          <div className="border-b border-gameda-border px-4 py-3">
+            <p className="gameda-kicker mb-1">Gameda / atividade</p>
+            <p className="gameda-display text-lg font-bold text-gameda-text">Notificações</p>
+          </div>
 
           {items === null && (
             <p className="px-4 py-5 text-sm text-gameda-muted">Carregando notificações...</p>
           )}
 
           {items !== null && items.length === 0 && (
-            <p className="px-4 py-6 text-center text-sm text-gameda-muted">
-              Nada por aqui ainda. Quando alguém seguir, curtir ou comentar,
-              aparece aqui.
-            </p>
+            <div className="px-5 py-8 text-center">
+              <p className="gameda-kicker mb-2">Tudo em silêncio</p>
+              <p className="text-sm text-gameda-muted">Quando alguém seguir, curtir ou comentar, aparece aqui.</p>
+            </div>
           )}
 
           {items !== null && items.length > 0 && (
@@ -269,8 +270,8 @@ export default function NotificationsBell({
                   <Link
                     href={hrefFor(n)}
                     onClick={() => setOpen(false)}
-                    className={`flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-gameda-sage/50 ${
-                      n.read_at ? "" : "bg-gameda-sage/50"
+                    className={`flex items-start gap-3 px-4 py-3 transition-colors hover:bg-gameda-sage/40 ${
+                      n.read_at ? "" : "bg-gameda-sage/35"
                     }`}
                   >
                     <Avatar

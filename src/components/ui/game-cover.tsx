@@ -1,10 +1,10 @@
 import Image from "next/image";
 
 const palettes = [
-  "bg-linear-to-br from-[#66836A] to-[#263A30]",
-  "bg-linear-to-br from-[#343A35] to-[#5A635B]",
-  "bg-linear-to-br from-[#A9574D] to-[#6E342D]",
-  "bg-linear-to-br from-[#263A30] to-[#66836A]",
+  "bg-linear-to-br from-[#D97942] to-[#594333]",
+  "bg-linear-to-br from-[#52765B] to-[#343A35]",
+  "bg-linear-to-br from-[#B96C48] to-[#6F4435]",
+  "bg-linear-to-br from-[#8B9B79] to-[#3E5E47]",
 ];
 
 function hash(text: string) {
@@ -51,7 +51,7 @@ export default function GameCover({ title, coverUrl, className = "w-16 h-20" }: 
     <div
       role="img"
       aria-label={`Capa de ${title}`}
-      className={`${palette} ${className} shrink-0 rounded-lg flex items-center justify-center text-[#F3EFE6] font-bold tracking-tight shadow-sm select-none`}
+      className={`${palette} ${className} shrink-0 rounded-lg flex items-center justify-center text-[#F5F0E6] font-bold tracking-tight shadow-sm select-none`}
     >
       {initials}
     </div>

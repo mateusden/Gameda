@@ -342,21 +342,21 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
   });
 
   return (
-    <div className="space-y-8 pb-12 max-w-5xl mx-auto">
+    <div className="mx-auto max-w-6xl space-y-10 pb-16">
       {/* Cabeçalho do perfil */}
-      <div className="bg-gameda-surface border border-gameda-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div className="relative overflow-hidden border-b border-gameda-brown/25 bg-gameda-surface/70 px-5 py-7 sm:px-8 sm:py-9 space-y-6">
+        <div className="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           <div className="flex items-center gap-5">
             <Avatar
               src={profile.avatar_url}
               name={profile.username}
-              className="w-24 h-24 sm:w-30 sm:h-30 text-3xl border-3 border-gameda-primary/70"
+              className="h-24 w-24 border-2 border-gameda-accent sm:h-28 sm:w-28 text-3xl"
             />
             <div className="space-y-1 min-w-0">
-              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-gameda-text truncate">
+              <h1 className="gameda-display max-w-full truncate text-4xl text-gameda-text sm:text-5xl">
                 @{profile.username}
               </h1>
-              <p className="text-sm font-medium text-gameda-primary">
+              <p className="mt-1 text-sm font-semibold uppercase tracking-[0.12em] text-gameda-primary">
                 {profile.display_name}
               </p>
               <p className="text-xs text-gameda-muted pt-1">
@@ -417,7 +417,7 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
           </div>
         )}
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-gameda-border">
+        <div className="grid grid-cols-2 gap-px border-t border-gameda-border bg-gameda-border pt-5 sm:grid-cols-4">
           {stats.map((stat) => {
             const card = (
               <>
@@ -430,7 +430,7 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
               </>
             );
             const base =
-              "bg-gameda-bg p-3.5 rounded-xl text-center border border-gameda-border";
+              "bg-gameda-surface px-3 py-4 text-center";
 
             return stat.href ? (
               <Link
@@ -449,8 +449,8 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-10">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(250px,1fr)] lg:gap-12">
+        <div className="min-w-0 space-y-12">
           {/* Meta do ano */}
           {canSeeLibrary && (
             <Suspense fallback={null}>

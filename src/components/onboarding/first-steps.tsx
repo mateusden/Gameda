@@ -49,26 +49,26 @@ export default async function FirstSteps() {
   if (doneCount === steps.length) return null;
 
   return (
-    <section className="bg-gameda-surface border border-gameda-border rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+    <section className="relative overflow-hidden border border-gameda-border bg-gameda-surface p-5 sm:p-6 shadow-sm space-y-5">\n      <div className="absolute left-0 top-0 h-1 w-16 bg-gameda-accent" />
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-lg font-bold text-gameda-text">Primeiros passos</h2>
-        <span className="text-xs font-semibold text-gameda-primary bg-gameda-primary/10 px-2.5 py-1 rounded-full">
+        <div>\n          <p className="gameda-kicker mb-1">Gameda / começo</p>\n          <h2 className="gameda-display text-xl font-bold text-gameda-text">Primeiros passos</h2>\n        </div>
+        <span className="text-xs font-semibold text-gameda-primary bg-gameda-sage/70 px-2.5 py-1 rounded-md">
           {doneCount} de {steps.length}
         </span>
       </div>
 
-      <ul className="space-y-1">
+      <ul className="space-y-1 divide-y divide-gameda-border/70">
         {steps.map((step) => (
           <li key={step.label}>
             {step.done ? (
-              <span className="flex items-center gap-3 p-2 text-sm text-gameda-muted line-through">
+              <span className="flex items-center gap-3 px-2 py-3 text-sm text-gameda-muted line-through">
                 <Check className="w-5 h-5 shrink-0 text-gameda-primary" />
                 {step.label}
               </span>
             ) : (
               <Link
                 href={step.href}
-                className="flex items-center gap-3 p-2 rounded-lg text-sm font-medium text-gameda-text hover:bg-gameda-sage/50 transition-colors"
+                className="flex items-center gap-3 px-2 py-3 text-sm font-medium text-gameda-text hover:bg-gameda-sage/50 transition-colors"
               >
                 <Circle className="w-5 h-5 shrink-0 text-gameda-muted" />
                 {step.label}

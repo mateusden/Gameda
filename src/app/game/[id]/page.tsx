@@ -208,13 +208,13 @@ async function GameContent({ params }: GameDetailPageProps) {
   }
 
   return (
-    <div className="space-y-8 pb-12 max-w-5xl mx-auto">
+    <div className="mx-auto max-w-6xl space-y-12 pb-16">
       {/* Informações gerais do jogo */}
-      <div className="bg-gameda-surface border border-gameda-border rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row gap-8 items-start">
+      <div className="grid grid-cols-1 gap-8 border-b border-gameda-brown/25 pb-9 pt-3 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-10">
         <GameCover
           title={info.title}
           coverUrl={info.coverUrl}
-          className="w-full md:w-56 h-72 text-5xl"
+          className="h-[22rem] w-full text-5xl md:h-[21rem] md:w-60"
         />
 
         <div className="space-y-4 flex-1">
@@ -229,7 +229,7 @@ async function GameContent({ params }: GameDetailPageProps) {
                 </span>
               ))}
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-gameda-text pt-1">
+            <h1 className="gameda-display pt-1 text-4xl text-gameda-text sm:text-5xl">
               {info.title}
             </h1>
           </div>
@@ -284,9 +284,9 @@ async function GameContent({ params }: GameDetailPageProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(300px,1fr)] lg:gap-14">
         {/* Minhas sessões */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="min-w-0 space-y-7">
           <h2 className="text-xl font-bold text-gameda-text flex items-center gap-2">
             <Clock className="w-5 h-5 text-gameda-primary" />
             Meu Histórico de Sessões

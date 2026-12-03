@@ -30,7 +30,7 @@ async function EditProfileContent({ searchParams }: EditProfilePageProps) {
   if (!profile) redirect("/");
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 pb-12">
+    <div className="mx-auto max-w-3xl space-y-7 pb-12">
       <div>
         <h1 className="text-3xl font-bold tracking-tight text-gameda-text">
           Editar perfil
@@ -41,14 +41,14 @@ async function EditProfileContent({ searchParams }: EditProfilePageProps) {
       </div>
 
       {novo && (
-        <div className="bg-gameda-primary/10 border border-gameda-primary/30 rounded-xl px-4 py-3 text-sm text-gameda-text">
+        <div className="border-l-2 border-gameda-accent bg-gameda-sage/50 px-4 py-3 text-sm text-gameda-text">
           <strong className="text-gameda-primary">Bem-vindo ao Gameda!</strong>{" "}
           Escolha o seu @ abaixo. Seu nome e sua foto vieram do Google, e você
           pode trocar os dois aqui.
         </div>
       )}
 
-      <div className="bg-gameda-surface border border-gameda-border rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div className="border border-gameda-border bg-gameda-surface p-5 sm:p-7">
         <AvatarUploader
           userId={profile.id}
           username={profile.username}

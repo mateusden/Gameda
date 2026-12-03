@@ -246,7 +246,7 @@ export default function NotificationsBell({
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-3 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-gameda-border bg-gameda-surface shadow-lg animate-fadeIn">
+        <div className="fixed left-1/2 top-[4.75rem] z-50 w-[min(24rem,calc(100vw-1.5rem))] -translate-x-1/2 overflow-hidden border border-gameda-border bg-gameda-surface shadow-lg animate-fadeIn sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-3 sm:w-[min(22rem,calc(100vw-2rem))] sm:translate-x-0">
           <p className="border-b border-gameda-border px-4 py-2.5 text-sm font-bold text-gameda-text">
             Notificações
           </p>

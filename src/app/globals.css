@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-gameda-bg: #F0EEE5;
-  --color-gameda-surface: #FFFFFF;
-  --color-gameda-text: #252923;
+  --color-gameda-bg: #E9E3D5;
+  --color-gameda-surface: #F5F0E6;
+  --color-gameda-text: #343A35;
   --color-gameda-primary: #52765B;
   --color-gameda-primary-dark: #3E5E47;
   --color-gameda-sage: #D8DFD2;
-  --color-gameda-accent: #D5A45C;
-  --color-gameda-muted: #77776E;
-  --color-gameda-border: #DCDAD0;
-    --color-gameda-danger: #B5483F;
+  --color-gameda-accent: #D97942;
+  --color-gameda-brown: #594333;
+  --color-gameda-muted: #777268;
+  --color-gameda-border: #D3CABB;
+  --color-gameda-danger: #B5483F;
 
   --font-sans: var(--font-space-grotesk);
   --font-heading: var(--font-ubuntu);
@@ -18,14 +19,8 @@
   --animate-fadeIn: fadeIn 0.25s ease-out;
 
   @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(4px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }
 
@@ -41,10 +36,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1,
-h2,
-h3,
-h4 {
+h1, h2, h3, h4 {
   font-family: var(--font-ubuntu), sans-serif;
 }
 
@@ -54,17 +46,44 @@ h4 {
   letter-spacing: 0.015em;
 }
 
+::selection {
+  background: var(--color-gameda-primary);
+  color: #F5F0E6;
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-gameda-primary);
-  outline-offset: 2px;
+  outline: 2px solid var(--color-gameda-accent);
+  outline-offset: 3px;
   border-radius: 0.375rem;
 }
 
+.gameda-grain {
+  background-image: radial-gradient(rgba(52, 58, 53, 0.10) 0.55px, transparent 0.55px);
+  background-size: 6px 6px;
+}
+
+.gameda-kicker {
+  color: var(--color-gameda-brown);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.gameda-display {
+  font-family: var(--font-ubuntu), sans-serif;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.gameda-outline {
+  -webkit-text-stroke: 1px currentColor;
+  color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  * {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }

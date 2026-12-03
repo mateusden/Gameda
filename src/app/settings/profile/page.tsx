@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import LoadingSpinner from "@/components/ui/loading-spinner";
 import EditProfileForm from "@/components/profile/edit-profile-form";
@@ -12,6 +13,8 @@ interface EditProfilePageProps {
 
 async function EditProfileContent({ searchParams }: EditProfilePageProps) {
   const { novo } = await searchParams;
+
+  await connection();
 
   const supabase = await createClient();
   const { data: claimsData } = await supabase.auth.getClaims();

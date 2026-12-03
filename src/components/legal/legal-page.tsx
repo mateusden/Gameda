@@ -42,33 +42,54 @@ export default function LegalPage({
       </header>
 
       <div className="grid grid-cols-1 gap-10 pt-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">
-        <aside className="h-fit border-l-2 border-gameda-border pl-4 lg:sticky lg:top-28">
-          <p className="gameda-kicker mb-3">Nesta página</p>
-          <nav aria-label="Índice do documento" className="space-y-2">
-            {sections.map((section, index) => (
-              <Link
-                key={section.title}
-                href={`#legal-section-${index + 1}`}
-                className="block text-sm leading-snug text-gameda-muted transition-colors hover:text-gameda-primary"
-              >
-                <span className="mr-2 font-semibold text-gameda-accent">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {section.title}
-              </Link>
-            ))}
-          </nav>
-          <div className="mt-8 border-t border-gameda-border pt-4">
-            <p className="text-xs leading-relaxed text-gameda-muted">
-              Este documento faz parte das informações oficiais do Gameda.
-            </p>
-            <div className="mt-3 flex flex-col gap-2 text-xs font-semibold">
-              <Link href="/termos" className="text-gameda-primary hover:text-gameda-primary-dark">
-                Termos de Uso
-              </Link>
-              <Link href="/privacidade" className="text-gameda-primary hover:text-gameda-primary-dark">
-                Política de Privacidade
-              </Link>
+        <aside className="h-fit lg:sticky lg:top-28">
+          <details className="border border-gameda-border bg-gameda-surface p-4 lg:hidden">
+            <summary className="cursor-pointer text-sm font-semibold text-gameda-text">
+              Índice do documento
+            </summary>
+            <nav aria-label="Índice do documento" className="mt-4 space-y-2 border-l-2 border-gameda-border pl-3">
+              {sections.map((section, index) => (
+                <Link
+                  key={section.title}
+                  href={`#legal-section-${index + 1}`}
+                  className="block text-sm leading-snug text-gameda-muted transition-colors hover:text-gameda-primary"
+                >
+                  <span className="mr-2 font-semibold text-gameda-accent">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {section.title}
+                </Link>
+              ))}
+            </nav>
+          </details>
+          <div className="hidden border-l-2 border-gameda-border pl-4 lg:block">
+            <p className="gameda-kicker mb-3">Nesta página</p>
+            <nav aria-label="Índice do documento" className="space-y-2">
+              {sections.map((section, index) => (
+                <Link
+                  key={section.title}
+                  href={`#legal-section-${index + 1}`}
+                  className="block text-sm leading-snug text-gameda-muted transition-colors hover:text-gameda-primary"
+                >
+                  <span className="mr-2 font-semibold text-gameda-accent">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {section.title}
+                </Link>
+              ))}
+            </nav>
+            <div className="mt-8 border-t border-gameda-border pt-4">
+              <p className="text-xs leading-relaxed text-gameda-muted">
+                Este documento faz parte das informações oficiais do Gameda.
+              </p>
+              <div className="mt-3 flex flex-col gap-2 text-xs font-semibold">
+                <Link href="/termos" className="text-gameda-primary hover:text-gameda-primary-dark">
+                  Termos de Uso
+                </Link>
+                <Link href="/privacidade" className="text-gameda-primary hover:text-gameda-primary-dark">
+                  Política de Privacidade
+                </Link>
+              </div>
             </div>
           </div>
         </aside>

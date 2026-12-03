@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Link from "next/link";
 import { PlusCircle, Compass, Users, Goal } from "lucide-react";
 import SlugCover from "@/components/ui/slug-cover";
@@ -192,11 +193,10 @@ function HomeLoggedIn({
   viewerId,
 }: {
   searchParams: HomeSearchParams;
-  viewerId: string
+  viewerId: string;
 }) {
   return (
     <div className="space-y-8 pb-12">
-      {/* Boas-vindas */}
       <section className="relative overflow-hidden border border-gameda-brown/20 bg-gameda-surface p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="space-y-2">
           <h1 className="gameda-display text-3xl sm:text-4xl text-gameda-text">
@@ -225,7 +225,6 @@ function HomeLoggedIn({
       </Suspense>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Feed */}
         <div className="lg:col-span-2 space-y-6">
           <h2 className="text-xl font-bold text-gameda-text flex items-center gap-2">
             <Users className="w-5 h-5 text-gameda-primary" />
@@ -240,7 +239,6 @@ function HomeLoggedIn({
           </Suspense>
         </div>
 
-        {/* Lançamentos e recomendações */}
         <div className="space-y-8">
           <Suspense fallback={null}>
             <WeeklyReleases />
@@ -253,6 +251,7 @@ function HomeLoggedIn({
     </div>
   );
 }
+
 async function HomeGate({ searchParams }: { searchParams: HomeSearchParams }) {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();

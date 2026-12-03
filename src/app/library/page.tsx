@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { ArrowUpRight, PlusCircle } from "lucide-react";
 import LoadingSpinner from "@/components/ui/loading-spinner";
 import ProfileLibrary from "@/components/profile/profile-library";
@@ -8,6 +9,8 @@ import { createClient } from "@/lib/supabase/server";
 import { formatHours, loadLibrary } from "@/lib/library";
 
 async function LibraryContent() {
+  await connection();
+
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   const userId = data?.claims?.sub as string | undefined;

@@ -52,8 +52,9 @@ function AgeForm() {
     <div className="mx-auto max-w-md py-8 sm:py-12">
       <div className="relative overflow-hidden border border-gameda-border bg-gameda-surface p-6 sm:p-9 shadow-sm space-y-6">
         <div className="absolute left-0 top-0 h-1 w-20 bg-gameda-accent" />
-        <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-gameda-text">
+        <div className="space-y-2">
+          <p className="gameda-kicker">Gameda / boas-vindas</p>
+          <h1 className="gameda-display text-3xl sm:text-4xl font-bold text-gameda-text">
             Só mais uma coisa
           </h1>
           <p className="text-sm text-gameda-muted">

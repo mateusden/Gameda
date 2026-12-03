@@ -63,7 +63,7 @@ async function Players({ searchParams }: { searchParams: PlayersSearchParams }) 
       <div className="border-b border-gameda-brown/25 pb-8 pt-3 space-y-5">
         <div>
           <h1 className="gameda-display mt-3 text-5xl text-gameda-text sm:text-6xl">
-            Jogadores
+            Jogadores<span className="text-gameda-accent">.</span>
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-gameda-muted sm:text-base">
             Encontre pessoas para seguir e ver o que elas estão jogando.

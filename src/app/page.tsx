@@ -89,7 +89,7 @@ async function Discover() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-xl font-bold text-gameda-text flex items-center gap-2">
+      <h2 className="text-xl font-bold text-gameda-text flex items-center gap-2 border-b border-gameda-brown/20 pb-3">
         <Compass className="w-5 h-5 text-gameda-primary" />
         Descobrir
       </h2>
@@ -197,10 +197,10 @@ function HomeLoggedIn({
   return (
     <div className="space-y-8 pb-12">
       {/* Boas-vindas */}
-      <section className="bg-gameda-surface border border-gameda-border rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <section className="relative overflow-hidden border border-gameda-brown/20 bg-gameda-surface p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-gameda-text">
-            Bem-vindo ao Gameda! 🎮
+          <h1 className="gameda-display text-3xl sm:text-4xl text-gameda-text">
+            Bem-vindo de volta ao Gameda.
           </h1>
           <p className="text-gameda-text max-w-xl text-sm sm:text-base">
             Organize sua biblioteca, registre suas sessões de jogatina e veja o
@@ -209,7 +209,7 @@ function HomeLoggedIn({
         </div>
         <Link
           href="/library"
-          className="flex items-center gap-2 bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 text-white px-5 py-3 rounded-xl font-medium transition-all shadow-sm shrink-0"
+          className="flex items-center gap-2 bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 text-[#F5F0E6] px-5 py-3 font-semibold transition-all shrink-0"
         >
           <PlusCircle className="w-5 h-5" />
           Adicionar à Biblioteca

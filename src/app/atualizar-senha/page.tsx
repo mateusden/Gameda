@@ -61,9 +61,9 @@ export default function UpdatePasswordPage() {
 
   if (status === "nosession") {
     return (
-      <div className="mx-auto max-w-md py-8 sm:py-12">
-        <div className="bg-gameda-surface border border-gameda-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-          <h1 className="text-2xl font-bold tracking-tight text-gameda-text">
+      <div className="mx-auto max-w-md py-8 sm:py-14">
+        <div className="relative overflow-hidden border border-gameda-border bg-gameda-surface p-6 sm:p-9 shadow-sm space-y-4">\n          <div className="absolute left-0 top-0 h-1 w-20 bg-gameda-accent" />
+          <p className="gameda-kicker">Gameda / conta</p>\n          <h1 className="gameda-display text-3xl sm:text-4xl font-bold text-gameda-text">
             Link expirado
           </h1>
           <p className="text-sm text-gameda-muted">
@@ -71,7 +71,7 @@ export default function UpdatePasswordPage() {
           </p>
           <Link
             href="/recuperar-senha"
-            className="inline-block bg-gameda-primary hover:bg-gameda-primary-dark text-white px-5 py-2.5 rounded-xl font-medium text-sm transition-colors"
+            className="inline-block bg-gameda-primary hover:bg-gameda-primary-dark text-white px-5 py-2.5 rounded-md font-semibold text-sm transition-colors"
           >
             Pedir novo link
           </Link>
@@ -82,8 +82,8 @@ export default function UpdatePasswordPage() {
 
   return (
     <div className="mx-auto max-w-md py-8 sm:py-12">
-      <div className="bg-gameda-surface border border-gameda-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
-        <div className="space-y-1">
+      <div className="relative overflow-hidden border border-gameda-border bg-gameda-surface p-6 sm:p-9 shadow-sm space-y-6">\n        <div className="absolute left-0 top-0 h-1 w-20 bg-gameda-accent" />
+        <div className="space-y-2">
           <h1 className="text-2xl font-bold tracking-tight text-gameda-text">
             Nova senha
           </h1>
@@ -133,7 +133,7 @@ export default function UpdatePasswordPage() {
           <button
             type="submit"
             disabled={saving}
-            className="w-full bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 disabled:opacity-60 text-white py-2.5 rounded-xl font-medium transition-all shadow-sm cursor-pointer"
+            className="w-full bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 disabled:opacity-60 text-white py-2.5 rounded-md font-semibold transition-all shadow-sm cursor-pointer"
           >
             {saving ? "Salvando..." : "Salvar nova senha"}
           </button>

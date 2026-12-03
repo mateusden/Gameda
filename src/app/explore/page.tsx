@@ -33,11 +33,11 @@ export default function ExplorePage() {
   const games = isSearching ? results : featured;
 
   return (
-    <div className="space-y-8 pb-12">
-      <div className="border-b border-gameda-border pb-6 space-y-4">
+    <div className="space-y-9 pb-16">
+      <div className="relative overflow-hidden border-b border-gameda-brown/25 pb-8 pt-3 sm:pb-10 space-y-5">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-gameda-text">Explorar</h1>
-          <p className="text-gameda-text text-sm sm:text-base mt-1">
+          <h1 className="gameda-display mt-3 text-5xl text-gameda-text sm:text-6xl">Explorar<span className="text-gameda-accent">.</span></h1>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-gameda-muted sm:text-base">
             Descubra jogos no catálogo do Gameda.
           </p>
         </div>
@@ -64,21 +64,21 @@ export default function ExplorePage() {
       )}
 
       {games.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fadeIn">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 animate-fadeIn">
           {games.map((game) => (
             <Link
               key={game.slug}
               href={`/game/${game.slug}`}
-              className="bg-gameda-surface border border-gameda-border rounded-xl p-5 shadow-sm hover:border-gameda-primary/50 hover:shadow-md transition-all duration-200 flex gap-4 items-start group"
+              className="group flex items-start gap-4 border-t border-gameda-border bg-transparent py-5 transition-colors hover:border-gameda-accent"
             >
               <SlugCover
                 slug={game.slug}
                 title={game.title}
                 coverUrl={game.coverUrl}
-                className="w-20 h-28 text-xl"
+                className="h-32 w-[5.5rem] text-xl"
               />
               <div className="space-y-2 flex-1 min-w-0">
-                <h3 className="font-bold text-gameda-text text-lg leading-tight group-hover:text-gameda-primary transition-colors">
+                <h3 className="font-heading text-xl font-bold leading-tight text-gameda-text transition-colors group-hover:text-gameda-primary">
                   {game.title}
                 </h3>
                 {game.genre && <p className="text-xs text-gameda-muted">{game.genre}</p>}

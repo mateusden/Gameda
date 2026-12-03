@@ -19,7 +19,7 @@ interface SessionCardProps {
 }
 
 const inputClass =
-  "bg-gameda-surface border border-gameda-border rounded-lg px-3 py-2 text-sm text-gameda-text placeholder:text-gameda-muted outline-none focus:border-gameda-primary/60 w-full";
+  "bg-gameda-surface border border-gameda-border rounded-md px-3 py-3 text-sm text-gameda-text placeholder:text-gameda-muted outline-none focus:border-gameda-primary/60 w-full";
 
 function isoToBr(iso: string) {
   const [y, m, d] = iso.split("-");
@@ -109,7 +109,7 @@ export default function SessionCard({
     return (
       <form
         onSubmit={handleSave}
-        className="bg-gameda-bg border border-gameda-border rounded-xl p-4 space-y-3 animate-fadeIn"
+        className="border border-gameda-border bg-gameda-bg/70 p-4 sm:p-5 space-y-4 animate-fadeIn"
       >
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <label className="space-y-1">
@@ -189,14 +189,14 @@ export default function SessionCard({
           <button
             type="button"
             onClick={() => setEditing(false)}
-            className="px-4 py-2 rounded-xl text-sm font-medium text-gameda-text hover:bg-gameda-sage/50 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-md text-sm font-semibold text-gameda-text hover:bg-gameda-sage/50 transition-colors cursor-pointer"
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={pending}
-            className="bg-gameda-primary hover:bg-gameda-primary-dark disabled:opacity-60 text-white px-5 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer"
+            className="bg-gameda-primary hover:bg-gameda-primary-dark disabled:opacity-60 text-white px-5 py-2 rounded-md text-sm font-semibold transition-colors cursor-pointer"
           >
             {pending ? "Salvando..." : "Salvar"}
           </button>
@@ -206,9 +206,9 @@ export default function SessionCard({
   }
 
   return (
-    <div className="bg-gameda-surface border border-gameda-border rounded-xl p-4 space-y-2 shadow-sm">
+    <div className="border border-gameda-border bg-gameda-surface p-4 sm:p-5 space-y-3">
       <div className="flex items-center justify-between gap-3 text-xs text-gameda-muted">
-        <span className="font-semibold text-gameda-primary bg-gameda-primary/10 px-2 py-0.5 rounded">
+        <span className="font-semibold text-gameda-primary bg-gameda-primary/10 px-2 py-1 rounded-sm">
           {platform}
         </span>
         <div className="flex items-center gap-3">

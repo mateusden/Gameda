@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
+import { connection } from "next/server";
 import Link from "next/link";
 import { PlusCircle, Compass, Users, Goal } from "lucide-react";
 import SlugCover from "@/components/ui/slug-cover";
@@ -253,6 +254,8 @@ function HomeLoggedIn({
 }
 
 async function HomeGate({ searchParams }: { searchParams: HomeSearchParams }) {
+  await connection();
+
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   const viewerId = (data?.claims?.sub as string | undefined) ?? null;

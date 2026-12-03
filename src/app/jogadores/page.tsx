@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Link from "next/link";
 import Form from "next/form";
 import { Lock, Search } from "lucide-react";
@@ -32,6 +33,8 @@ async function Players({ searchParams }: { searchParams: PlayersSearchParams }) 
   const { q } = await searchParams;
   const term = cleanTerm(q ?? "");
   const searching = term.length >= 2;
+
+  await connection();
 
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();

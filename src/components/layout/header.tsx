@@ -81,9 +81,9 @@ function SearchBox({ open, onOpenChange }: SearchBoxProps) {
     <div ref={boxRef} className="relative">
       <form
         onSubmit={handleSubmit}
-        className={`flex items-center rounded-full border py-1.5 transition-all duration-200 ${
+        className={`flex items-center border-b py-1.5 transition-all duration-200 ${
           open
-            ? "border-gameda-border bg-gameda-surface px-3"
+            ? "border-gameda-accent px-2"
             : "border-transparent px-0"
         }`}
       >
@@ -114,7 +114,7 @@ function SearchBox({ open, onOpenChange }: SearchBoxProps) {
       </form>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-3 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-gameda-border bg-gameda-surface shadow-lg animate-fadeIn">
+        <div className="absolute right-0 top-full z-50 mt-3 w-[min(22rem,calc(100vw-2rem))] overflow-hidden border border-gameda-border bg-gameda-surface shadow-xl animate-fadeIn">
           {!hasQuery && (
             <p className="px-4 py-3 text-xs text-gameda-muted">
               Comece a digitar para encontrar jogos no catálogo.
@@ -128,7 +128,7 @@ function SearchBox({ open, onOpenChange }: SearchBoxProps) {
                   <Link
                     href={`/game/${game.slug}`}
                     onClick={close}
-                    className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-gameda-sage/50"
+                    className="group flex items-center gap-3 p-2 transition-colors hover:bg-gameda-sage/50"
                   >
                     <GameCover
                       title={game.title}
@@ -181,10 +181,10 @@ export default function Header() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   const linkClass = (href: string) =>
-    `text-sm transition-colors ${
+    `relative py-2 text-[13px] tracking-wide transition-colors after:absolute after:inset-x-0 after:-bottom-[2px] after:h-[2px] after:origin-left after:bg-gameda-accent after:transition-transform ${
       isActive(href)
-        ? "font-semibold text-gameda-primary"
-        : "font-medium text-gameda-text hover:text-gameda-primary"
+        ? "font-bold text-gameda-text after:scale-x-100"
+        : "font-medium text-gameda-muted after:scale-x-0 hover:text-gameda-text hover:after:scale-x-100"
     }`;
 
   useEffect(() => {
@@ -193,18 +193,18 @@ export default function Header() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-gameda-border bg-gameda-bg/95 backdrop-blur">
+    <header className="sticky top-0 z-40 w-full border-b border-gameda-border bg-gameda-surface/95 backdrop-blur border-gameda-brown/20">
       <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] items-center px-4 sm:px-6 md:h-20 md:grid-cols-[1fr_auto_1fr] lg:px-8">
         <Link
           href="/"
           aria-label="Gameda — início"
           className="logo w-fit text-2xl tracking-tight text-gameda-text sm:text-3xl md:text-4xl"
         >
-          gameda
+          gameda<span className="text-gameda-accent">.</span>
         </Link>
 
         <nav
-          className="hidden items-center gap-8 md:flex"
+          className="hidden items-center gap-7 md:flex"
           aria-label="Navegação principal"
         >
           {navItems.map((item) => (
@@ -233,7 +233,7 @@ export default function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen((open) => !open)}
-            className="flex cursor-pointer items-center justify-center rounded-lg p-1 text-gameda-text transition-colors hover:bg-gameda-sage/60 hover:text-gameda-primary md:hidden"
+            className="flex cursor-pointer items-center justify-center border-l border-gameda-border pl-3 text-gameda-text transition-colors hover:text-gameda-accent md:hidden"
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -244,7 +244,7 @@ export default function Header() {
         <nav
           id="mobile-navigation"
           aria-label="Navegação móvel"
-          className="absolute right-4 top-full z-50 mt-2 w-60 overflow-hidden rounded-2xl border border-gameda-border bg-gameda-surface p-2 shadow-lg md:hidden sm:right-6"
+          className="absolute right-4 top-full z-50 mt-2 w-60 overflow-hidden border border-gameda-border bg-gameda-surface p-2 shadow-xl md:hidden sm:right-6"
         >
           <div className="flex flex-col">
             {navItems.map((item) => (

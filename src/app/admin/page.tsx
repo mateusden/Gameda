@@ -1,5 +1,6 @@
 
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import LoadingSpinner from "@/components/ui/loading-spinner";
@@ -25,6 +26,8 @@ const statusStyle: Record<RequestRow["status"], string> = {
 };
 
 async function AdminContent() {
+  await connection();
+
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   if (!claims?.claims?.sub) notFound();

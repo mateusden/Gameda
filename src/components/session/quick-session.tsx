@@ -164,8 +164,12 @@ export default function QuickSession() {
               aria-label="Registrar sessão"
               className="relative w-full max-w-md space-y-5 overflow-hidden border border-gameda-border bg-gameda-surface p-5 sm:p-6 shadow-lg animate-fadeIn"
             >
-              <div className="flex items-center justify-between">
-                <h2 className="text-lg font-bold text-gameda-text">Registrar sessão</h2>
+              <div className="absolute left-0 top-0 h-1 w-20 bg-gameda-accent" />
+              <div className="flex items-center justify-between border-b border-gameda-border pb-4">
+                <div>
+                  <p className="gameda-kicker mb-1">Gameda / atividade</p>
+                  <h2 className="gameda-display text-xl font-bold text-gameda-text">Registrar sessão</h2>
+                </div>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}

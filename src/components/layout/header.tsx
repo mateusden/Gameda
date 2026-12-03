@@ -26,7 +26,6 @@ function SearchBox({ open, onOpenChange }: SearchBoxProps) {
   const router = useRouter();
   const boxRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const mobileInputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
 
   const hasQuery = query.trim().length > 0;
@@ -39,11 +38,7 @@ function SearchBox({ open, onOpenChange }: SearchBoxProps) {
 
   useEffect(() => {
     if (!open) return;
-    if (window.matchMedia("(max-width: 767px)").matches) {
-      mobileInputRef.current?.focus();
-    } else {
-      inputRef.current?.focus();
-    }
+    inputRef.current?.focus();
   }, [open]);
 
   useEffect(() => {
@@ -94,46 +89,22 @@ function SearchBox({ open, onOpenChange }: SearchBoxProps) {
       >
         <Search size={21} strokeWidth={1.8} />
       </button>
-      <form
-        onSubmit={handleSubmit}
-        className={`hidden md:flex items-center border-b py-1.5 transition-all duration-200 ${
-          open
-            ? "border-gameda-accent px-2"
-            : "border-transparent px-0"
-        }`}
+      <button
+        type="button"
+        aria-label={open ? "Fechar pesquisa" : "Pesquisar jogos"}
+        aria-expanded={open}
+        onClick={toggle}
+        className="hidden cursor-pointer items-center text-gameda-text transition-colors hover:text-gameda-primary md:flex"
       >
-        <button
-          type="button"
-          aria-label={open ? "Fechar pesquisa" : "Pesquisar jogos"}
-          aria-expanded={open}
-          onClick={toggle}
-          className="flex cursor-pointer items-center text-gameda-text transition-colors hover:text-gameda-primary"
-        >
-          <Search size={21} strokeWidth={1.8} />
-        </button>
-
-        <input
-          ref={inputRef}
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          tabIndex={open ? 0 : -1}
-          placeholder="Buscar jogos..."
-          aria-label="Buscar jogos"
-          className={`min-w-0 bg-transparent text-sm text-gameda-text placeholder:text-gameda-muted outline-none transition-all duration-200 ${
-            open
-              ? "ml-2 w-16 opacity-100 sm:w-36 md:w-40 lg:w-48"
-              : "ml-0 w-0 opacity-0"
-          }`}
-        />
-      </form>
+        <Search size={21} strokeWidth={1.8} />
+      </button>
 
       {open && (
         <div className="fixed left-1/2 top-[4.75rem] z-50 w-[min(24rem,calc(100vw-1.5rem))] -translate-x-1/2 overflow-hidden border border-gameda-border bg-gameda-surface shadow-xl animate-fadeIn md:absolute md:left-auto md:right-0 md:top-full md:mt-3 md:w-[min(22rem,calc(100vw-2rem))] md:translate-x-0">
-          <form onSubmit={handleSubmit} className="flex items-center gap-2 border-b border-gameda-border p-3 md:hidden">
+          <form onSubmit={handleSubmit} className="flex items-center gap-2 border-b border-gameda-border p-3">
             <Search size={18} className="shrink-0 text-gameda-muted" />
             <input
-              ref={mobileInputRef}
+              ref={inputRef}
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}

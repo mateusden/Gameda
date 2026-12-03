@@ -77,7 +77,7 @@ export default function EditProfileForm({
   };
 
   const inputClass =
-    "w-full bg-gameda-bg border border-gameda-border rounded-lg px-3 py-2.5 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-primary/60 outline-none transition-colors";
+    "w-full bg-gameda-bg/70 border border-gameda-border rounded-md px-3 py-3 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-primary focus:bg-gameda-surface outline-none transition-colors";
 
   const toggles = [
     { label: "Perfil privado", hint: "Só você vê suas informações e ninguém pode te seguir.", value: isPrivate, set: setIsPrivate },
@@ -89,7 +89,7 @@ export default function EditProfileForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-gameda-surface border border-gameda-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6"
+      className="border border-gameda-border bg-gameda-surface p-5 sm:p-7 space-y-7"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <label className="block space-y-1.5">
@@ -134,7 +134,7 @@ export default function EditProfileForm({
         {toggles.map((item) => (
           <label
             key={item.label}
-            className="flex items-center justify-between gap-4 bg-gameda-bg rounded-xl px-4 py-3 cursor-pointer"
+            className="flex items-center justify-between gap-4 border-b border-gameda-border/80 py-4 cursor-pointer first:border-t first:border-gameda-border"
           >
             <span>
               <span className="block text-sm font-medium text-gameda-text">{item.label}</span>
@@ -144,7 +144,7 @@ export default function EditProfileForm({
               type="checkbox"
               checked={item.value}
               onChange={(e) => item.set(e.target.checked)}
-              className="h-5 w-5 accent-gameda-primary cursor-pointer"
+              className="h-5 w-5 shrink-0 accent-gameda-primary cursor-pointer"
             />
           </label>
         ))}
@@ -160,14 +160,14 @@ export default function EditProfileForm({
         <button
           type="button"
           onClick={() => router.back()}
-          className="px-4 py-2.5 rounded-xl text-sm font-medium text-gameda-text hover:bg-gameda-sage/50 transition-colors cursor-pointer"
+          className="px-4 py-2.5 rounded-md text-sm font-semibold text-gameda-text hover:bg-gameda-sage/50 transition-colors cursor-pointer"
         >
           Cancelar
         </button>
         <button
           type="submit"
           disabled={saving}
-          className="bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 disabled:opacity-60 text-white px-5 py-2.5 rounded-xl font-medium text-sm transition-all shadow-sm cursor-pointer"
+          className="bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 disabled:opacity-60 text-white px-5 py-2.5 rounded-md font-semibold text-sm transition-all shadow-sm cursor-pointer"
         >
           {saving ? "Salvando..." : "Salvar"}
         </button>

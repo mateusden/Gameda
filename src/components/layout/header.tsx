@@ -79,6 +79,15 @@ function SearchBox({ open, onOpenChange }: SearchBoxProps) {
 
   return (
     <div ref={boxRef} className="relative">
+      <button
+        type="button"
+        aria-label={open ? "Fechar pesquisa" : "Pesquisar jogos"}
+        aria-expanded={open}
+        onClick={toggle}
+        className="flex cursor-pointer items-center text-gameda-text transition-colors hover:text-gameda-primary md:hidden"
+      >
+        <Search size={21} strokeWidth={1.8} />
+      </button>
       <form
         onSubmit={handleSubmit}
         className={`hidden md:flex items-center border-b py-1.5 transition-all duration-200 ${

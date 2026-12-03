@@ -207,11 +207,11 @@ export default function SessionCard({
 
   return (
     <div className="border border-gameda-border bg-gameda-surface p-4 sm:p-5 space-y-3">
-      <div className="flex items-center justify-between gap-3 text-xs text-gameda-muted">
+      <div className="flex flex-col gap-2 text-xs text-gameda-muted sm:flex-row sm:items-center sm:justify-between">
         <span className="font-semibold text-gameda-primary bg-gameda-primary/10 px-2 py-1 rounded-sm">
           {platform}
         </span>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <span>
             {new Date(`${playedOn}T00:00:00`).toLocaleDateString("pt-BR")} • Duração:{" "}
             <strong>{formatHours(minutes)}</strong>

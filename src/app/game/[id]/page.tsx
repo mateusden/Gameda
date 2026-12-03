@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Link from "next/link";
 import {
   Clock,
@@ -115,6 +116,8 @@ async function GameContent({ params }: GameDetailPageProps) {
   };
 
   // Dados do banco (a linha em "games" só existe depois que alguém adiciona o jogo)
+  await connection();
+
   const supabase = await createClient();
   const { data: claimsData } = await supabase.auth.getClaims();
   const viewerId = (claimsData?.claims?.sub as string | undefined) ?? null;

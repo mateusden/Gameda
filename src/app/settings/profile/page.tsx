@@ -31,8 +31,9 @@ async function EditProfileContent({ searchParams }: EditProfilePageProps) {
 
   return (
     <div className="mx-auto max-w-3xl space-y-7 pb-12">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight text-gameda-text">
+      <div className="border-b border-gameda-border pb-5">
+        <p className="gameda-kicker mb-2">Gameda / configurações</p>
+        <h1 className="gameda-display text-3xl sm:text-4xl font-bold text-gameda-text">
           Editar perfil
         </h1>
         <p className="text-sm text-gameda-muted mt-1">

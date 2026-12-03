@@ -81,7 +81,7 @@ function SearchBox({ open, onOpenChange }: SearchBoxProps) {
     <div ref={boxRef} className="relative">
       <form
         onSubmit={handleSubmit}
-        className={`flex items-center border-b py-1.5 transition-all duration-200 ${
+        className={`hidden md:flex items-center border-b py-1.5 transition-all duration-200 ${
           open
             ? "border-gameda-accent px-2"
             : "border-transparent px-0"
@@ -114,7 +114,20 @@ function SearchBox({ open, onOpenChange }: SearchBoxProps) {
       </form>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-3 w-[min(22rem,calc(100vw-2rem))] overflow-hidden border border-gameda-border bg-gameda-surface shadow-xl animate-fadeIn">
+        <div className="fixed left-1/2 top-[4.75rem] z-50 w-[min(24rem,calc(100vw-1.5rem))] -translate-x-1/2 overflow-hidden border border-gameda-border bg-gameda-surface shadow-xl animate-fadeIn md:absolute md:left-auto md:right-0 md:top-full md:mt-3 md:w-[min(22rem,calc(100vw-2rem))] md:translate-x-0">
+          <form onSubmit={handleSubmit} className="flex items-center gap-2 border-b border-gameda-border p-3 md:hidden">
+            <Search size={18} className="shrink-0 text-gameda-muted" />
+            <input
+              ref={inputRef}
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Buscar jogos..."
+              aria-label="Buscar jogos"
+              className="min-w-0 flex-1 bg-transparent text-sm text-gameda-text placeholder:text-gameda-muted outline-none"
+            />
+            <button type="submit" aria-label="Buscar" className="text-sm font-semibold text-gameda-primary">Buscar</button>
+          </form>
           {!hasQuery && (
             <p className="px-4 py-3 text-xs text-gameda-muted">
               Comece a digitar para encontrar jogos no catálogo.
@@ -221,7 +234,7 @@ export default function Header() {
 
         <div className="flex items-center justify-end gap-3 text-gameda-text sm:gap-4">
           <SearchBox open={searchOpen} onOpenChange={setSearchOpen} />
-          <div className={searchOpen ? "hidden sm:contents" : "contents"}>
+          <div className="contents">
             <QuickSession />
             <NotificationsBell />
           </div>

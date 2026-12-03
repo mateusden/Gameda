@@ -123,13 +123,15 @@ function LoginForm() {
   };
 
   const inputClass =
-    "w-full bg-gameda-bg border border-gameda-border rounded-lg px-3 py-2.5 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-primary/60 outline-none transition-colors";
+    "w-full bg-gameda-bg/70 border border-gameda-border rounded-md px-3 py-3 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-primary focus:bg-gameda-surface outline-none transition-colors";
 
   return (
     <div className="mx-auto max-w-md py-8 sm:py-14">
-      <div className="relative overflow-hidden border border-gameda-border bg-gameda-surface p-6 sm:p-9 shadow-sm space-y-6">\n        <div className="absolute left-0 top-0 h-1 w-20 bg-gameda-accent" />
-        <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-gameda-text">
+      <div className="relative overflow-hidden border border-gameda-border bg-gameda-surface p-6 sm:p-9 shadow-sm space-y-6">
+        <div className="absolute left-0 top-0 h-1 w-20 bg-gameda-accent" />
+        <div className="space-y-2">
+          <p className="gameda-kicker">Gameda / acesso</p>
+          <h1 className="gameda-display text-3xl sm:text-4xl font-bold text-gameda-text">
             {mode === "entrar" ? "Entrar no Gameda" : "Criar sua conta"}
           </h1>
           <p className="text-sm text-gameda-muted">

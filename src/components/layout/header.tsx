@@ -193,7 +193,7 @@ export default function Header() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-gameda-border bg-gameda-surface/95 backdrop-blur border-gameda-brown/20">
+    <header className="sticky top-0 z-40 w-full border-b border-gameda-brown/20 bg-gameda-surface/95 backdrop-blur">
       <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] items-center px-4 sm:px-6 md:h-20 md:grid-cols-[1fr_auto_1fr] lg:px-8">
         <Link
           href="/"

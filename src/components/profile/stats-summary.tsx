@@ -41,8 +41,9 @@ export default async function StatsSummary({
       </div>
 
       {stats.sessionCount === 0 ? (
-        <div className="py-8 text-center bg-gameda-surface rounded-xl border border-dashed border-gameda-border">
-          <p className="text-sm text-gameda-muted">Registre sessões para ver estatísticas.</p>
+        <div className="border border-dashed border-gameda-brown/30 bg-gameda-surface px-5 py-9 text-center">
+          <p className="gameda-kicker mb-2">Estatísticas / em construção</p>
+          <p className="text-sm text-gameda-muted">Registre sessões para começar a acompanhar seu ritmo de jogo.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

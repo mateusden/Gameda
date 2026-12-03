@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Lock } from "lucide-react";
@@ -16,6 +17,8 @@ const LIMIT = 50;
 async function FollowListContent({ params }: PageProps) {
   const { username, lista } = await params;
   if (lista !== "seguidores" && lista !== "seguindo") notFound();
+
+  await connection();
 
   const supabase = await createClient();
   const { data: claimsData } = await supabase.auth.getClaims();

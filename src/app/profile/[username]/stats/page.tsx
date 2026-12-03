@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Lock } from "lucide-react";
@@ -13,6 +14,8 @@ interface PageProps {
 
 async function StatsContent({ params }: PageProps) {
   const { username } = await params;
+  await connection();
+
   const supabase = await createClient();
   const { data: claimsData } = await supabase.auth.getClaims();
   const viewerId = (claimsData?.claims?.sub as string | undefined) ?? null;

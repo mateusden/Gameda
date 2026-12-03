@@ -346,17 +346,17 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
       {/* Cabeçalho do perfil */}
       <div className="relative overflow-hidden border-b border-gameda-brown/25 bg-gameda-surface/70 px-5 py-7 sm:px-8 sm:py-9 space-y-6">
         <div className="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-5">
+          <div className="flex min-w-0 w-full items-center gap-4 sm:gap-5">
             <Avatar
               src={profile.avatar_url}
               name={profile.username}
-              className="h-24 w-24 border-2 border-gameda-accent sm:h-28 sm:w-28 text-3xl"
+              className="h-20 w-20 shrink-0 border-2 border-gameda-accent text-2xl sm:h-24 sm:w-24 sm:text-3xl"
             />
-            <div className="space-y-1 min-w-0">
-              <h1 className="gameda-display max-w-full truncate text-4xl text-gameda-text sm:text-5xl">
+            <div className="min-w-0 flex-1 space-y-1">
+              <h1 className="gameda-display max-w-full break-all text-2xl leading-tight text-gameda-text sm:text-3xl lg:text-4xl">
                 @{profile.username}
               </h1>
-              <p className="mt-1 text-sm font-semibold uppercase tracking-[0.12em] text-gameda-primary">
+              <p className="mt-1 break-words text-sm font-semibold capitalize tracking-wide text-gameda-primary sm:text-base">
                 {profile.display_name}
               </p>
               <p className="text-xs text-gameda-muted pt-1">
@@ -417,26 +417,26 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
           </div>
         )}
 
-        <div className="grid grid-cols-2 gap-px border-t border-gameda-border bg-gameda-border pt-5 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 border-t border-gameda-border pt-5 sm:grid-cols-4">
           {stats.map((stat) => {
             const card = (
               <>
-                <span className="text-xl font-bold text-gameda-text block">
+                <span className="block text-2xl font-semibold leading-none tabular-nums text-gameda-text sm:text-3xl">
                   {stat.value}
                 </span>
-                <span className="text-xs text-gameda-muted font-medium">
+                <span className="mt-2 block text-[10px] font-semibold uppercase tracking-[0.1em] text-gameda-muted sm:text-[11px]">
                   {stat.label}
                 </span>
               </>
             );
             const base =
-              "bg-gameda-surface px-3 py-4 text-center";
+              "group block min-w-0 border-t-2 border-gameda-border bg-gameda-surface px-3 py-4 text-left transition-colors hover:border-gameda-primary hover:bg-gameda-sage/20";
 
             return stat.href ? (
               <Link
                 key={stat.label}
                 href={stat.href}
-                className={`${base} block hover:bg-gameda-sage/50 hover:border-gameda-primary/50 transition-colors`}
+                className={base}
               >
                 {card}
               </Link>

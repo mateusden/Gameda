@@ -147,10 +147,9 @@ export default function QuickSession() {
         onClick={() => setOpen(true)}
         aria-label="Registrar sessão"
         title="Registrar sessão"
-        className="flex cursor-pointer items-center gap-1.5 rounded-full bg-gameda-primary px-2.5 py-1.5 text-sm font-medium text-white transition-colors hover:bg-gameda-primary-dark md:px-3.5"
+        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-gameda-primary text-white transition-colors hover:bg-gameda-primary-dark"
       >
-        <Plus size={18} />
-        <span className="hidden md:inline">Sessão</span>
+        <Plus size={20} strokeWidth={2.2} />
       </button>
 
       {open &&

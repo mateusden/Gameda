@@ -252,7 +252,7 @@ export default function NotificationsBell({
           </p>
 
           {items === null && (
-            <p className="px-4 py-4 text-sm text-gameda-muted">Carregando...</p>
+            <p className="px-4 py-5 text-sm text-gameda-muted">Carregando notificações...</p>
           )}
 
           {items !== null && items.length === 0 && (
@@ -263,7 +263,7 @@ export default function NotificationsBell({
           )}
 
           {items !== null && items.length > 0 && (
-            <ul className="max-h-96 overflow-y-auto p-1.5">
+            <ul className="max-h-96 divide-y divide-gameda-border/70 overflow-y-auto">
               {items.map((n) => (
                 <li key={n.id}>
                   <Link

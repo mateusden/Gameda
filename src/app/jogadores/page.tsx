@@ -96,7 +96,7 @@ async function Players({ searchParams }: { searchParams: PlayersSearchParams }) 
       </h2>
 
       {players.length === 0 ? (
-        <div className="py-12 text-center bg-gameda-surface rounded-xl border border-dashed border-gameda-border space-y-1">
+        <div className="border border-dashed border-gameda-brown/30 bg-gameda-surface px-5 py-12 text-center space-y-2">
           <p className="font-semibold text-gameda-text">
             {searching ? "Nenhum jogador encontrado" : "Ainda não há jogadores para mostrar"}
           </p>

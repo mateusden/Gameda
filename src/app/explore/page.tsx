@@ -50,7 +50,7 @@ export default function ExplorePage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar por nome do jogo..."
-            className="w-full bg-gameda-surface border border-gameda-border rounded-xl pl-12 pr-4 py-3 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-primary/60 outline-none transition-colors"
+            className="w-full border-b border-gameda-border bg-transparent py-3 pl-12 pr-4 text-sm text-gameda-text placeholder:text-gameda-muted outline-none transition-colors focus:border-gameda-accent"
           />
         </label>
       </div>

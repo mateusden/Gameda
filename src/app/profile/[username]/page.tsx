@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Link from "next/link";
 import {
   Clock,
@@ -150,6 +151,8 @@ export async function generateMetadata({
 async function ProfileContent({ params, searchParams }: ProfilePageProps) {
   const { username } = await params;
   const query = await searchParams;
+  await connection();
+
   const reviewsPage = toPage(query.resenhas);
   const sessionsPage = toPage(query.sessoes);
   const reviewsLimit = REVIEWS_STEP * reviewsPage;

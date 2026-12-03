@@ -55,15 +55,17 @@ export default function UpdatePasswordPage() {
   };
 
   const inputClass =
-    "w-full bg-gameda-bg border border-gameda-border rounded-lg px-3 py-2.5 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-primary/60 outline-none transition-colors";
+    "w-full bg-gameda-bg/70 border border-gameda-border rounded-md px-3 py-3 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-primary focus:bg-gameda-surface outline-none transition-colors";
 
   if (status === "loading") return null;
 
   if (status === "nosession") {
     return (
       <div className="mx-auto max-w-md py-8 sm:py-14">
-        <div className="relative overflow-hidden border border-gameda-border bg-gameda-surface p-6 sm:p-9 shadow-sm space-y-4">\n          <div className="absolute left-0 top-0 h-1 w-20 bg-gameda-accent" />
-          <p className="gameda-kicker">Gameda / conta</p>\n          <h1 className="gameda-display text-3xl sm:text-4xl font-bold text-gameda-text">
+        <div className="relative overflow-hidden border border-gameda-border bg-gameda-surface p-6 sm:p-9 shadow-sm space-y-4">
+          <div className="absolute left-0 top-0 h-1 w-20 bg-gameda-accent" />
+          <p className="gameda-kicker">Gameda / conta</p>
+          <h1 className="gameda-display text-3xl sm:text-4xl font-bold text-gameda-text">
             Link expirado
           </h1>
           <p className="text-sm text-gameda-muted">
@@ -82,9 +84,11 @@ export default function UpdatePasswordPage() {
 
   return (
     <div className="mx-auto max-w-md py-8 sm:py-12">
-      <div className="relative overflow-hidden border border-gameda-border bg-gameda-surface p-6 sm:p-9 shadow-sm space-y-6">\n        <div className="absolute left-0 top-0 h-1 w-20 bg-gameda-accent" />
+      <div className="relative overflow-hidden border border-gameda-border bg-gameda-surface p-6 sm:p-9 shadow-sm space-y-6">
+        <div className="absolute left-0 top-0 h-1 w-20 bg-gameda-accent" />
         <div className="space-y-2">
-          <h1 className="text-2xl font-bold tracking-tight text-gameda-text">
+          <p className="gameda-kicker">Gameda / conta</p>
+          <h1 className="gameda-display text-3xl sm:text-4xl font-bold text-gameda-text">
             Nova senha
           </h1>
           <p className="text-sm text-gameda-muted">

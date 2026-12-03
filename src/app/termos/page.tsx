@@ -178,7 +178,7 @@ export default function TermosPage() {
               <p>
                 Para denunciar conteúdo ou contas, use o botão “Denunciar”
                 (ícone de bandeira) ou escreva para {LEGAL.email}. Se você
-                acredita que do direito e seus dados de contato.
+                acredita que algum conteúdo viola seus direitos, informe o conteúdo denunciado e seus dados de contato.
               </p>
             </>
           ),

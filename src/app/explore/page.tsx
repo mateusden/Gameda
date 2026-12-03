@@ -99,7 +99,7 @@ export default function ExplorePage() {
       )}
 
       {isSearching && !loading && games.length === 0 && (
-        <div className="py-12 text-center bg-gameda-surface rounded-xl border border-dashed border-gameda-border space-y-4">
+        <div className="border border-dashed border-gameda-brown/30 bg-gameda-surface px-5 py-12 text-center space-y-4">
           <div className="space-y-1">
             <p className="font-semibold text-gameda-text">
               Nenhum jogo encontrado para &quot;{query.trim()}&quot;

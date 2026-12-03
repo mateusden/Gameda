@@ -50,7 +50,7 @@ function AgeForm() {
 
   return (
     <div className="mx-auto max-w-md py-8 sm:py-12">
-      <div className="bg-gameda-surface border border-gameda-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="relative overflow-hidden border border-gameda-border bg-gameda-surface p-6 sm:p-9 shadow-sm space-y-6">\n        <div className="absolute left-0 top-0 h-1 w-20 bg-gameda-accent" />
         <div className="space-y-1">
           <h1 className="text-2xl font-bold tracking-tight text-gameda-text">
             Só mais uma coisa
@@ -72,7 +72,7 @@ function AgeForm() {
               onChange={(e) => setDate(maskDate(e.target.value))}
               placeholder="dd/mm/aaaa"
               maxLength={10}
-              className="w-full bg-gameda-bg border border-gameda-border rounded-lg px-3 py-2.5 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-primary/60 outline-none transition-colors"
+              className="w-full bg-gameda-bg border border-gameda-border rounded-md px-3 py-3 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-primary outline-none transition-colors"
             />
           </label>
 
@@ -85,7 +85,7 @@ function AgeForm() {
           <button
             type="submit"
             disabled={pending}
-            className="w-full bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 disabled:opacity-60 text-white py-2.5 rounded-xl font-medium transition-all shadow-sm cursor-pointer"
+            className="w-full bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 disabled:opacity-60 text-white py-2.5 rounded-md font-semibold transition-all shadow-sm cursor-pointer"
           >
             {pending ? "Salvando..." : "Continuar"}
           </button>

@@ -79,7 +79,8 @@ function LockedBox({ children }: { children: React.ReactNode }) {
 
 function EmptyBox({ children }: { children: React.ReactNode }) {
   return (
-    <div className="py-8 text-center bg-gameda-surface rounded-xl border border-dashed border-gameda-border">
+    <div className="border border-dashed border-gameda-brown/30 bg-gameda-surface px-5 py-9 text-center">
+      <p className="gameda-kicker mb-2">Ainda sem registros</p>
       <p className="text-sm text-gameda-muted">{children}</p>
     </div>
   );

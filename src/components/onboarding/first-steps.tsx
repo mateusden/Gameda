@@ -49,9 +49,13 @@ export default async function FirstSteps() {
   if (doneCount === steps.length) return null;
 
   return (
-    <section className="relative overflow-hidden border border-gameda-border bg-gameda-surface p-5 sm:p-6 shadow-sm space-y-5">\n      <div className="absolute left-0 top-0 h-1 w-16 bg-gameda-accent" />
+    <section className="relative overflow-hidden border border-gameda-border bg-gameda-surface p-5 sm:p-6 shadow-sm space-y-5">
+      <div className="absolute left-0 top-0 h-1 w-16 bg-gameda-accent" />
       <div className="flex items-center justify-between gap-3">
-        <div>\n          <p className="gameda-kicker mb-1">Gameda / começo</p>\n          <h2 className="gameda-display text-xl font-bold text-gameda-text">Primeiros passos</h2>\n        </div>
+        <div>
+          <p className="gameda-kicker mb-1">Gameda / começo</p>
+          <h2 className="gameda-display text-xl font-bold text-gameda-text">Primeiros passos</h2>
+        </div>
         <span className="text-xs font-semibold text-gameda-primary bg-gameda-sage/70 px-2.5 py-1 rounded-md">
           {doneCount} de {steps.length}
         </span>

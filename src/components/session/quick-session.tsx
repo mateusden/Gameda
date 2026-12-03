@@ -23,7 +23,7 @@ interface Row {
 }
 
 const fieldClass =
-  "w-full bg-gameda-bg border border-gameda-border rounded-lg px-3 py-2 text-sm text-gameda-text placeholder:text-gameda-muted outline-none focus:border-gameda-primary/60";
+  "w-full bg-gameda-bg border border-gameda-border rounded-md px-3 py-3 text-sm text-gameda-text placeholder:text-gameda-muted outline-none focus:border-gameda-primary/60";
 
 const today = () => new Date().toLocaleDateString("sv-SE");
 
@@ -162,7 +162,7 @@ export default function QuickSession() {
               role="dialog"
               aria-modal="true"
               aria-label="Registrar sessão"
-              className="w-full max-w-md space-y-4 rounded-2xl border border-gameda-border bg-gameda-surface p-5 shadow-lg animate-fadeIn"
+              className="relative w-full max-w-md space-y-5 overflow-hidden border border-gameda-border bg-gameda-surface p-5 sm:p-6 shadow-lg animate-fadeIn"
             >
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold text-gameda-text">Registrar sessão</h2>
@@ -191,7 +191,7 @@ export default function QuickSession() {
                   para registrar sessões.
                 </p>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-3">
+                <form onSubmit={handleSubmit} className="space-y-4">
                   <label className="block space-y-1">
                     <span className="text-xs font-medium text-gameda-text">Jogo</span>
                     <select
@@ -289,7 +289,7 @@ export default function QuickSession() {
                   <button
                     type="submit"
                     disabled={saving || done || !platform}
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gameda-primary py-2.5 text-sm font-medium text-white transition-colors hover:bg-gameda-primary-dark disabled:opacity-60"
+                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-gameda-primary py-3 text-sm font-semibold text-white transition-colors hover:bg-gameda-primary-dark disabled:opacity-60"
                   >
                     {done ? (
                       <>

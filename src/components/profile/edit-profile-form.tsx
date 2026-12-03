@@ -129,8 +129,8 @@ export default function EditProfileForm({
         <span className="block text-xs text-gameda-muted text-right">{bio.length}/280</span>
       </label>
 
-      <fieldset className="space-y-3">
-        <legend className="text-sm font-semibold text-gameda-text mb-1">Privacidade</legend>
+      <fieldset className="space-y-0 border-t border-gameda-border pt-5">
+        <legend className="mb-3 text-sm font-bold uppercase tracking-wider text-gameda-text">Privacidade</legend>
         {toggles.map((item) => (
           <label
             key={item.label}

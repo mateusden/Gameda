@@ -126,8 +126,8 @@ function LoginForm() {
     "w-full bg-gameda-bg border border-gameda-border rounded-lg px-3 py-2.5 text-sm text-gameda-text placeholder:text-gameda-muted focus:border-gameda-primary/60 outline-none transition-colors";
 
   return (
-    <div className="mx-auto max-w-md py-8 sm:py-12">
-      <div className="bg-gameda-surface border border-gameda-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+    <div className="mx-auto max-w-md py-8 sm:py-14">
+      <div className="relative overflow-hidden border border-gameda-border bg-gameda-surface p-6 sm:p-9 shadow-sm space-y-6">\n        <div className="absolute left-0 top-0 h-1 w-20 bg-gameda-accent" />
         <div className="space-y-1">
           <h1 className="text-2xl font-bold tracking-tight text-gameda-text">
             {mode === "entrar" ? "Entrar no Gameda" : "Criar sua conta"}
@@ -255,13 +255,13 @@ function LoginForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 disabled:opacity-60 disabled:active:scale-100 text-white py-2.5 rounded-xl font-medium transition-all shadow-sm cursor-pointer"
+            className="w-full bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 disabled:opacity-60 disabled:active:scale-100 text-white py-2.5 rounded-md font-semibold transition-all shadow-sm cursor-pointer"
           >
             {loading ? "Aguarde..." : mode === "entrar" ? "Entrar" : "Criar conta"}
           </button>
         </form>
 
-        <div className="flex items-center gap-3 text-xs text-gameda-muted">
+        <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-gameda-muted">
           <span className="h-px flex-1 bg-gameda-sage" />
           ou
           <span className="h-px flex-1 bg-gameda-sage" />
@@ -270,7 +270,7 @@ function LoginForm() {
         <button
           type="button"
           onClick={handleGoogle}
-          className="w-full flex items-center justify-center gap-3 bg-gameda-bg hover:bg-gameda-sage/50 border border-gameda-border text-gameda-text py-2.5 rounded-xl font-medium text-sm transition-colors cursor-pointer"
+          className="w-full flex items-center justify-center gap-3 bg-gameda-bg hover:bg-gameda-sage/50 border border-gameda-border text-gameda-text py-2.5 rounded-md font-semibold text-sm transition-colors cursor-pointer"
         >
           <svg viewBox="0 0 48 48" className="w-5 h-5" aria-hidden>
             <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />

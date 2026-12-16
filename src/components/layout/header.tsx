@@ -29,7 +29,7 @@ function SearchBox({ open, onOpenChange }: SearchBoxProps) {
   const [query, setQuery] = useState("");
 
   const hasQuery = query.trim().length > 0;
-  const { results, loading } = useGameSearch(query, 5);
+  const { results, loading, error, retry } = useGameSearch(query, 5);
 
   const close = () => {
     onOpenChange(false);
@@ -152,7 +152,20 @@ function SearchBox({ open, onOpenChange }: SearchBoxProps) {
             <p className="px-4 py-3 text-sm text-gameda-muted">Buscando...</p>
           )}
 
-          {hasQuery && !loading && results.length === 0 && (
+          {hasQuery && !loading && error && (
+            <p role="alert" className="px-4 py-3 text-sm text-gameda-text">
+              Não foi possível buscar agora.{" "}
+              <button
+                type="button"
+                onClick={retry}
+                className="cursor-pointer font-semibold text-gameda-primary hover:text-gameda-primary-dark"
+              >
+                Tentar de novo
+              </button>
+            </p>
+          )}
+
+          {hasQuery && !loading && !error && results.length === 0 && (
             <p className="px-4 py-3 text-sm text-gameda-muted">
               Nenhum jogo encontrado para &quot;{query.trim()}&quot;.
             </p>

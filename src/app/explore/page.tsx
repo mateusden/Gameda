@@ -11,26 +11,44 @@ export default function ExplorePage() {
   const [query, setQuery] = useState("");
   const [featured, setFeatured] = useState<SearchResult[]>([]);
   const [featuredLoading, setFeaturedLoading] = useState(true);
-  const { results, loading } = useGameSearch(query, 18);
+  const [featuredError, setFeaturedError] = useState(false);
+  const [featuredAttempt, setFeaturedAttempt] = useState(0);
+  const { results, loading, error, retry } = useGameSearch(query, 18);
 
   useEffect(() => {
     let active = true;
     fetch("/api/featured")
-      .then((res) => (res.ok ? res.json() : { results: [] }))
+      .then((res) => {
+        if (!res.ok) throw new Error("Falha nos destaques");
+        return res.json();
+      })
       .then((data) => {
         if (active) setFeatured(data.results ?? []);
       })
-      .catch(() => {})
+      .catch(() => {
+        if (active) setFeaturedError(true);
+      })
       .finally(() => {
         if (active) setFeaturedLoading(false);
       });
     return () => {
       active = false;
     };
-  }, []);
+  }, [featuredAttempt]);
 
   const isSearching = query.trim().length >= 2;
   const games = isSearching ? results : featured;
+  const failed = isSearching ? !loading && error : featuredError;
+
+  const tryAgain = () => {
+    if (isSearching) {
+      retry();
+      return;
+    }
+    setFeaturedError(false);
+    setFeaturedLoading(true);
+    setFeaturedAttempt((n) => n + 1);
+  };
 
   return (
     <div className="space-y-9 pb-16">
@@ -98,7 +116,22 @@ export default function ExplorePage() {
         </div>
       )}
 
-      {isSearching && !loading && games.length === 0 && (
+      {failed && (
+        <div role="alert" className="py-12 text-center bg-gameda-surface border border-dashed border-gameda-brown/30 space-y-3">
+          <p className="font-semibold text-gameda-text">
+            {isSearching ? "Não foi possível buscar agora" : "Não foi possível carregar os destaques"}
+          </p>
+          <button
+            type="button"
+            onClick={tryAgain}
+            className="bg-gameda-primary hover:bg-gameda-primary-dark text-[#F5F0E6] px-5 py-2.5 rounded-md font-medium text-sm transition-colors cursor-pointer"
+          >
+            Tentar de novo
+          </button>
+        </div>
+      )}
+
+      {isSearching && !loading && !error && games.length === 0 && (
         <div className="border border-dashed border-gameda-brown/30 bg-gameda-surface px-5 py-12 text-center space-y-4">
           <div className="space-y-1">
             <p className="font-semibold text-gameda-text">

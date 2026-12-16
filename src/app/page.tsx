@@ -54,9 +54,6 @@ async function Recommendations() {
                 : jogo.genre || "Popular"}
             </span>
           </div>
-          <span className="text-xs text-gameda-primary font-semibold bg-gameda-primary/10 px-2 py-1 rounded-md">
-            Ver
-          </span>
         </Link>
       ))}
     </div>
@@ -151,7 +148,7 @@ async function Feed({ searchParams }: { searchParams: HomeSearchParams }) {
           href="/jogadores"
           className="font-semibold text-gameda-primary hover:text-gameda-primary-dark"
         >
-          Explorar
+          Jogadores
         </Link>
         .
       </EmptyBox>
@@ -243,9 +240,12 @@ function HomeLoggedIn({
           <Suspense fallback={null}>
             <WeeklyReleases />
           </Suspense>
-          <Suspense fallback={<LoadingSpinner text="Carregando..." />}>
-            <Recommendations />
-          </Suspense>
+          <section className="space-y-3">
+            <h2 className="text-lg font-bold text-gameda-text">Recomendações</h2>
+            <Suspense fallback={<LoadingSpinner text="Carregando..." />}>
+              <Recommendations />
+            </Suspense>
+          </section>
         </div>
       </div>
     </div>

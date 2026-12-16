@@ -110,6 +110,7 @@ export default function NotificationsBell({
   const [unread, setUnread] = useState(0);
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState<NotificationRow[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
 
   // Quem está logado
   useEffect(() => {
@@ -192,13 +193,20 @@ export default function NotificationsBell({
     }
 
     setOpen(true);
+    setLoadError(false);
+    setItems(null);
     const supabase = createClient();
 
-    const { data } = await supabase
+    const { data, error: loadFailure } = await supabase
       .from("notifications")
       .select(SELECT)
       .order("created_at", { ascending: false })
       .limit(15);
+    // Se falhar, não marca nada como lido
+    if (loadFailure) {
+      setLoadError(true);
+      return;
+    }
     setItems((data ?? []) as unknown as NotificationRow[]);
 
     // Marca como lidas (a lista mostrada mantém o destaque das novas)
@@ -252,7 +260,13 @@ export default function NotificationsBell({
             <p className="gameda-display text-lg font-bold text-gameda-text">Notificações</p>
           </div>
 
-          {items === null && (
+          {loadError && (
+            <p role="alert" className="px-4 py-5 text-sm text-gameda-text">
+              Não foi possível carregar as notificações. Feche e abra de novo.
+            </p>
+          )}
+
+          {!loadError && items === null && (
             <p className="px-4 py-5 text-sm text-gameda-muted">Carregando notificações...</p>
           )}
 

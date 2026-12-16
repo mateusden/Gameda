@@ -13,6 +13,8 @@ export interface SearchResult {
 export function useGameSearch(query: string, limit = 8) {
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const term = query.trim();
@@ -20,10 +22,12 @@ export function useGameSearch(query: string, limit = 8) {
     if (term.length < 2) {
       setResults([]);
       setLoading(false);
+      setError(false);
       return;
     }
 
     setLoading(true);
+    setError(false);
     const controller = new AbortController();
 
     const timer = setTimeout(async () => {
@@ -38,6 +42,7 @@ export function useGameSearch(query: string, limit = 8) {
       } catch {
         if (controller.signal.aborted) return;
         setResults([]);
+        setError(true);
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
@@ -47,7 +52,9 @@ export function useGameSearch(query: string, limit = 8) {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [query, limit]);
+  }, [query, limit, attempt]);
 
-  return { results, loading };
+  const retry = () => setAttempt((n) => n + 1);
+
+  return { results, loading, error, retry };
 }

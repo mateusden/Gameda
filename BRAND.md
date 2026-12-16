@@ -13,8 +13,8 @@ Uma comunidade para quem joga, com a sensibilidade visual de uma publicação in
 | Areia | `#E9E3D5` | Fundo principal |
 | Marfim | `#F5F0E6` | Superfícies e áreas de leitura |
 | Grafite | `#343A35` | Texto e contraste |
-| Verde | `#52765B` | Cor de identidade e ações principais |
-| Verde profundo | `#3E5E47` | Hover e estados ativos |
+| Verde | `#43624B` | Cor de identidade e ações principais |
+| Verde profundo | `#344E3C` | Hover e estados ativos |
 | Sálvia | `#D8DFD2` | Apoio e fundos secundários |
 | Laranja queimado | `#D97942` | Acentos, indicadores e momentos de energia |
 | Marrom | `#594333` | Profundidade, áreas de contraste e detalhes |

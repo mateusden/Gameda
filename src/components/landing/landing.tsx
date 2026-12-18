@@ -53,8 +53,8 @@ export default async function Landing() {
             <div className="absolute bottom-12 left-[22%] rotate-[4deg] border border-gameda-brown/20 bg-gameda-surface p-2 shadow-xl">
               <GameCover title={popular[2]?.name ?? "Gameda"} coverUrl={popular[2]?.coverUrl ?? null} className="h-48 w-36 text-xl" />
             </div>
-            <span className="absolute bottom-8 right-8 gameda-kicker">Your games. Your pace.</span>
-            <span className="absolute left-8 top-1/2 -translate-y-1/2 text-xs font-bold tracking-[0.25em] text-gameda-primary [writing-mode:vertical-rl]">A PLAYER'S JOURNAL</span>
+            <span className="absolute bottom-8 right-8 gameda-kicker">Seus jogos. Seu ritmo.</span>
+            <span className="absolute left-8 top-1/2 -translate-y-1/2 text-xs font-bold tracking-[0.25em] text-gameda-primary [writing-mode:vertical-rl]">DIÁRIO DE JOGADOR</span>
           </div>
         </div>
       </section>

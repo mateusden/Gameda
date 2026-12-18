@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmDialog } from "@/components/ui/confirm";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Ban } from "lucide-react";
@@ -25,11 +26,11 @@ export default function BlockButton({
 
   if (!viewerId) return null;
 
-  const handleClick = () => {
+  const handleClick = async () => {
     setError(null);
 
     if (!blocked) {
-      const ok = window.confirm(
+      const ok = await confirmDialog(
         `Bloquear @${username}? Vocês deixarão de se seguir e não verão o conteúdo um do outro.`
       );
       if (!ok) return;

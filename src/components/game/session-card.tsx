@@ -1,6 +1,7 @@
 
 "use client";
 
+import { confirmDialog } from "@/components/ui/confirm";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Pencil, Trash2 } from "lucide-react";
@@ -81,8 +82,8 @@ export default function SessionCard({
     });
   };
 
-  const handleDelete = () => {
-    if (!window.confirm("Apagar esta sessão? Essa ação não pode ser desfeita.")) return;
+  const handleDelete = async () => {
+    if (!(await confirmDialog("Apagar esta sessão? Essa ação não pode ser desfeita."))) return;
     setError(null);
     startTransition(async () => {
       const result = await deleteSession(id, slug);

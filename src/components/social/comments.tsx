@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmDialog } from "@/components/ui/confirm";
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -115,8 +116,8 @@ function CommentRow({
   const [pending, startTransition] = useTransition();
   const [replying, setReplying] = useState(false);
 
-  const handleDelete = () => {
-    if (!window.confirm("Apagar este comentário?")) return;
+  const handleDelete = async () => {
+    if (!(await confirmDialog("Apagar este comentário?"))) return;
     startTransition(async () => {
       const result = await deleteComment(comment.id, path);
       if (result.ok) router.refresh();

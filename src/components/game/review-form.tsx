@@ -1,6 +1,7 @@
 
 "use client";
 
+import { confirmDialog } from "@/components/ui/confirm";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { PenLine, Star, Trash2 } from "lucide-react";
@@ -137,8 +138,8 @@ export function DeleteReviewButton({
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 
-  const handleDelete = () => {
-    if (!window.confirm("Apagar esta resenha? Essa ação não pode ser desfeita.")) return;
+  const handleDelete = async () => {
+    if (!(await confirmDialog("Apagar esta resenha? Essa ação não pode ser desfeita."))) return;
     startTransition(async () => {
       const result = await deleteReview(reviewId, slug);
       if (result.ok) router.refresh();

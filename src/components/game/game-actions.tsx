@@ -1,6 +1,7 @@
 
 "use client";
 
+import { confirmDialog } from "@/components/ui/confirm";
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -174,14 +175,11 @@ export default function GameActions({
     );
   };
 
-  const handleRemove = () => {
-    if (
-      !window.confirm(
-        "Remover este jogo da biblioteca? As sessões que você registrou dele serão apagadas. Suas resenhas continuam publicadas.",
-      )
-    ) {
-      return;
-    }
+  const handleRemove = async () => {
+    const ok = await confirmDialog(
+      "Remover este jogo da biblioteca? As sessões que você registrou dele serão apagadas. Suas resenhas continuam publicadas.",
+    );
+    if (!ok) return;
     run(() => removeFromLibrary(slug));
   };
 

@@ -7,7 +7,6 @@ import {
   Lock,
   MessageSquare,
   Settings,
-  Shield,
   Star,
 } from "lucide-react";
 import LoadingSpinner from "@/components/ui/loading-spinner";
@@ -319,11 +318,11 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
       value: canSeeLibrary
         ? games.filter((g) => g.status === "Zerado").length
         : "—",
-      label: "Jogos Zerados",
+      label: "Jogos zerados",
     },
     {
       value: canSeeLibrary ? formatHours(totalMinutes) : "—",
-      label: "Horas Registradas",
+      label: "Horas registradas",
     },
     {
       value: followingRes.count ?? 0,
@@ -372,7 +371,7 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
               className="flex items-center gap-2 bg-gameda-bg hover:bg-gameda-sage/50 text-gameda-text px-4 py-2.5 rounded-xl font-medium transition-colors border border-gameda-border text-sm"
             >
               <Settings className="w-4 h-4 text-gameda-primary" />
-              Editar Perfil
+              Editar perfil
             </Link>
           ) : (
             !profile.is_private &&
@@ -412,7 +411,7 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
             <Lock className="mt-0.5 h-4 w-4 shrink-0 text-gameda-primary" />
             <p>
               {isOwn
-                ? "Seu perfil está privado: só você vê suas informações e ninguém pode te seguir. Para mudar isso, vá em Editar Perfil."
+                ? "Seu perfil está privado: só você vê suas informações e ninguém pode te seguir. Para mudar isso, vá em Editar perfil."
                 : `Este perfil é privado. ${profile.display_name} não compartilha a biblioteca, as resenhas nem as sessões e não aceita novos seguidores.`}
             </p>
           </div>
@@ -450,7 +449,7 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(250px,1fr)] lg:gap-12">
+      <div className="grid grid-cols-1 gap-10">
         <div className="min-w-0 space-y-12">
           {/* Meta do ano */}
           {canSeeLibrary && (
@@ -512,7 +511,7 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
                             {review.games!.title}
                           </Link>
                           <div className="flex items-center gap-3 shrink-0">
-                            <div className="flex items-center gap-1 text-xs text-amber-700 font-medium">
+                            <div className="flex items-center gap-1 text-xs text-gameda-brown font-medium">
                               <Star className="w-3.5 h-3.5 fill-gameda-accent text-gameda-accent" />
                               {review.rating}.0
                             </div>
@@ -563,7 +562,7 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-gameda-text flex items-center gap-2">
               <Clock className="w-5 h-5 text-gameda-primary" />
-              Atividades Recentes
+              Atividades recentes
             </h2>
 
             {!canSeeSessions ? (
@@ -647,34 +646,6 @@ async function ProfileContent({ params, searchParams }: ProfilePageProps) {
           </section>
         </div>
 
-        {/* Privacidade */}
-        <aside className="space-y-6">
-          <div className="bg-gameda-surface border border-gameda-border rounded-xl p-5 space-y-4 shadow-sm">
-            <h2 className="text-lg font-bold text-gameda-text flex items-center gap-2">
-              <Shield className="w-5 h-5 text-gameda-primary" />
-              Privacidade e status
-            </h2>
-            <p className="text-xs text-gameda-text leading-relaxed">
-              O perfil de{" "}
-              <strong className="text-gameda-primary">{profile.display_name}</strong>{" "}
-              é{" "}
-              <strong className="text-gameda-primary">
-                {profile.is_private ? "Privado" : "Público"}
-              </strong>
-              {profile.is_private
-                ? ": só a própria pessoa vê as informações."
-                : ", permitindo que outros usuários vejam o que ela escolheu compartilhar."}
-            </p>
-            {isOwn && (
-              <Link
-                href="/library"
-                className="block w-full text-center bg-gameda-primary hover:bg-gameda-primary-dark text-white py-2.5 rounded-xl font-medium text-sm transition-colors shadow-sm"
-              >
-                Gerenciar minha biblioteca
-              </Link>
-            )}
-          </div>
-        </aside>
       </div>
     </div>
   );

@@ -22,37 +22,6 @@ const statusOptions: { value: StatusKey; label: string }[] = [
   { value: "pausado", label: "Pausado" },
 ];
 
-const todayBr = () =>
-  new Date().toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
-
-function maskDate(value: string) {
-  const digits = value.replace(/\D/g, "").slice(0, 8);
-  if (digits.length > 4)
-    return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
-  if (digits.length > 2) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
-  return digits;
-}
-
-// Converte dd/mm/aaaa para aaaa-mm-dd (formato do banco); devolve null se a data não existir
-function brToIso(value: string): string | null {
-  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value);
-  if (!match) return null;
-  const [, dd, mm, yyyy] = match;
-  const date = new Date(Number(yyyy), Number(mm) - 1, Number(dd));
-  if (
-    date.getFullYear() !== Number(yyyy) ||
-    date.getMonth() !== Number(mm) - 1 ||
-    date.getDate() !== Number(dd)
-  ) {
-    return null;
-  }
-  return `${yyyy}-${mm}-${dd}`;
-}
-
 interface GameActionsProps {
   slug: string;
   platforms: string[]; // plataformas do jogo, vindas da IGDB
@@ -181,12 +150,7 @@ export default function GameActions({
   const handleSession = (event: React.FormEvent) => {
     event.preventDefault();
 
-    const iso = brToIso(date);
-    if (!iso) {
-      setError("Data inválida. Use dia/mês/ano, por exemplo 15/11/2026.");
-      return;
-    }
-    if (iso > new Date().toLocaleDateString("sv-SE")) {
+    if (date > new Date().toLocaleDateString("sv-SE")) {
       setError("A data não pode estar no futuro.");
       return;
     }
@@ -197,7 +161,7 @@ export default function GameActions({
         logSession({
           slug,
           platform: sPlatform,
-          playedOn: iso,
+          playedOn: date,
           minutes: total,
           comment,
         }),
@@ -247,13 +211,13 @@ export default function GameActions({
         <button
           type="button"
           onClick={() => {
-            if (!showSession) setDate(todayBr);
+            if (!showSession) setDate(new Date().toLocaleDateString("sv-SE"));
             setShowSession(!showSession);
           }}
           className="flex items-center gap-2 bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 text-white px-5 py-2.5 rounded-xl font-medium transition-all shadow-sm cursor-pointer"
         >
           <PlusCircle className="w-5 h-5" />
-          Registrar Sessão
+          Registrar sessão
         </button>
 
         <button
@@ -303,13 +267,11 @@ export default function GameActions({
                 Data
               </span>
               <input
-                type="text"
-                inputMode="numeric"
+                type="date"
+                max={new Date().toLocaleDateString("sv-SE")}
                 required
                 value={date}
-                onChange={(e) => setDate(maskDate(e.target.value))}
-                placeholder="dd/mm/aaaa"
-                maxLength={10}
+                onChange={(e) => setDate(e.target.value)}
                 className={`${inputClass} w-full bg-gameda-surface`}
               />
             </label>

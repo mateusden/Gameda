@@ -5,7 +5,6 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Pencil, Trash2 } from "lucide-react";
 import { deleteSession, updateSession } from "@/app/actions/library";
-import { brToIso, maskDate } from "@/lib/age";
 import { formatHours } from "@/lib/library";
 
 interface SessionCardProps {
@@ -20,11 +19,6 @@ interface SessionCardProps {
 
 const inputClass =
   "bg-gameda-surface border border-gameda-border rounded-md px-3 py-3 text-sm text-gameda-text placeholder:text-gameda-muted outline-none focus:border-gameda-primary/60 w-full";
-
-function isoToBr(iso: string) {
-  const [y, m, d] = iso.split("-");
-  return `${d}/${m}/${y}`;
-}
 
 export default function SessionCard({
   id,
@@ -41,7 +35,7 @@ export default function SessionCard({
   const [error, setError] = useState<string | null>(null);
 
   const [ePlatform, setEPlatform] = useState(platform);
-  const [date, setDate] = useState(isoToBr(playedOn));
+  const [date, setDate] = useState(playedOn);
   const [hours, setHours] = useState(String(Math.floor(minutes / 60)));
   const [mins, setMins] = useState(String(minutes % 60));
   const [text, setText] = useState(comment ?? "");
@@ -50,7 +44,7 @@ export default function SessionCard({
 
   const startEdit = () => {
     setEPlatform(platform);
-    setDate(isoToBr(playedOn));
+    setDate(playedOn);
     setHours(String(Math.floor(minutes / 60)));
     setMins(String(minutes % 60));
     setText(comment ?? "");
@@ -62,12 +56,7 @@ export default function SessionCard({
     event.preventDefault();
     setError(null);
 
-    const iso = brToIso(date);
-    if (!iso) {
-      setError("Data inválida. Use dia/mês/ano, por exemplo 15/11/2026.");
-      return;
-    }
-    if (iso > new Date().toLocaleDateString("sv-SE")) {
+    if (date > new Date().toLocaleDateString("sv-SE")) {
       setError("A data não pode estar no futuro.");
       return;
     }
@@ -79,7 +68,7 @@ export default function SessionCard({
         sessionId: id,
         slug,
         platform: ePlatform,
-        playedOn: iso,
+        playedOn: date,
         minutes: total,
         comment: text,
       });
@@ -130,13 +119,11 @@ export default function SessionCard({
           <label className="space-y-1">
             <span className="text-xs font-medium text-gameda-text">Data</span>
             <input
-              type="text"
-              inputMode="numeric"
+              type="date"
+              max={new Date().toLocaleDateString("sv-SE")}
               required
               value={date}
-              onChange={(e) => setDate(maskDate(e.target.value))}
-              placeholder="dd/mm/aaaa"
-              maxLength={10}
+              onChange={(e) => setDate(e.target.value)}
               className={inputClass}
             />
           </label>

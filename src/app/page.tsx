@@ -209,7 +209,7 @@ function HomeLoggedIn({
           className="flex items-center gap-2 bg-gameda-primary hover:bg-gameda-primary-dark active:scale-95 text-[#F5F0E6] px-5 py-3 font-semibold transition-all shrink-0"
         >
           <PlusCircle className="w-5 h-5" />
-          Adicionar à Biblioteca
+          Adicionar à biblioteca
         </Link>
       </section>
 

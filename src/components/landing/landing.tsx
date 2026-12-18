@@ -45,25 +45,13 @@ export default async function Landing() {
           </div>
           <div className="relative hidden min-h-[490px] items-center justify-center overflow-hidden md:flex">
             <div className="absolute left-10 top-10 rotate-[-8deg] border border-gameda-brown/20 bg-gameda-bg p-2 shadow-xl">
-              <div className="h-52 w-36 bg-[#D97942] p-3 text-[#343A35]">
-                <span className="text-[9px] font-bold uppercase tracking-[0.2em]">Play / Record / Repeat</span>
-                <div className="mt-14 text-4xl font-bold leading-[0.85]">YOUR<br/>NEXT<br/>WORLD.</div>
-                <div className="mt-3 h-1 w-10 bg-gameda-text" />
-              </div>
+              <GameCover title={popular[0]?.name ?? "Gameda"} coverUrl={popular[0]?.coverUrl ?? null} className="h-52 w-36 text-xl" />
             </div>
             <div className="absolute right-12 top-16 rotate-[7deg] border border-gameda-brown/20 bg-gameda-surface p-2 shadow-xl">
-              <div className="flex h-44 w-32 flex-col justify-between bg-gameda-primary p-3 text-[#F5F0E6]">
-                <span className="text-[9px] uppercase tracking-[0.18em]">Gameda archive</span>
-                <span className="text-3xl font-bold leading-none">PLAY<br/>YOUR<br/>WAY.</span>
-                <span className="text-[9px]">EST. 2026</span>
-              </div>
+              <GameCover title={popular[1]?.name ?? "Gameda"} coverUrl={popular[1]?.coverUrl ?? null} className="h-44 w-32 text-xl" />
             </div>
             <div className="absolute bottom-12 left-[22%] rotate-[4deg] border border-gameda-brown/20 bg-gameda-surface p-2 shadow-xl">
-              <div className="flex h-48 w-36 flex-col justify-between bg-gameda-brown p-3 text-[#F5F0E6]">
-                <span className="text-[9px] uppercase tracking-[0.18em]">A personal collection</span>
-                <span className="text-4xl font-bold leading-[0.85]">KEEP<br/>THE<br/>MOMENT.</span>
-                <span className="text-[9px] text-[#E8A06C]">GAMEDA / 001</span>
-              </div>
+              <GameCover title={popular[2]?.name ?? "Gameda"} coverUrl={popular[2]?.coverUrl ?? null} className="h-48 w-36 text-xl" />
             </div>
             <span className="absolute bottom-8 right-8 gameda-kicker">Your games. Your pace.</span>
             <span className="absolute left-8 top-1/2 -translate-y-1/2 text-xs font-bold tracking-[0.25em] text-gameda-primary [writing-mode:vertical-rl]">A PLAYER'S JOURNAL</span>

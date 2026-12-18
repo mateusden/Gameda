@@ -292,7 +292,7 @@ async function GameContent({ params }: GameDetailPageProps) {
         <div className="min-w-0 space-y-7">
           <h2 className="text-xl font-bold text-gameda-text flex items-center gap-2">
             <Clock className="w-5 h-5 text-gameda-primary" />
-            Meu Histórico de Sessões
+            Meu histórico de sessões
             {entry && (
               <span className="text-base font-medium text-gameda-muted">
                 ({formatHours(totalMinutes)} totais)
@@ -385,7 +385,7 @@ async function GameContent({ params }: GameDetailPageProps) {
                       </span>
                     )}
                     <div className="flex items-center gap-3">
-                      <div className="flex items-center gap-1 text-xs text-amber-700 font-medium">
+                      <div className="flex items-center gap-1 text-xs text-gameda-brown font-medium">
                         <Star className="w-3.5 h-3.5 fill-gameda-accent text-gameda-accent" />
                         {review.rating}.0
                       </div>

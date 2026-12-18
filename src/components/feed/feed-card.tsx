@@ -84,12 +84,12 @@ export default function FeedCard({
               </span>
             )}
             {item.kind === "completed" && (
-              <span className="flex items-center gap-1 text-amber-700 font-medium">
+              <span className="flex items-center gap-1 text-gameda-brown font-medium">
                 <Trophy className="w-4 h-4" /> Zerado
               </span>
             )}
             {item.rating !== null && (
-              <span className="flex items-center gap-1 text-amber-700 font-medium">
+              <span className="flex items-center gap-1 text-gameda-brown font-medium">
                 <Star className="w-4 h-4 fill-gameda-accent text-gameda-accent" />
                 {item.rating}.0
               </span>

@@ -20,7 +20,7 @@ interface RequestRow {
 }
 
 const statusStyle: Record<RequestRow["status"], string> = {
-  pendente: "border-amber-600/20 bg-amber-600/10 text-amber-800",
+  pendente: "border-gameda-brown/20 bg-gameda-brown/10 text-gameda-brown",
   aprovado: "border-gameda-primary/20 bg-gameda-primary/10 text-gameda-primary",
   rejeitado: "border-gameda-danger/20 bg-gameda-danger/10 text-gameda-danger",
 };

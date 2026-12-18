@@ -72,7 +72,7 @@ export default async function WeeklyReleases({ wide = false }: {wide?: boolean})
                 className={`text-xs font-semibold px-2 py-1 rounded-md ${
                   released
                     ? "text-gameda-primary bg-gameda-primary/10"
-                    : "text-amber-700 bg-gameda-accent/20"
+                    : "text-gameda-brown bg-gameda-accent/20"
                 }`}
               >
                 {released ? "Já saiu" : "Em breve"}

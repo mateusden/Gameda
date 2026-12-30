@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import Header from "@/components/layout/header";
 import { Audiowide, Space_Grotesk, Ubuntu } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next"
 
 const audiowide = Audiowide({
   subsets: ["latin"],
@@ -56,6 +57,7 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${audiowide.variable} ${ubuntu.variable} ${spaceGrotesk.variable}`}
     >
+      <Analytics />
       <body className="min-h-screen flex flex-col selection:bg-gameda-primary selection:text-white">
         <Suspense
           fallback={

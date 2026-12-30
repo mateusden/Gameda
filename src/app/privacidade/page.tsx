@@ -203,7 +203,7 @@ export default function PrivacidadePage() {
           title: "Publicidade, pagamentos e analytics (futuro)",
           content: (
             <p>
-              Hoje não exibimos anúncios, não processamos pagamentos e não usamos ferramentas de
+              Hoje não exibimos anúncios, não processamos pagamentos e somente ferramentas de
               análise de visitantes. Se isso mudar, atualizaremos esta Política antes, explicando
               quais dados serão usados, por quem e como você pode controlar.{" "}
               <strong>

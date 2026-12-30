@@ -57,7 +57,6 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${audiowide.variable} ${ubuntu.variable} ${spaceGrotesk.variable}`}
     >
-      <Analytics />
       <body className="min-h-screen flex flex-col selection:bg-gameda-primary selection:text-white">
         <Suspense
           fallback={
@@ -101,6 +100,7 @@ export default function RootLayout({
             </nav>
           </div>
         </footer>
+        <Analytics />
       </body>
     </html>
   );

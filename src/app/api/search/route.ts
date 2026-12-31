@@ -14,6 +14,10 @@ export async function GET(request: NextRequest) {
   }
 
   const games = await searchGames(q, limit);
+  // 503 faz a tela mostrar o erro com "Tentar de novo"
+  if (games === null) {
+    return NextResponse.json({ error: "Catálogo indisponível." }, { status: 503 });
+  }
 
   return NextResponse.json(
     {

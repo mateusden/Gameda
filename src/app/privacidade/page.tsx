@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal/legal-page";
 import { LEGAL } from "@/lib/legal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Política de Privacidade | Gameda",
+export const metadata: Metadata = pageMetadata({
+  title: "Política de Privacidade",
   description: "Como o Gameda trata seus dados pessoais.",
-};
+  path: "/privacidade",
+});
 
 export default function PrivacidadePage() {
   return (

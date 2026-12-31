@@ -23,6 +23,9 @@ import SessionCard from "@/components/game/session-card";
 import EditableReview from "@/components/game/editable-review";
 import ReportButton from "@/components/social/report-button";
 import type { Metadata } from "next";
+import JsonLd from "@/components/seo/json-ld";
+import { getPublicRating } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 
 interface GameDetailPageProps {
   params: Promise<{ id: string }>;
@@ -64,18 +67,38 @@ export async function generateMetadata({
   params,
 }: GameDetailPageProps): Promise<Metadata> {
   const { id } = await params;
-  const game = await getGameBySlug(id);
+  // O token da IGDB usa a hora atual: só pode rodar na requisição
+  await connection();
+  const [game, rating] = await Promise.all([
+    getGameBySlug(id),
+    getPublicRating(id),
+  ]);
 
-  if (!game) return { title: "Jogo não encontrado" };
+  // Só entra na busca quem tem conteúdo próprio (resenha pública). Sem isso a
+  // página repete o catálogo da IGDB. Falha na consulta (null) não desindexa.
+  const robots =
+    rating?.count === 0 ? { index: false, follow: true } : undefined;
 
-  const description = `Veja resenhas de ${game.name}, registre suas sessões e acompanhe quem está jogando no Gameda.`;
+  if (!game) return { title: "Jogo não encontrado", robots };
 
+  const year = game.releaseYear ? ` (${game.releaseYear})` : "";
+  const developer = game.developers[0] ? `, de ${game.developers[0]}` : "";
+  const platforms = game.platforms.slice(0, 3).join(", ");
+  const description = `${game.name}${year}${developer}${
+    platforms ? `. Plataformas: ${platforms}` : ""
+  }. Resenhas de jogadores e registro de sessões no Gameda.`;
+  const path = `/game/${game.slug}`;
+
+  // Sem "images": a imagem vem do opengraph-image.tsx desta rota
   return {
     title: game.name,
     description,
+    robots,
+    alternates: { canonical: path },
     openGraph: {
       title: game.name,
       description,
+      url: path,
       type: "website",
       siteName: "Gameda",
       locale: "pt_BR",
@@ -90,6 +113,7 @@ export async function generateMetadata({
 
 async function GameContent({ params }: GameDetailPageProps) {
   const { id } = await params;
+  await connection();
   const igdbGame = await getGameBySlug(id);
 
   if (!igdbGame) {
@@ -115,9 +139,9 @@ async function GameContent({ params }: GameDetailPageProps) {
     coverUrl: igdbGame.coverUrl,
   };
 
-  // Dados do banco (a linha em "games" só existe depois que alguém adiciona o jogo)
-  await connection();
+  const rating = await getPublicRating(id);
 
+  // Dados do banco (a linha em "games" só existe depois que alguém adiciona o jogo)
   const supabase = await createClient();
   const { data: claimsData } = await supabase.auth.getClaims();
   const viewerId = (claimsData?.claims?.sub as string | undefined) ?? null;
@@ -212,9 +236,42 @@ async function GameContent({ params }: GameDetailPageProps) {
 
   return (
     <div className="mx-auto max-w-6xl space-y-12 pb-16">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "VideoGame",
+          name: igdbGame.name,
+          url: `${SITE_URL}/game/${igdbGame.slug}`,
+          image: igdbGame.coverUrl ?? undefined,
+          genre: igdbGame.genres.length ? igdbGame.genres : undefined,
+          gamePlatform: igdbGame.platforms.length
+            ? igdbGame.platforms
+            : undefined,
+          creator: igdbGame.developers.length
+            ? igdbGame.developers.map((name) => ({
+                "@type": "Organization",
+                name,
+              }))
+            : undefined,
+          datePublished: igdbGame.releaseDate
+            ? new Date(igdbGame.releaseDate * 1000).toISOString().slice(0, 10)
+            : undefined,
+          aggregateRating: rating?.count
+            ? {
+                "@type": "AggregateRating",
+                ratingValue: rating.average,
+                ratingCount: rating.count,
+                bestRating: 5,
+                worstRating: 1,
+              }
+            : undefined,
+        }}
+      />
       {/* Informações gerais do jogo */}
       <div className="grid grid-cols-1 gap-8 border-b border-gameda-brown/25 pb-9 pt-3 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-10">
         <GameCover
+          priority
+          sizes="(max-width: 768px) 100vw, 240px"
           title={info.title}
           coverUrl={info.coverUrl}
           className="h-[22rem] w-full text-5xl md:h-[21rem] md:w-60"
@@ -258,7 +315,10 @@ async function GameContent({ params }: GameDetailPageProps) {
             </div>
           </div>
 
-          <p className="text-sm sm:text-base text-gameda-text leading-relaxed pt-2">
+          <p
+            lang={igdbGame.summary ? "en" : undefined}
+            className="text-sm sm:text-base text-gameda-text leading-relaxed pt-2"
+          >
             {info.description}
           </p>
           {igdbGame.summary && (
@@ -342,6 +402,18 @@ async function GameContent({ params }: GameDetailPageProps) {
             <MessageSquare className="w-5 h-5 text-gameda-primary" />
             Resenhas
           </h2>
+
+          {rating && rating.count > 0 && (
+            <p className="flex items-center gap-1.5 text-sm text-gameda-muted">
+              <Star
+                aria-hidden
+                className="w-4 h-4 fill-gameda-accent text-gameda-accent"
+              />
+              Média {rating.average.toLocaleString("pt-BR", { minimumFractionDigits: 1 })}{" "}
+              de 5 em {rating.count}{" "}
+              {rating.count === 1 ? "resenha pública" : "resenhas públicas"}
+            </p>
+          )}
 
           {canReview && (
             <ReviewForm

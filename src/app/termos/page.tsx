@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal/legal-page";
 import { LEGAL } from "@/lib/legal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Termos de Uso | Gameda",
+export const metadata: Metadata = pageMetadata({
+  title: "Termos de Uso",
   description: "Regras para usar o Gameda.",
-};
+  path: "/termos",
+});
 
 export default function TermosPage() {
   return (

@@ -89,11 +89,13 @@ function sanitize(text: string) {
   return text.replace(/["\\;]/g, "").trim();
 }
 
-async function queryGames(body: string): Promise<GameInfo[]> {
-  const token = await getToken();
-  if (!token) return [];
-
+// `null` quando a IGDB falha, para não confundir com "nenhum resultado"
+async function requestGames(body: string): Promise<GameInfo[] | null> {
   try {
+    // Dentro do try: falha de rede ao pedir o token não pode derrubar a página
+    const token = await getToken();
+    if (!token) return null;
+
     const res = await fetch("https://api.igdb.com/v4/games", {
       method: "POST",
       headers: {
@@ -107,15 +109,19 @@ async function queryGames(body: string): Promise<GameInfo[]> {
 
     if (!res.ok) {
       console.error("IGDB: erro na consulta", res.status);
-      return [];
+      return null;
     }
 
     const data: IgdbGameRaw[] = await res.json();
     return data.map(normalize);
   } catch (error) {
     console.error("IGDB: falha de rede", error);
-    return [];
+    return null;
   }
+}
+
+async function queryGames(body: string): Promise<GameInfo[]> {
+  return (await requestGames(body)) ?? [];
 }
 
 export async function getGameBySlug(slug: string): Promise<GameInfo | null> {
@@ -128,10 +134,13 @@ export async function getGameBySlug(slug: string): Promise<GameInfo | null> {
 const SEARCH_FILTER =
   "version_parent = null & game_type = (0,8,9,10,11)";
 
-export async function searchGames(term: string, limit = 10): Promise<GameInfo[]> {
+export async function searchGames(
+  term: string,
+  limit = 10,
+): Promise<GameInfo[] | null> {
   const clean = sanitize(term);
   if (!clean) return [];
-  return queryGames(
+  return requestGames(
     `search "${clean}"; fields ${FIELDS}; where ${SEARCH_FILTER}; limit ${limit};`
   );
 }
@@ -144,7 +153,11 @@ export async function getGamesBySlugs(slugs: string[]): Promise<GameInfo[]> {
 }
 
 export async function getPopularGames(limit = 12): Promise<GameInfo[]> {
-  return queryGames(
+  return (await getPopularGamesOrNull(limit)) ?? [];
+}
+
+export async function getPopularGamesOrNull(limit = 12) {
+  return requestGames(
     `fields ${FIELDS}; where ${SEARCH_FILTER} & total_rating_count > 200 & first_release_date != null; sort total_rating_count desc; limit ${limit};`
   );
 }

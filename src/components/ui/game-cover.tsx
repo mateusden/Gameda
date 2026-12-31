@@ -15,23 +15,41 @@ function hash(text: string) {
   return h;
 }
 
+// Só troca o tamanho padrão em URLs de capa da IGDB; qualquer outra passa igual
+function retinaCover(url: string) {
+  return url.replace(
+    /^(https:\/\/images\.igdb\.com\/igdb\/image\/upload\/t_cover_big)\//,
+    "$1_2x/",
+  );
+}
+
 interface GameCoverProps {
   title: string;
   coverUrl?: string | null;
   className?: string; // controla tamanho: ex. "w-16 h-20"
+  sizes?: string; // largura exibida, para o navegador baixar a imagem certa
+  priority?: boolean; // capa principal da página: carrega primeiro
 }
 
-export default function GameCover({ title, coverUrl, className = "w-16 h-20" }: GameCoverProps) {
+export default function GameCover({
+  title,
+  coverUrl,
+  className = "w-16 h-20",
+  sizes = "(max-width: 768px) 96px, 224px",
+  priority = false,
+}: GameCoverProps) {
   if (coverUrl) {
     return (
       <div
         className={`${className} relative shrink-0 overflow-hidden rounded-lg bg-[#343A35]/10 shadow-sm`}
       >
         <Image
-          src={coverUrl}
+          src={priority ? retinaCover(coverUrl) : coverUrl}
           alt={`Capa de ${title}`}
           fill
-          sizes="(max-width: 768px) 96px, 224px"
+          sizes={sizes}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           className="object-cover"
         />
       </div>

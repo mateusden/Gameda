@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Suspense } from "react";
 import Link from "next/link";
+import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 import Header from "@/components/layout/header";
 import { Audiowide, Space_Grotesk, Ubuntu } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next"
@@ -28,15 +29,19 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://gameda.vercel.app",
-  ),
+  metadataBase: new URL(SITE_URL),
+  // Preencha as variáveis na Vercel para verificar o site no Google e no Bing
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : {},
+  },
   title: {
     default: "Gameda",
     template: "%s | Gameda",
   },
-  description:
-    "Sua biblioteca de jogos, suas sessões e resenhas, e o que seus amigos estão jogando.",
+  description: SITE_DESCRIPTION,
   openGraph: {
     siteName: "Gameda",
     locale: "pt_BR",

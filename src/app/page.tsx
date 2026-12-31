@@ -1,4 +1,8 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
+import JsonLd from "@/components/seo/json-ld";
+import { pageMetadata } from "@/lib/seo";
+import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 import { connection } from "next/server";
 import Link from "next/link";
 import { PlusCircle, Compass, Users, Goal } from "lucide-react";
@@ -12,6 +16,13 @@ import FirstSteps from "@/components/onboarding/first-steps";
 import Landing from "@/components/landing/landing";
 import GoalCard from "@/components/goals/goal-card";
 import WeeklyReleases from "@/components/home/weekly-releases";
+
+const HOME_TITLE = "Gameda: biblioteca de jogos, sessões e resenhas";
+
+export const metadata: Metadata = {
+  ...pageMetadata({ title: HOME_TITLE, description: SITE_DESCRIPTION, path: "/" }),
+  title: { absolute: HOME_TITLE },
+};
 
 const MAX_FEED_PAGES = 10;
 
@@ -259,7 +270,23 @@ async function HomeGate({ searchParams }: { searchParams: HomeSearchParams }) {
   const { data } = await supabase.auth.getClaims();
   const viewerId = (data?.claims?.sub as string | undefined) ?? null;
 
-  if (!viewerId) return <Landing />;
+  if (!viewerId) {
+    return (
+      <>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "Gameda",
+            url: `${SITE_URL}/`,
+            description: SITE_DESCRIPTION,
+            inLanguage: "pt-BR",
+          }}
+        />
+        <Landing />
+      </>
+    );
+  }
   return <HomeLoggedIn searchParams={searchParams} viewerId={viewerId} />;
 }
 
